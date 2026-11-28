@@ -16,6 +16,14 @@ const turndown = new TurndownService({
 });
 
 turndown.remove(['script', 'style', 'noscript', 'svg']);
+turndown.addRule('singleLineHeadings', {
+	filter: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
+	replacement(content, node) {
+		const level = Number(node.nodeName[1]);
+		const heading = content.replace(/[ \t]*\n\s*/g, ' ').trim();
+		return `\n\n${'#'.repeat(level)} ${heading}\n\n`;
+	},
+});
 
 await fs.rm(outputRoot, { recursive: true, force: true });
 

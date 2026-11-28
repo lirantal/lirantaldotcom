@@ -33,7 +33,10 @@ test('postbuild emits heading-led twins for HTML, API pages, and llms indexes in
 		for (const destination of Object.values(blogRedirects)) {
 			await write(`dist${destination}/index.html`, '<main><h1>Article</h1></main>');
 		}
-		await write('dist/index.html', '<title>Home</title><main><h1>Liran Tal</h1><p>Welcome</p></main>');
+		await write(
+			'dist/index.html',
+			'<title>Home</title><link rel="canonical" href="https://lirantal.com/"><main><h1>Securing the<br>agentic future.</h1><p>First line<br>Second line</p><div><a href="/research">Explore my research</a> <a href="/writing">Read the blog</a></div></main>'
+		);
 		await write('dist/speaking/events/index.html', '<title>Events</title><main>Events</main>');
 		await write('dist/speaking/talks/example/index.html', '<title>Talk</title><main>Talk</main>');
 		await write(
@@ -125,6 +128,11 @@ test('postbuild emits heading-led twins for HTML, API pages, and llms indexes in
 			assert.equal(negotiation.headers.Vary, 'Accept');
 			assert.ok(config.routes.indexOf(negotiation) < config.routes.findIndex((route) => route.handle === 'filesystem'));
 		}
+		const homeMarkdown = await fs.readFile(path.join(fixture, 'dist/index.md'), 'utf8');
+		assert.equal(
+			homeMarkdown,
+			'# Securing the agentic future.\n\nCanonical: https://lirantal.com/\n\nFirst line\nSecond line\n\n[Explore my research](/research) [Read the blog](/writing)\n'
+		);
 		const cursorMarkdown = await fs.readFile(path.join(fixture, 'dist/api/posts/cursor/0.json.md'), 'utf8');
 		assert.deepEqual(JSON.parse(cursorMarkdown.match(/```json\n([\s\S]*?)\n```/)[1]), payload);
 		assert.match(cursorMarkdown, /Canonical: https:\/\/lirantal.com\/api\/posts\/cursor\/0.json/);
