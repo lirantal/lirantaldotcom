@@ -92,7 +92,7 @@ The Worker is connected to `lirantal/lirantaldotcom`, production branch `main`, 
 - Preview deploy: `cd cloudflare && ./node_modules/.bin/cf previews deploy`.
 - Build environment: `SKIP_DEPENDENCY_INSTALL=true`, `NODE_VERSION=24`, `CLOUDFLARE_ACCOUNT_ID=72bac654168b15b354744bf1e8b6762f`.
 
-Skipping automatic dependency installation is necessary so the pinned npm setup runs before the engine-strict root install. Do not replace the build command with bare `astro build` or `cf build`; both would miss required postbuild work. CI validates Vercel and Cloudflare builds separately, including the Cloudflare runtime, local R2, HTTP contract and Chromium behavior.
+Skipping automatic dependency installation is necessary so the pinned npm setup runs before the engine-strict root install. Do not replace the build command with bare `astro build` or `cf build`; both would miss required postbuild work. CI validates the Cloudflare build and Worker runtime, including local R2, the HTTP contract, and Chromium behavior.
 
 Verify pushes from the scheduled speaking-data workflow trigger Cloudflare builds. It commits to main or creates an empty commit to refresh date-dependent event listings; keep that behavior after migration.
 
