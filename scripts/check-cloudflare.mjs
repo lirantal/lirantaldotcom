@@ -44,7 +44,16 @@ assert.ok((await get('/')).headers.get('link').includes('rel="api-catalog"'));
 const catalog = await get('/.well-known/api-catalog');
 assert.match(catalog.headers.get('content-type'), /application\/linkset\+json/);
 assert.ok(Array.isArray((await catalog.json()).linkset));
-assert.equal((await get('/.well-known/ai-catalog.json')).headers.get('access-control-allow-origin'), '*');
+const researchSkillUrl = 'https://lirantal.com/skills/lirantal-blog-research/SKILL.md';
+for (const path of ['/.well-known/ard.json', '/.well-known/ai-catalog.json']) {
+	const response = await get(path);
+	assert.equal(response.status, 200, path);
+	if (path.endsWith('/ai-catalog.json')) assert.equal(response.headers.get('access-control-allow-origin'), '*');
+	const { entries } = await response.json();
+	const skill = entries.find((entry) => entry.identifier === 'urn:air:lirantal.com:skill:lirantal-blog-research');
+	assert.equal(skill?.url, researchSkillUrl, path);
+	assert.equal(skill.type, 'text/markdown; profile="urn:air:agent-skills"', path);
+}
 assert.match((await get('/openapi.json')).headers.get('content-type'), /application\/vnd.oai.openapi\+json/);
 assert.match(await (await get('/robots.txt')).text(), /Content-Signal: ai-train=no, search=yes, ai-input=yes/);
 for (const path of ['/index.md', '/api/posts.json.md', '/skills/lirantal-blog-research/SKILL.md']) {

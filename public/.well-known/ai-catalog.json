@@ -16,7 +16,7 @@
     {
       "identifier": "urn:air:lirantal.com:skill:lirantal-blog-research",
       "displayName": "Liran Tal Blog Research Skill",
-      "type": "text/markdown",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://lirantal.com/skills/lirantal-blog-research/SKILL.md",
       "description": "Instructions for agents to find, read, and cite Liran Tal's technical writing."
     }
