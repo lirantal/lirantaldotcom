@@ -175,6 +175,23 @@ Post-cutover light checks passed: apex 200, www 308 preserving path/query, verif
 The initial known-good production Worker version is `e3c65b75-3e4e-4c87-bc82-3ef555147887` (deployment `666fe4d8-e5a1-4a7b-a45d-f8a64efd179a`). For a later Worker regression, prefer rolling back to a known-good production Worker version while preserving domain bindings; do not route traffic back to disabled Vercel. The production domain declarations in configuration keep subsequent Git-based deployments aligned with the applied account state.
 
 
+## Apex HTTP-to-HTTPS redirect
+
+Cloudflare terminates TLS for HTTPS requests. Plain HTTP on the apex also needs an explicit redirect. Use a Single Redirect in the `lirantal.com` zone so it runs before the Worker and covers paths served directly by Workers Static Assets.
+
+In **Rules → Redirect Rules**, add a Single Redirect named **Apex HTTP to HTTPS** with these settings:
+
+| Setting | Value |
+|---|---|
+| Custom filter expression | `(http.host eq "lirantal.com" and not ssl)` |
+| Dynamic target expression | `concat("https://lirantal.com", raw.http.request.uri.path)` |
+| Status | `308` |
+| Preserve query string | Enabled |
+
+Review existing rule order so no earlier rule intercepts apex HTTP. The exact hostname keeps the separate checkout and the existing `www` redirect outside this rule. This is a zone setting. A Worker deploy or PR preview alone cannot install or verify it.
+
+After enabling the rule, run `node scripts/check-https-redirect.mjs` from the repo root with curl available. It checks GET and HEAD redirects, path and query preservation, the existing `www` redirects, and HTTPS HTML, Markdown, agent JSON, and a Pagefind asset. To roll back, disable this Single Redirect and recheck the HTTPS endpoints. Clients may retain a cached permanent redirect.
+
 ## Historical book-host retirement, superseded by restoration (2026-11-12)
 
 After confirming that no active website links use `nodejs-secure-coding.lirantal.com`, the owner explicitly retired the hostname and cancelled the proposed repair in issue #56. The single proxied A record to `3.33.255.208` was removed from zone `lirantal.com` in account `default`. All other DNS records, including the production apex/www Workers records and mail, were preserved. This retirement decision was subsequently reversed; follow the restoration section below, not this historical state.
