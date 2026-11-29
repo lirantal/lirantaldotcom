@@ -1,18 +1,25 @@
 ---
 import { imageAtSize } from '~/utils/speaking';
+import { speakingPhotoAlt } from '~/data/speaking-photo-alt';
 
-/** photos = [{ src, caption? }] */
+interface Props {
+	photos: { src: string; caption?: string }[];
+}
+
 const { photos } = Astro.props;
 ---
 
 <ul class="grid grid-cols-2 md:grid-cols-3 gap-3">
 	{
-		photos.map((photo) => (
+		photos.map((photo, index) => (
 			<li>
 				<a href={imageAtSize(photo.src, 'large')} target="_blank" rel="noopener" class="group block">
+					<span class="sr-only">
+						View full-size photo {index + 1} of {photos.length}.
+					</span>
 					<img
 						src={imageAtSize(photo.src, 'small')}
-						alt={photo.caption ? `Photo from ${photo.caption}` : 'Event photo'}
+						alt={speakingPhotoAlt[photo.src] ?? ''}
 						loading="lazy"
 						decoding="async"
 						referrerpolicy="no-referrer"
