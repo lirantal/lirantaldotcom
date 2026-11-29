@@ -4,7 +4,7 @@ Production runs on Cloudflare Workers Static Assets with R2 media. `cloudflare/c
 
 ## Resources
 
-- Cloudflare account: **default**, `72bac654168b15b354744bf1e8b6762f` (explicitly pinned in configuration).
+- Cloudflare account: **lirantal-web**, `72bac654168b15b354744bf1e8b6762f` (explicitly pinned in configuration).
 - Worker: `lirantaldotcom`.
 - R2 bucket: `lirantaldotcom-media`. The site only reads objects through its binding; the bucket does not need a public domain.
 - Manual preview: `https://cloudflare-migration-lirantaldotcom.liran-72b.workers.dev`.
@@ -168,7 +168,7 @@ Vercel had paused the project for billing/over-quota, and fresh apex/www request
 
 A fresh complete DNS/domain/route snapshot was captured at `2026-11-12T17:10:48.470Z`. The website-only restoration records are committed in [CLOUDFLARE-ROLLBACK.json](CLOUDFLARE-ROLLBACK.json). The full operational snapshot remains outside Git. Cloudflare's Custom Domains API required removing the two conflicting website records before attaching the domains. Only the apex A (`76.76.21.21`) and www CNAME (`cname.vercel-dns.com`) were replaced. Cloudflare created managed, proxied AAAA records pointing to `100::` for both hostnames; these are Workers routing records, not conventional origin addresses.
 
-Both hostnames are bound to Worker `lirantaldotcom` in account `default`, with production hostname routing enabled and custom-domain preview routing disabled. There are no zone-wide Worker routes. The main workers.dev endpoint is disabled again; workers.dev preview URLs remain enabled. No nameservers, zone settings, media objects, mail configuration, or unrelated subdomains were changed. All 11 unrelated pre-existing DNS records were compared with the fresh snapshot and remained unchanged, including mail records and the separate book origin.
+Both hostnames are bound to Worker `lirantaldotcom` in account `lirantal-web`, with production hostname routing enabled and custom-domain preview routing disabled. There are no zone-wide Worker routes. The main workers.dev endpoint is disabled again; workers.dev preview URLs remain enabled. No nameservers, zone settings, media objects, mail configuration, or unrelated subdomains were changed. All 11 unrelated pre-existing DNS records were compared with the fresh snapshot and remained unchanged, including mail records and the separate book origin.
 
 Post-cutover light checks passed: apex 200, www 308 preserving path/query, verified HTTPS, homepage image/mobile navigation, real Pagefind search, health/posts API, discovery headers, HTML/Markdown/agent representation isolation, Markdown token headers, true HTML/API 404s, a legacy speaking redirect, and an R2 byte-range request. Homepage email opt-out markers remain present, with no generated email-protection links or Vercel Analytics script, and production is not marked noindex.
 
@@ -194,7 +194,7 @@ After enabling the rule, run `node scripts/check-https-redirect.mjs` from the re
 
 ## Historical book-host retirement, superseded by restoration (2026-11-12)
 
-After confirming that no active website links use `nodejs-secure-coding.lirantal.com`, the owner explicitly retired the hostname and cancelled the proposed repair in issue #56. The single proxied A record to `3.33.255.208` was removed from zone `lirantal.com` in account `default`. All other DNS records, including the production apex/www Workers records and mail, were preserved. This retirement decision was subsequently reversed; follow the restoration section below, not this historical state.
+After confirming that no active website links use `nodejs-secure-coding.lirantal.com`, the owner explicitly retired the hostname and cancelled the proposed repair in issue #56. The single proxied A record to `3.33.255.208` was removed from zone `lirantal.com` in account `lirantal-web`. All other DNS records, including the production apex/www Workers records and mail, were preserved. This retirement decision was subsequently reversed; follow the restoration section below, not this historical state.
 
 The obsolete host-specific root and `/checkout/:path*` redirects were removed from both `vercel.json` and `cloudflare/http-policy.json`, with their regression expectations updated. The live `/books/nodejs-secure-coding` page, homepage book links, and direct Lemon Squeezy purchase links remain unchanged. No Lemon Squeezy products, store domains, or external checkout services were modified.
 
@@ -203,6 +203,6 @@ The obsolete host-specific root and `/checkout/:path*` redirects were removed fr
 
 The owner found a purchase CTA on the separate `nodejs-security.com` site targeting `https://nodejs-secure-coding.lirantal.com/buy/81459955-5d6f-4f83-a863-02591d4ca182` with a checkout discount query parameter. The hostname was therefore still in use even though this repository had no active links to it. The owner explicitly requested restoring the DNS mapping.
 
-Restored the original settings in account `default`, zone `lirantal.com`: A record `nodejs-secure-coding.lirantal.com` to `3.33.255.208`, proxied, automatic TTL (`1`). The new record ID is `f2d646e3e39f7dd78112f11b6c6e4c13`. A fresh before/after comparison verified all 12 other DNS records remained unchanged. Preserve this vendor mapping in future cleanup.
+Restored the original settings in account `lirantal-web`, zone `lirantal.com`: A record `nodejs-secure-coding.lirantal.com` to `3.33.255.208`, proxied, automatic TTL (`1`). The new record ID is `f2d646e3e39f7dd78112f11b6c6e4c13`. A fresh before/after comparison verified all 12 other DNS records remained unchanged. Preserve this vendor mapping in future cleanup.
 
 Do not attach this hostname to the main website Worker. The obsolete website root/checkout redirect rules remain removed; `/buy/*` and its query parameters must reach the vendor origin. Root or `/checkout/` 404s do not establish that the vendor's `/buy/*` paths are unused or broken. The current environment still denies requests to this hostname at proxy CONNECT 403, so DNS restoration is verified through Cloudflare's API but the supplied checkout's HTTP/browser behavior remains unverified here. No purchase was made and no vendor product/store settings were changed.
