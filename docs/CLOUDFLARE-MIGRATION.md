@@ -1,6 +1,6 @@
 # Cloudflare migration
 
-Production runs on Cloudflare Workers Static Assets with R2 media. `cloudflare/cloudflare.config.ts` declares only `lirantal.com` and `www.lirantal.com` as production custom domains; preview uploads do not attach those domains. Vercel configuration is retained, but Vercel was paused for billing/quota at cutover and must be re-enabled before it can serve as a DNS rollback target. The separate `nodejs-secure-coding.lirantal.com` checkout hostname is active: its original proxied A record to `3.33.255.208` was restored after an external buy-link dependency was discovered. Preserve it outside the website Worker; the active book page and purchase links are retained.
+Production runs on Cloudflare Workers Static Assets with R2 media. `cloudflare/cloudflare.config.ts` declares only `lirantal.com` and `www.lirantal.com` as production custom domains; preview uploads do not attach those domains. For rollback, redeploy a known-good Worker version. The separate `nodejs-secure-coding.lirantal.com` checkout hostname is active: its original proxied A record to `3.33.255.208` was restored after an external buy-link dependency was discovered. Preserve it outside the website Worker; the active book page and purchase links are retained.
 
 ## Resources
 
@@ -43,7 +43,7 @@ Generated output, local R2 state, credentials and dependencies must not be commi
 
 ## Routing and headers
 
-`cloudflare/handler.mjs` handles Markdown negotiation, agent mode, published speaking aliases, legacy game URLs, structured API 404s and Markdown/HTML 404s. `cloudflare/http-policy.json` records the existing redirect/header contract from Vercel. Keep these policies aligned while both deployments are supported.
+`cloudflare/handler.mjs` handles Markdown negotiation, agent mode, published speaking aliases, legacy game URLs, structured API 404s and Markdown/HTML 404s. `cloudflare/http-policy.json` defines the production redirect and header policy.
 
 HTML, API and other negotiated requests run through the Worker before static assets. `/_astro/`, `/pagefind/` and `/og/` bypass the Worker and use static delivery. The generated `_headers` sets the shared opener/resource policies and year-long immutable caching only for fingerprinted `/_astro/` assets. Worker responses apply headers in code; they do not depend on `_headers` applying to generated responses.
 
@@ -59,7 +59,7 @@ CLOUDFLARE_ACCOUNT_ID=72bac654168b15b354744bf1e8b6762f node scripts/upload-cloud
 
 This command uploads the build's media objects to this site's bucket only. Preview builds do not automatically overwrite media. Until content-addressed storage is introduced, replacing an existing video affects every deployment using its existing URL.
 
-Vercel Analytics is omitted in Cloudflare builds, and the privacy page identifies Cloudflare hosting. No replacement analytics beacon is enabled by this branch. External game embeds remain on their existing Vercel applications. Canonical URLs continue pointing to https://lirantal.com. Preview responses carry `X-Robots-Tag: noindex, nofollow`.
+The privacy page identifies Cloudflare hosting. External game embeds remain on their existing Vercel applications. Canonical URLs continue pointing to https://lirantal.com. Preview responses carry `X-Robots-Tag: noindex, nofollow`.
 
 ## Authentication and preview deployment
 

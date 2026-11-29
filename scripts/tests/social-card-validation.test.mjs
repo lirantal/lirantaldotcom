@@ -106,8 +106,8 @@ test('CLI locates its default deploy directory in a checkout with spaces and Uni
 		await write(name, await fs.readFile(path.join(root, name)));
 	}
 	await fs.symlink(path.join(root, 'node_modules'), path.join(directory, 'node_modules'), 'dir');
-	await write('.vercel/output/static/index.html', html());
-	await write('.vercel/output/static/og/home-test.png', await png);
+	await write('dist/index.html', html());
+	await write('dist/og/home-test.png', await png);
 	const result = spawnSync(process.execPath, [path.join(directory, 'scripts/check-social-cards.mjs')], {
 		encoding: 'utf8',
 	});

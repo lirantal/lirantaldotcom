@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-const config = JSON.parse(await readFile(new URL('../../vercel.json', import.meta.url), 'utf8'));
+const config = JSON.parse(await readFile(new URL('../../cloudflare/http-policy.json', import.meta.url), 'utf8'));
 
 test('year-long browser and Cloudflare caching applies only to build-fingerprinted assets', () => {
 	const longLivedRules = config.headers.filter((rule) => rule.headers.some(({ value }) => value.includes('immutable')));

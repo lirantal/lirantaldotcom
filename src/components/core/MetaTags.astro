@@ -6,7 +6,6 @@ import { getSocialImage } from '~/utils/social-cards';
 import { SITE } from '~/config.mjs';
 import Fonts from '../atoms/Fonts.astro';
 import ExtraMetaTags from '../atoms/ExtraMetaTags.astro';
-import VercelAnalytics from './VercelAnalytics.astro';
 
 const defaultOg = await getSocialImage(Astro.url.pathname);
 
@@ -82,6 +81,5 @@ const image = resolveOgImageUrl(_image, Astro.site);
 
 {SITE.googleAnalyticsId && <GoogleAnalytics id={String(SITE.googleAnalyticsId)} partytown={false} />}
 
-<VercelAnalytics />
 
 <ExtraMetaTags />
