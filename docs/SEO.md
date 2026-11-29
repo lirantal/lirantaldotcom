@@ -134,4 +134,4 @@ Start with crawlable HTML, accurate facts, and explicit crawler policies. Decide
 
 ## Share this guide with another site
 
-Provide the production URL, repository or deployment details, a few priority pages, and any relevant reports. An audit can start with public checks. Query-to-page attribution, Google's selected canonical, and 404 validation need access to the search property or the relevant export. Use the checks in this guide to reproduce each issue on the new site and choose fixes that fit its hosting platform and content.
+Provide the production URL, repository or deployment details, a few priority pages, and any relevant reports. An audit can start with public checks. Search Console reports provide query-to-page attribution and Google's selected canonical when available. Starting 404 validation requires signed-in access to the property. Use the checks in this guide to reproduce each issue on the new site and choose fixes that fit its hosting platform and content.
