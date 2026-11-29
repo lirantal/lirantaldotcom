@@ -19,7 +19,7 @@
 		}
 	}
 
-	window.onload = function () {
+	function initializeControls() {
 		attachEvent('[data-aw-toggle-menu]', 'click', function (elem) {
 			elem.classList.toggle('expanded');
 			elem.setAttribute('aria-expanded', String(elem.classList.contains('expanded')));
@@ -42,6 +42,11 @@
 			}
 		});
 		window.matchMedia('(min-width: 1024px)').addEventListener('change', closeMenu);
+		// A restored document can retain an open menu. Initial pageshow must
+		// preserve interactions made before the remaining resources loaded.
+		window.addEventListener('pageshow', function (event) {
+			if (event.persisted) closeMenu();
+		});
 
 		function syncThemeToggles() {
 			const isDark = document.documentElement.classList.contains('dark');
@@ -55,14 +60,6 @@
 			localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
 			syncThemeToggles();
 		});
-	};
-	window.onpageshow = function () {
-		const elem = document.querySelector('[data-aw-toggle-menu]');
-		if (elem) {
-			elem.classList.remove('expanded');
-			elem.setAttribute('aria-expanded', 'false');
-		}
-		document.body.classList.remove('overflow-hidden');
-		document.getElementById('menu')?.classList.add('hidden');
-	};
+	}
+	document.addEventListener('DOMContentLoaded', initializeControls, { once: true });
 </script>
