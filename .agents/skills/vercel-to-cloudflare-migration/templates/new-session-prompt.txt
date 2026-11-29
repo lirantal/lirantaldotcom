@@ -7,7 +7,7 @@ Read its referenced files from the same source directory as needed.
 I want to migrate this existing Vercel app to Cloudflare:
 - Repository: FILL
 - Domain(s): FILL
-- Cloudflare account: default (verify its current account ID; do not assume a CLI default)
+- Cloudflare account: FILL (verify its current account ID; do not assume a CLI default)
 - Existing migration branch/PR/handoff, if any: FILL
 - Hosting/data/services to preserve or exclude: FILL
 

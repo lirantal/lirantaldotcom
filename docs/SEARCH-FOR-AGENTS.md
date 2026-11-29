@@ -1,6 +1,6 @@
 # Cloudflare Search for Agents rollout
 
-[Issue #80](https://github.com/lirantal/lirantaldotcom/issues/80) tracks the pilot and public documentation. The target is the active `lirantal.com` zone in the `default` account identified in [the hosting runbook](CLOUDFLARE-MIGRATION.md). The indexed source is `https://lirantal.com`. Keep **Include subdomains** off. The separate checkout hostname is outside the pilot.
+[Issue #80](https://github.com/lirantal/lirantaldotcom/issues/80) tracks the pilot and public documentation. The target is the active `lirantal.com` zone in the `lirantal-web` account identified in [the hosting runbook](CLOUDFLARE-MIGRATION.md). The indexed source is `https://lirantal.com`. Keep **Include subdomains** off. The separate checkout hostname is outside the pilot.
 
 ## Record the baseline
 
