@@ -93,12 +93,12 @@ At that stage, both blocking CSS bundles were retained. The smaller `permalinks`
 
 ## Validation workflow
 
-- Use Node 24+, install the declared dependencies, and run `ASTRO_TELEMETRY_DISABLED=1 npm run build`. Run the full production command so Pagefind, Markdown twins, and Vercel routing are generated.
-- Run `npm test`, `npm run lint`, `npm run check:links`, and `npm run check:social`.
-- Serve the completed `dist/` build on port 4321 (for example, `python -m http.server 4321 --directory dist`) and run `npm run test:performance`. Install Playwright's Chromium with `npx playwright install chromium`, or set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium` when using the system browser. Set `PERFORMANCE_BASE_URL` to test a Vercel preview instead. This suite is separate from the fast Node tests and requires a running website.
+- Use Node 24+ and follow the [Cloudflare build and local validation steps](CLOUDFLARE-MIGRATION.md#build-and-local-validation) so the build includes Pagefind, Markdown twins, and the Worker routing manifest.
+- Run `npm test`, `npm run lint`, `node scripts/check-internal-links.mjs dist`, and `node scripts/check-social-cards.mjs dist`.
+- Start the local Worker and run `PERFORMANCE_BASE_URL=http://127.0.0.1:8787 npm run test:performance`. Install Playwright's Chromium with `npx playwright install chromium`, or set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium` when using the system browser. Set `PERFORMANCE_BASE_URL` to the deployed URL to test a Cloudflare preview.
 - Inspect cold browser loads at 390px, an intermediate width, and 1440px in light/dark modes. Check image decoding, selected `currentSrc`, transferred bytes, intrinsic dimensions, and absence of overflow.
 - Compare sequential mobile Lighthouse runs for the three baseline URLs. Keep raw reports outside the repository; record measured results and limitations here.
-- After opening the PR, use the exact Vercel deployment URL for this commit. Verify deployment identity, status codes, asset headers, Pagefind search, Markdown negotiation, diagram rendering, and theme toggling. Local static serving does not emulate Vercel routing or Cloudflare transformations.
+- After opening the PR, use the Cloudflare preview URL for the commit under review. Verify deployment identity, status codes, asset headers, Pagefind search, Markdown negotiation, diagram rendering, and theme toggling.
 - After deployment and a suitable field-data window, inspect Cloudflare LCP by URL, device, country, and traffic volume. Compare like periods; aggregate email summaries cannot identify the responsible URL or element.
 
 ## PageSpeed CSS isolation: November 13, 2026
