@@ -111,6 +111,55 @@ test('portrait preserves responsive geometry, priority, and themes', async (t) =
 	}
 });
 
+test('mobile navigation works while the eager portrait is still loading', async (t) => {
+	const page = await pageFor(t, { hasTouch: true });
+	const portrait = /\/liran-tal-portrait-cutout\.[^/]+\.(?:avif|webp)$/;
+	const { promise: imageReleased, resolve: releaseImage } = Promise.withResolvers();
+	await page.addInitScript(() => {
+		window.addEventListener('pageshow', () => {
+			document.documentElement.dataset.testPageShown = 'true';
+		});
+	});
+	await page.route(portrait, async (route) => {
+		await imageReleased;
+		await route.continue();
+	});
+	const toggle = page.getByRole('button', { name: 'Toggle Menu' });
+	const menu = page.locator('#menu');
+
+	try {
+		const [, response] = await Promise.all([
+			page.waitForRequest(portrait),
+			page.goto(base, { waitUntil: 'domcontentloaded' }),
+		]);
+		assert.equal(response.status(), 200);
+		assert.equal(await page.evaluate(() => document.readyState), 'interactive');
+		await toggle.tap();
+		assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+		assert.ok(await menu.isVisible());
+	} finally {
+		releaseImage();
+	}
+
+	await page.locator('html[data-test-page-shown]').waitFor({ state: 'attached' });
+	await page.locator('.refined-portrait').evaluate((image) => image.decode());
+	assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+	assert.ok(await menu.isVisible());
+
+	await page.keyboard.press('Escape');
+	assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+	assert.ok(await menu.isHidden());
+	assert.equal(await toggle.evaluate((button) => button === document.activeElement), true);
+	assert.equal(await page.locator('body').evaluate((body) => body.classList.contains('overflow-hidden')), false);
+
+	await toggle.tap();
+	await menu.getByRole('link', { name: 'Blog', exact: true }).tap();
+	await page.waitForURL(/\/writing\/?$/);
+	await page.goBack();
+	assert.ok(await menu.isHidden());
+	assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+});
+
 test('metadata-only pages exclude embed CSS while embedded articles retain it', async (t) => {
 	for (const path of ['/', '/writing', '/blog/2019-10-04_jsconf-budapest-review']) {
 		const page = await pageFor(t);
