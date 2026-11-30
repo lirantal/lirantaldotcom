@@ -11,7 +11,7 @@ import { blogRedirects } from '../legacy-blog-redirects.mjs';
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
-test('postbuild emits heading-led twins for HTML, API pages, and llms indexes into both outputs', async () => {
+test('postbuild emits heading-led twins for HTML, API pages, and llms indexes in the Cloudflare build', async () => {
 	const fixture = await fs.mkdtemp(path.join(os.tmpdir(), 'markdown-pages-'));
 	try {
 		const write = async (name, content) => {
@@ -50,17 +50,6 @@ test('postbuild emits heading-led twins for HTML, API pages, and llms indexes in
 		await write('dist/api/llms.txt', '# Public API\n\nRead-only resources.');
 		await write('dist/speaking/llms.txt', 'Speaking resources.');
 		await write('dist/_errors/api-not-found.json', '{"status":404}');
-		const assetCacheRoute = {
-			src: '^/_astro/(.*)$',
-			headers: { 'cache-control': 'public, max-age=31536000, immutable' },
-			continue: true,
-		};
-		await write(
-			'.vercel/output/config.json',
-			JSON.stringify({ version: 3, routes: [{ src: '^/(.*)/$', status: 308 }, { handle: 'filesystem' }, assetCacheRoute] })
-		);
-		await fs.mkdir(path.join(fixture, '.vercel/output/static'), { recursive: true });
-
 		const generate = () => exec(process.execPath, [path.join(fixture, 'scripts/generate-markdown-pages.mjs')]);
 		await generate();
 		const twins = [
@@ -77,56 +66,16 @@ test('postbuild emits heading-led twins for HTML, API pages, and llms indexes in
 		assert.equal(manifest.markdown['/api/posts/cursor/0.json'].destination, '/_markdown/api/posts/cursor/0.json.md');
 		assert.ok(manifest.notFoundTokens > 0);
 		assert.ok(manifest.redirects.some((entry) => new RegExp(entry.src).test('/speaking-events')));
-		const configPath = path.join(fixture, '.vercel/output/config.json');
-		const config = JSON.parse(await fs.readFile(configPath, 'utf8'));
-		const filesystem = config.routes.findIndex((route) => route.handle === 'filesystem');
-		const trailingSlash = config.routes.findIndex((route) => route.src === '^/(.*)/$');
-		const feedNoindex = config.routes.findIndex((route) => route.src === '^/rss\\.xml$');
-		assert.ok(feedNoindex >= 0 && feedNoindex < filesystem);
-		assert.equal(config.routes[feedNoindex].headers['X-Robots-Tag'], 'noindex');
 		for (const [source, destination] of Object.entries(blogRedirects)) {
 			const redirect = manifest.redirects.find((entry) => new RegExp(entry.src).test(source));
 			assert.equal(redirect?.status, 301);
 			assert.equal(redirect.headers.Location, destination);
-			const vercelRedirect = config.routes.find((entry) => entry.src === redirect.src);
-			assert.deepEqual(vercelRedirect, redirect);
-			assert.ok(config.routes.indexOf(vercelRedirect) < trailingSlash);
-			assert.ok(config.routes.indexOf(vercelRedirect) < config.routes.findIndex((route) => route.handle === 'filesystem'));
 		}
-		const cacheRoute = config.routes.find((route) => route.src === assetCacheRoute.src);
-		assert.deepEqual(
-			cacheRoute,
-			{
-				...assetCacheRoute,
-				headers: { ...assetCacheRoute.headers, 'Cloudflare-CDN-Cache-Control': 'public, max-age=31536000, immutable' },
-			},
-			'postbuild must repair the adapter asset cache policy before filesystem handling'
-		);
-		assert.equal(config.routes.filter((route) => route.src === assetCacheRoute.src).length, 1);
-		assert.ok(config.routes.indexOf(cacheRoute) < config.routes.findIndex((route) => route.handle === 'filesystem'));
-		for (const [source, destination] of [
-			['/speaking-events', '/speaking/events'],
-			['/speaking-talks-example', '/speaking/talks/example'],
-		]) {
-			const redirect = config.routes.find((route) => route.status === 308 && new RegExp(route.src).test(source));
-			assert.ok(redirect);
-			assert.equal(redirect.headers.Location.replace('$1', source.match(new RegExp(redirect.src))[1]), destination);
-			assert.ok(config.routes.indexOf(redirect) < config.routes.findIndex((route) => route.handle === 'filesystem'));
-		}
-		assert.ok(
-			!config.routes.some((route) => route.status === 308 && new RegExp(route.src).test('/speaking-talks-unknown'))
-		);
 		for (const twin of twins) {
 			const markdown = await fs.readFile(path.join(fixture, 'dist', twin), 'utf8');
 			assert.match(markdown, /^# .+\n/);
 			assert.equal(await fs.readFile(path.join(fixture, 'dist/_markdown', twin), 'utf8'), markdown);
-			assert.equal(await fs.readFile(path.join(fixture, '.vercel/output/static', twin), 'utf8'), markdown);
-			assert.equal(config.overrides[twin].contentType, 'text/markdown; charset=utf-8');
-			const negotiation = config.routes.find((route) => route.dest === `/_markdown/${twin}`);
-			assert.ok(negotiation);
-			assert.ok(!Object.keys(negotiation.headers).some((key) => key.toLowerCase().includes('cache-control')));
-			assert.equal(negotiation.headers.Vary, 'Accept');
-			assert.ok(config.routes.indexOf(negotiation) < config.routes.findIndex((route) => route.handle === 'filesystem'));
+
 		}
 		const homeMarkdown = await fs.readFile(path.join(fixture, 'dist/index.md'), 'utf8');
 		assert.equal(
@@ -139,7 +88,7 @@ test('postbuild emits heading-led twins for HTML, API pages, and llms indexes in
 		await assert.rejects(fs.access(path.join(fixture, 'dist/_errors/api-not-found.json.md')));
 		await assert.rejects(fs.access(path.join(fixture, 'dist/api/posts/cursor/100.json.md')));
 		await generate();
-		assert.deepEqual(JSON.parse(await fs.readFile(configPath, 'utf8')), config, 'postbuild should be repeatable');
+		assert.deepEqual(JSON.parse(await fs.readFile(path.join(fixture, 'cloudflare/.cloudflare/routes.json'), 'utf8')), manifest, 'postbuild should be repeatable');
 	} finally {
 		await fs.rm(fixture, { recursive: true, force: true });
 	}

@@ -39,8 +39,7 @@ export function legacySpeakingRedirects(paths) {
 		if (!groups.has(family)) groups.set(family, []);
 		groups.get(family).push(escapeRegex(parts[2]));
 	}
-	// Batch exact slug allowlists to stay below Vercel's 2,048-route deployment limit.
-	// Keep each regex short as well; the existing Markdown routes consume most of the route budget.
+	// Keep each allowlist regular expression short.
 	for (const [family, slugs] of groups) {
 		let batch = [];
 		const emit = () =>

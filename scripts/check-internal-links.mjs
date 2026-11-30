@@ -4,13 +4,13 @@ import { SITE } from '../src/config.mjs';
 
 // Check the actual deploy bundle, including postbuild Markdown and Pagefind files.
 const root = path.resolve(new URL('..', import.meta.url).pathname);
-const site = process.argv[2] ? path.resolve(process.argv[2]) : path.join(root, '.vercel/output/static');
+const site = process.argv[2] ? path.resolve(process.argv[2]) : path.join(root, 'dist');
 const origin = new URL(SITE.origin);
 const files = await collectFiles(site);
 const deployed = new Set(files.map((file) => path.relative(site, file).split(path.sep).join('/')));
-const { redirects = [] } = JSON.parse(await fs.readFile(path.join(root, 'vercel.json'), 'utf8'));
+const { redirects = [] } = JSON.parse(await fs.readFile(path.join(root, 'cloudflare/http-policy.json'), 'utf8'));
 const redirected = new Set(
-	redirects.filter((route) => !route.has && !route.source.includes(':')).map((route) => route.source)
+	redirects.filter((route) => !route.host && !route.source.includes(':')).map((route) => route.source)
 );
 const failures = new Set();
 let pages = 0;

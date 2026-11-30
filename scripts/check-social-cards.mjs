@@ -108,5 +108,5 @@ export async function checkSocialCards(site) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	const root = fileURLToPath(new URL('..', import.meta.url));
-	await checkSocialCards(process.argv[2] ? path.resolve(process.argv[2]) : path.join(root, '.vercel/output/static'));
+	await checkSocialCards(process.argv[2] ? path.resolve(process.argv[2]) : path.join(root, 'dist'));
 }

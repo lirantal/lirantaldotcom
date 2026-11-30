@@ -15,7 +15,6 @@ export default tseslint.config(
 			'cloudflare/node_modules/**',
 			'node_modules/**',
 			'.astro/**',
-			'.vercel/**',
 			'public/**',
 			'.github/**',
 			// Vendored third-party agent skills (installed by apm) and apm's download cache.

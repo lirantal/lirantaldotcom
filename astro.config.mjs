@@ -1,7 +1,6 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { defineConfig } from 'astro/config';
-import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 import { SITE } from './src/config.mjs';
 import { canonicalSitemap } from './scripts/canonical-sitemap.mjs';
@@ -25,7 +24,6 @@ export default defineConfig({
 		port: 3001,
 	},
 	output: 'static',
-	adapter: process.env.ASTRO_DEPLOY_TARGET === 'cloudflare' ? undefined : vercel(),
 	trailingSlash: 'never',
 	integrations: [
 		canonicalSitemap(),

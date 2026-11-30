@@ -20,7 +20,7 @@
     "blog:compress-images": "node scripts/compress-large-blog-images.mjs",
     "subfont": "if [ -d dist/client ]; then subfont -ir --no-fallbacks --silent --root dist/client; else subfont -ir --no-fallbacks --silent --root dist; fi",
     "check:social": "node scripts/check-social-cards.mjs",
-    "build:cloudflare": "ASTRO_DEPLOY_TARGET=cloudflare npm run build && node scripts/prepare-cloudflare.mjs",
+    "build:cloudflare": "npm run build && node scripts/prepare-cloudflare.mjs",
     "cf:install": "npm install --prefix cloudflare --no-package-lock",
     "cf:build": "cd cloudflare && ./node_modules/.bin/cf build",
     "cf:dev": "cd cloudflare && ./node_modules/.bin/cf dev",
@@ -31,7 +31,6 @@
     "@astrojs/mdx": "^5.0.4",
     "@astrojs/rss": "^4.0.18",
     "@astrojs/sitemap": "^3.7.2",
-    "@astrojs/vercel": "^10.0.6",
     "@tailwindcss/vite": "^4.2.4",
     "@astrolib/analytics": "^0.6.1",
     "@astrolib/seo": "1.0.0-beta.8",
@@ -86,7 +85,6 @@
   },
   "dependencies": {
     "@astrojs/solid-js": "^6.0.1",
-    "@vercel/analytics": "^2.0.1",
     "mermaid": "^11.14.0",
     "solid-js": "^1.9.10",
     "pagefind": "^1.5.2"
