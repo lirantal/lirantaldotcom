@@ -13,7 +13,7 @@ export const NAVIGATION = [
 	{ href: '/open-source', label: 'Open source' },
 	{ href: '/#books', label: 'Books' },
 	{ href: '/speaking', label: 'Speaking' },
-	{ href: '/hire-me', label: 'Hire me' },
+	{ href: '/cv', label: 'CV' },
 ];
 
 export const SPEAKING = {

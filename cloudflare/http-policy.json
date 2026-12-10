@@ -147,6 +147,12 @@
   ],
   "redirects": [
     {
+      "source": "/hire-me",
+      "destination": "/cv",
+      "permanent": true,
+      "preserveQuery": true
+    },
+    {
       "source": "/games-chatgpt-chat-meme-generator",
       "destination": "/games/chatgpt-chat-meme-generator",
       "permanent": true
