@@ -1,0 +1,91 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+	labelledBy: string;
+	steps: { title: string; description: string; icon: string }[];
+}
+
+const { labelledBy, steps } = Astro.props;
+---
+
+<ol class="workflow-steps" aria-labelledby={labelledBy} role="list">
+	{
+		steps.map(({ title, description, icon }, index) => (
+			<li>
+				<div class="step-heading">
+					<Icon name={icon} aria-hidden="true" />
+					<h4>{title}</h4>
+				</div>
+				<p>{description}</p>
+				{index < steps.length - 1 && <Icon class="step-arrow" name="tabler:arrow-right" aria-hidden="true" />}
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	.workflow-steps {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		position: relative;
+		padding: 1rem;
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--paper);
+	}
+
+	.step-heading {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+
+	.step-heading svg {
+		flex: 0 0 1.125rem;
+		height: 1.125rem;
+	}
+
+	h4 {
+		margin: 0;
+		font-size: 1rem;
+		font-weight: 700;
+		line-height: 1.3;
+	}
+
+	p {
+		margin: 0.45rem 0 0;
+		color: var(--muted);
+		font-size: 0.875rem;
+		line-height: 1.55;
+	}
+
+	.step-arrow {
+		position: absolute;
+		top: 50%;
+		left: calc(100% + 0.625rem);
+		width: 0.875rem;
+		height: 0.875rem;
+		color: var(--muted);
+		transform: translate(-50%, -50%);
+	}
+
+	@media (max-width: 760px) {
+		.workflow-steps {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.step-arrow {
+			top: calc(100% + 0.625rem);
+			left: 50%;
+			transform: translate(-50%, -50%) rotate(90deg);
+		}
+	}
+</style>

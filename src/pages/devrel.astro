@@ -2,6 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import RelationshipMap from '~/components/devrel/RelationshipMap.astro';
 import PracticeExplorer from '~/components/devrel/PracticeExplorer.astro';
+import WorkflowSteps from '~/components/devrel/WorkflowSteps.astro';
 import Layout from '~/layouts/PageLayout.astro';
 import { getCanonical } from '~/utils/permalinks';
 
@@ -19,9 +20,14 @@ const principles = [
 			'Developers should be able to run the example, inspect the methodology, and see where a claim stops holding up. I want what I publish to be useful even to someone who never becomes a customer.',
 	},
 	{
-		title: 'Give product advocacy a technical job.',
+		title: 'Show where the product helps.',
 		description:
-			'Use the product the way a developer would. Show exactly where it helps in a real workflow, then bring the gaps back to product and engineering with enough detail to act on.',
+			'Use the product the way a developer would. A short demo should show how it solves a real problem and leave people with something they can try.',
+	},
+	{
+		title: 'Help decide what gets built.',
+		description:
+			'I pay attention to problems developers keep working around, from GitHub issues to conversations at meetups. A small tool or prototype lets me test whether the problem is worth solving. I bring what I learn back to product and engineering to help decide what to build next.',
 	},
 	{
 		title: 'Take responsibility for the commons.',
@@ -32,6 +38,48 @@ const principles = [
 		title: 'Measure what people do next.',
 		description:
 			'I use reach to understand discovery. I look at repeat participation, adoption, and changes to the product to see whether the work mattered. Each program deserves a measure that matches its purpose.',
+	},
+];
+
+const launchSteps = [
+	{
+		title: 'See it',
+		description:
+			'Show the feature or integration solving a real problem. Views tell me whether the story reached people.',
+		icon: 'tabler:eye',
+	},
+	{
+		title: 'Try it',
+		description:
+			'Give people a runnable demo, template, or tool they can use today. Look for traffic to the artifact and a first useful result.',
+		icon: 'tabler:player-play',
+	},
+	{
+		title: 'Use it again',
+		description:
+			'Check whether people return or take the tool into their own workflows. That helps me decide where to invest next.',
+		icon: 'tabler:repeat',
+	},
+];
+
+const agentSteps = [
+	{
+		title: 'Find the context',
+		description:
+			'Make the quickstart and project instructions easy to find. A spec can spell out what a successful result looks like.',
+		icon: 'tabler:book',
+	},
+	{
+		title: 'Run the task',
+		description:
+			'Give the agent a runnable example and a way to act through a CLI, API, or MCP tool. Check that it reaches the expected result.',
+		icon: 'tabler:terminal',
+	},
+	{
+		title: 'Recover from failure',
+		description:
+			'Try the task with a missing setting. Keep logs concise and give errors a searchable code, enough context, and a clear next step.',
+		icon: 'tabler:tool',
 	},
 ];
 
@@ -52,8 +100,8 @@ const advisorDimensions = [
 				<h2 class="definition-heading">What is DevRel?</h2>
 				<p>
 					I think of DevRel as the work of building relationships with developers and acting on what you learn. That
-					means making things people can use, giving product teams a firsthand view of how developers work, and
-					contributing to the open-source ecosystems we all rely on.
+					means making things people can use, helping product teams decide what to build, and contributing to the
+					open-source ecosystems we all rely on.
 				</p>
 				<div class="devrel-actions">
 					<a class="forma-button" href="#manifesto">Read the manifesto</a>
@@ -85,15 +133,31 @@ const advisorDimensions = [
 			</div>
 		</section>
 
-		<section id="practice" class="forma-wrap devrel-section editorial-split" aria-labelledby="practice-heading">
-			<header>
-				<h2 id="practice-heading">How I practice DevRel</h2>
-				<p>
-					At Snyk, I organize our work around three areas. Each has its own way to contribute to the product, support
-					developers, and assess the results.
-				</p>
-			</header>
-			<PracticeExplorer />
+		<section id="practice" class="forma-wrap devrel-section" aria-labelledby="practice-heading">
+			<div class="editorial-split">
+				<header>
+					<h2 id="practice-heading">How I practice DevRel</h2>
+					<p>
+						At Snyk, I organize our work around three areas. Each has its own way to contribute to the product, support
+						developers, and assess the results.
+					</p>
+				</header>
+				<PracticeExplorer />
+			</div>
+			<div class="workflow-panel launch-workflow">
+				<header>
+					<h3 id="launch-workflow-heading">Give developers something they can use</h3>
+					<p>
+						In a launch, I call this the gift. A demo shows what’s possible, and a tool, template, or integration gives
+						developers a way to try it for themselves.
+					</p>
+				</header>
+				<WorkflowSteps labelledBy="launch-workflow-heading" steps={launchSteps} />
+				<div class="devrel-actions">
+					<a href="/blog/devrel-engagement-gtm-tactics-on-x-twitter">How I approach launches on X</a>
+					<a href="#snyk-advisor">See the Snyk Advisor example</a>
+				</div>
+			</div>
 		</section>
 
 		<section id="snyk" class="devrel-band" aria-labelledby="snyk-heading">
@@ -193,32 +257,38 @@ const advisorDimensions = [
 		</section>
 
 		<section id="ai" class="forma-wrap outlook-wrap" aria-labelledby="outlook-heading">
-			<div class="outlook editorial-split">
-				<header>
-					<h2 id="outlook-heading">DevRel in the age of AI</h2>
-					<p>
-						Coding agents now read our docs, try our tools, and act on what they find. That changes what I build and how
-						I test it.
-					</p>
-				</header>
-				<div>
-					<ul>
-						<li>
-							<strong>Test the agent’s path.</strong> Can it find the right docs, run the example, and recover when something
-							fails?
-						</li>
-						<li>
-							<strong>Publish evidence people can check.</strong> Show the workflow, the methodology, and where the results
-							vary.
-						</li>
-						<li>
-							<strong>Stay close to practitioners.</strong> Listen to what people are trying to build and use your own judgment
-							about where the team can help.
-						</li>
-					</ul>
-					<a class="forma-button" href="/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding-agents"
-						>Read my DevRel outlook</a
-					>
+			<div class="outlook">
+				<div class="editorial-split outlook-intro">
+					<header>
+						<h2 id="outlook-heading">DevRel in the age of AI</h2>
+						<p>
+							Coding agents now read our docs, try our tools, and act on what they find. I want developers to be able to
+							hand an agent a real task and see it through.
+						</p>
+					</header>
+					<div>
+						<p>
+							When prototypes are cheap to build, I can test more ideas and stop sooner when one fails to get traction.
+							That makes firsthand conversations and evidence other people can reproduce even more useful in deciding
+							what to build.
+						</p>
+						<div class="devrel-actions">
+							<a class="forma-button" href="/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding-agents">
+								Read my DevRel outlook
+							</a>
+						</div>
+					</div>
+				</div>
+				<div class="workflow-panel agent-workflow">
+					<header>
+						<h3 id="agent-workflow-heading">Run the quickstart with a coding agent</h3>
+						<p>Give it a sample repo and ask it to complete one task with your tool. Watch where it gets stuck.</p>
+					</header>
+					<WorkflowSteps labelledBy="agent-workflow-heading" steps={agentSteps} />
+					<div class="devrel-actions">
+						<a href="/blog/five-pillars-augmented-agentic-software-development">Five pillars of agentic development</a>
+						<a href="/blog/ai-first-devtool-companies-and-devrel">Designing products for agent workflows</a>
+					</div>
 				</div>
 			</div>
 		</section>
@@ -466,17 +536,28 @@ const advisorDimensions = [
 		background: var(--surface);
 	}
 
-	.outlook ul {
-		margin: 0 0 1.35rem;
-		padding-left: 1.2rem;
-		color: var(--muted);
+	.workflow-panel {
+		display: grid;
+		gap: 1.25rem;
 	}
 
-	.outlook li + li {
-		margin-top: 0.6rem;
+	.launch-workflow {
+		margin-top: clamp(2rem, 5vw, 3.75rem);
+		padding: clamp(1.25rem, 4vw, 2rem);
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--surface);
 	}
-	.outlook strong {
-		color: var(--ink);
+
+	.agent-workflow {
+		margin-top: clamp(1.75rem, 4vw, 2.75rem);
+		padding-top: clamp(1.75rem, 4vw, 2.75rem);
+		border-top: 1px solid var(--rule);
+	}
+
+	.workflow-panel .devrel-actions,
+	.outlook-intro > div > p {
+		margin-top: 0;
 	}
 
 	@media (max-width: 760px) {
