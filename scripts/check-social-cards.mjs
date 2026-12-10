@@ -16,7 +16,7 @@ export function expectedCardPrefix(route) {
 		'/research/reports': 'reports',
 		'/research/advisories': 'advisories',
 		'/media': 'media',
-		'/hire-me': 'hire-me',
+		'/cv': 'cv',
 		'/books/nodejs-secure-coding': 'books',
 		'/recognitions': 'recognitions',
 	};

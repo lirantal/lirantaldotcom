@@ -100,9 +100,9 @@ async function loadSocialCards(): Promise<SocialCard[]> {
 			detail: 'Developer advocacy, open source, and security research.',
 		},
 		{
-			key: 'hire-me',
-			paths: ['/hire-me'],
-			section: 'Work with me',
+			key: 'cv',
+			paths: ['/cv'],
+			section: 'CV',
 			title: 'Developer advocacy.\nOpen source.\nSecurity research.',
 		},
 		{
