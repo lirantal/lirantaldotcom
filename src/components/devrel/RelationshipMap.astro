@@ -1,0 +1,168 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<figure class="relationship-map">
+	<figcaption>Where DevRel works</figcaption>
+	<div class="map-canvas">
+		<div class="map-hub"><Icon name="tabler:arrows-exchange" aria-hidden="true" />DevRel</div>
+		<ul>
+			<li>
+				<a href="#practice">
+					<Icon name="tabler:code" aria-hidden="true" />
+					<span><strong>Developers</strong><small>Use tools, learn, and share feedback</small></span>
+				</a>
+			</li>
+			<li>
+				<a href="#snyk">
+					<Icon name="tabler:layers-intersect" aria-hidden="true" />
+					<span><strong>Product teams</strong><small>Learn from real workflows and ship improvements</small></span>
+				</a>
+			</li>
+			<li>
+				<a href="#ecosystem">
+					<Icon name="tabler:users-group" aria-hidden="true" />
+					<span><strong>Open-source ecosystems</strong><small>Build shared tools and practices</small></span>
+				</a>
+			</li>
+		</ul>
+	</div>
+</figure>
+
+<style>
+	.relationship-map {
+		margin: 0;
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--surface);
+	}
+
+	figcaption {
+		padding: 0.65rem 1.1rem;
+		border-bottom: 1px solid var(--rule);
+		font-size: 0.8125rem;
+		font-weight: 650;
+	}
+
+	.map-canvas {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		padding: clamp(1rem, 3vw, 2rem);
+	}
+
+	.map-hub {
+		display: grid;
+		justify-items: center;
+		gap: 0.125rem;
+		padding: 0.7rem;
+		border-radius: 6px;
+		background: var(--accent);
+		color: var(--on-accent);
+		font-size: 0.75rem;
+		font-weight: 700;
+	}
+
+	.map-hub svg {
+		width: 1.5rem;
+		height: 1.5rem;
+	}
+
+	ul {
+		position: relative;
+		display: grid;
+		gap: 0.65rem;
+		margin: 0;
+		padding: 0 0 0 2rem;
+		list-style: none;
+	}
+
+	ul::before,
+	li::before {
+		position: absolute;
+		content: '';
+		background: var(--muted);
+	}
+
+	ul::before {
+		inset: 0.5rem auto 0.5rem 0.95rem;
+		width: 1px;
+	}
+
+	li {
+		position: relative;
+		display: flex;
+		align-items: center;
+	}
+
+	li::before {
+		left: -1.05rem;
+		width: 1.05rem;
+		height: 1px;
+	}
+
+	li:first-child::after,
+	li:last-child::after {
+		position: absolute;
+		left: -1.1rem;
+		width: 3px;
+		height: calc(50% - 0.5px);
+		background: var(--surface);
+		content: '';
+	}
+
+	li:first-child::after {
+		top: 0;
+	}
+	li:last-child::after {
+		bottom: 0;
+	}
+
+	li:nth-child(2)::before {
+		left: -2rem;
+		width: 2rem;
+	}
+
+	a {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		width: 100%;
+		padding: 0.65rem 0.8rem;
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--paper);
+		color: var(--ink);
+		text-decoration: none;
+	}
+
+	a:hover,
+	a:focus-visible {
+		border-color: var(--muted);
+	}
+
+	a:hover strong,
+	a:focus-visible strong {
+		text-decoration: underline;
+	}
+
+	a svg {
+		flex: 0 0 1.125rem;
+		height: 1.125rem;
+	}
+
+	strong,
+	small {
+		display: block;
+		line-height: 1.4;
+	}
+
+	strong {
+		font-size: 0.875rem;
+	}
+	small {
+		margin-top: 0.2rem;
+		color: var(--muted);
+		font-size: 0.75rem;
+	}
+</style>
