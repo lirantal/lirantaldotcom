@@ -149,7 +149,8 @@
     {
       "source": "/hire-me",
       "destination": "/cv",
-      "permanent": true
+      "permanent": true,
+      "preserveQuery": true
     },
     {
       "source": "/games-chatgpt-chat-meme-generator",

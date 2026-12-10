@@ -147,6 +147,18 @@ test('Cloudflare preserves host and exact legacy redirects', async () => {
 	assert.equal((await fetch(request('/speaking-events-unknown'), env)).status, 404);
 });
 
+test('Cloudflare preserves query parameters when redirecting to the CV', async () => {
+	for (const [path, location] of [
+		['/hire-me', '/cv'],
+		['/hire-me?utm_source=newsletter', '/cv?utm_source=newsletter'],
+		['/hire-me/?tag=dev%2Brel&tag=security', '/cv?tag=dev%2Brel&tag=security'],
+	]) {
+		const response = await fetch(request(path), env);
+		assert.equal(response.status, 308);
+		assert.equal(response.headers.get('location'), location);
+	}
+});
+
 test('Cloudflare streams video ranges and rejects unsatisfiable ranges', async () => {
 	let lastOptions;
 	const metadata = { size: 10, httpEtag: '"video"', uploaded: new Date('2026-01-01'), writeHttpMetadata() {} };

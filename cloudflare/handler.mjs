@@ -51,13 +51,13 @@ export function createHandler({ markdown, redirects, media, policy, notFoundToke
 			return finish(result, headers);
 		}
 
-		// These host-specific redirects must precede page negotiation and canonicalization.
+		// Policy redirects precede page negotiation and canonicalization.
 		for (const rule of policy.redirects) {
 			if (rule.has?.some(({ type, value }) => type === 'host' && url.hostname !== value)) continue;
 			const matches = rule.source.endsWith('/:path*')
 				? route === rule.source.slice(0, -7) || route.startsWith(`${rule.source.slice(0, -7)}/`)
 				: route === rule.source;
-			if (matches) return redirect(rule.destination);
+			if (matches) return redirect(rule.preserveQuery ? `${rule.destination}${url.search}` : rule.destination);
 		}
 		const canonicalOrigin = url.hostname === 'www.lirantal.com' ? 'https://lirantal.com' : '';
 		for (const rule of legacyRedirects) {
