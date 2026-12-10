@@ -1,0 +1,490 @@
+---
+import { Icon } from 'astro-icon/components';
+import RelationshipMap from '~/components/devrel/RelationshipMap.astro';
+import PracticeExplorer from '~/components/devrel/PracticeExplorer.astro';
+import Layout from '~/layouts/PageLayout.astro';
+import { getCanonical } from '~/utils/permalinks';
+
+const meta = {
+	title: 'Developer Relations by Liran Tal — philosophy and practice',
+	description:
+		'Liran Tal’s Developer Relations manifesto, with examples from Snyk, the Node.js Foundation, and OWASP, and a practitioner’s outlook on DevRel in the age of AI.',
+	canonical: getCanonical('/devrel'),
+};
+
+const principles = [
+	{
+		title: 'Show your work.',
+		description:
+			'Developers should be able to run the example, inspect the methodology, and see where a claim stops holding up. I want what I publish to be useful even to someone who never becomes a customer.',
+	},
+	{
+		title: 'Give product advocacy a technical job.',
+		description:
+			'Use the product the way a developer would. Show exactly where it helps in a real workflow, then bring the gaps back to product and engineering with enough detail to act on.',
+	},
+	{
+		title: 'Take responsibility for the commons.',
+		description:
+			'Community includes the people who triage reports, document decisions, and make it easier for the next person to contribute. I look for work the ecosystem needs and a way to keep it going.',
+	},
+	{
+		title: 'Measure what people do next.',
+		description:
+			'I use reach to understand discovery. I look at repeat participation, adoption, and changes to the product to see whether the work mattered. Each program deserves a measure that matches its purpose.',
+	},
+];
+
+const advisorDimensions = [
+	{ icon: 'tabler:shield-check', title: 'Security', question: 'Are there known vulnerabilities?' },
+	{ icon: 'tabler:git-commit', title: 'Maintenance', question: 'Is the package actively maintained?' },
+	{ icon: 'tabler:trending-up', title: 'Popularity', question: 'How widely is it used?' },
+	{ icon: 'tabler:users-group', title: 'Community', question: 'Who contributes to it?' },
+];
+---
+
+<Layout {meta}>
+	<div class="devrel">
+		<section class="forma-wrap devrel-hero" aria-labelledby="devrel-title">
+			<div>
+				<h1 id="devrel-title">Developer<br />Relations</h1>
+				<p class="hero-premise">What I believe and how I practice it.</p>
+				<h2 class="definition-heading">What is DevRel?</h2>
+				<p>
+					I think of DevRel as the work of building relationships with developers and acting on what you learn. That
+					means making things people can use, giving product teams a firsthand view of how developers work, and
+					contributing to the open-source ecosystems we all rely on.
+				</p>
+				<div class="devrel-actions">
+					<a class="forma-button" href="#manifesto">Read the manifesto</a>
+					<a class="forma-button forma-button-secondary" href="#snyk">Explore the work</a>
+				</div>
+			</div>
+			<RelationshipMap />
+		</section>
+
+		<section id="manifesto" class="devrel-band" aria-labelledby="manifesto-heading">
+			<div class="forma-wrap devrel-section editorial-split">
+				<header>
+					<h2 id="manifesto-heading">What I believe about DevRel</h2>
+					<p>
+						I came to Developer Relations through engineering and open-source maintenance. Both taught me how much trust
+						depends on the quality of the work and how you handle the rough edges in public.
+					</p>
+				</header>
+				<div class="principles">
+					{
+						principles.map(({ title, description }) => (
+							<div class="principle">
+								<h3>{title}</h3>
+								<p>{description}</p>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section id="practice" class="forma-wrap devrel-section editorial-split" aria-labelledby="practice-heading">
+			<header>
+				<h2 id="practice-heading">How I practice DevRel</h2>
+				<p>
+					At Snyk, I organize our work around three areas. Each has its own way to contribute to the product, support
+					developers, and assess the results.
+				</p>
+			</header>
+			<PracticeExplorer />
+		</section>
+
+		<section id="snyk" class="devrel-band" aria-labelledby="snyk-heading">
+			<div class="forma-wrap devrel-section">
+				<header class="section-intro">
+					<h2 id="snyk-heading">DevRel at Snyk</h2>
+					<p>
+						Three projects that show what happened when we gave developers a tool, a place to work together, or evidence
+						they could test.
+					</p>
+				</header>
+				<article id="snyk-advisor" class="advisor-case">
+					<div class="advisor-story">
+						<h3>Snyk Advisor</h3>
+						<p class="case-premise">Help developers choose an open-source dependency.</p>
+						<p>
+							I led Advisor from launch through its early growth. We made package health searchable and free at the
+							point when a developer was deciding what to install. Advisor later became part of the core product.
+						</p>
+						<a href="https://snyk.io/advisor/">Explore Snyk Advisor</a>
+					</div>
+					<figure class="advisor-model">
+						<figcaption>What Advisor surfaced about a package</figcaption>
+						<dl>
+							{
+								advisorDimensions.map(({ icon, title, question }) => (
+									<div>
+										<dt>
+											<Icon name={icon} aria-hidden="true" />
+											{title}
+										</dt>
+										<dd>{question}</dd>
+									</div>
+								))
+							}
+						</dl>
+					</figure>
+				</article>
+				<div class="paired-cases">
+					<article id="the-big-fix">
+						<div class="case-evidence">597,000+<span>security fixes during the 2023 event</span></div>
+						<h3>The Big Fix</h3>
+						<p>
+							I led this community fix-a-thon with the DevRel team. Developers worked on security issues in their own
+							projects, learning how to fix what they found as they went.
+						</p>
+						<a href="https://snyk.io/blog/fixing-half-a-million-vulnerabilities/">Read the event results</a>
+					</article>
+					<article id="vulnbench">
+						<div class="case-evidence case-research">
+							<Icon name="tabler:microscope" aria-hidden="true" />
+							<span>Open benchmark and co-authored preprint</span>
+						</div>
+						<h3>Snyk VulnBench</h3>
+						<p>
+							I built the benchmark to study how reliably coding agents perform security reviews. We published the
+							benchmark and its methodology so others could run it and scrutinize the results.
+						</p>
+						<div class="devrel-actions">
+							<a href="https://github.com/snyk-labs/snyk-vulnbench">View the benchmark</a>
+							<a href="https://arxiv.org/abs/2606.15762">Read the preprint</a>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section id="ecosystem" class="forma-wrap devrel-section editorial-split" aria-labelledby="ecosystem-heading">
+			<header>
+				<h2 id="ecosystem-heading">Community and open source</h2>
+				<p>Some of the work I value most happens in working groups and volunteer-led projects.</p>
+			</header>
+			<div class="contribution-record">
+				<article>
+					<Icon name="tabler:brand-nodejs" aria-hidden="true" />
+					<div>
+						<h3>Node.js Foundation Ecosystem Security Working Group</h3>
+						<p>
+							I joined the vulnerability triage team in 2018. I contributed vulnerability records, a responsible
+							disclosure policy template, and working-group documentation.
+						</p>
+						<a href="/open-source/contributions#security-wg">See my working-group contributions</a>
+					</div>
+				</article>
+				<article>
+					<Icon name="tabler:school" aria-hidden="true" />
+					<div>
+						<h3>OWASP NodeGoat and CWE tooling</h3>
+						<p>
+							I co-lead NodeGoat, which gives people a hands-on way to learn about Node.js security. I also lead OWASP’s
+							CWE command-line tool and JavaScript SDK.
+						</p>
+						<a href="/open-source/contributions#owasp">Explore my OWASP work</a>
+					</div>
+				</article>
+			</div>
+		</section>
+
+		<section id="ai" class="forma-wrap outlook-wrap" aria-labelledby="outlook-heading">
+			<div class="outlook editorial-split">
+				<header>
+					<h2 id="outlook-heading">DevRel in the age of AI</h2>
+					<p>
+						Coding agents now read our docs, try our tools, and act on what they find. That changes what I build and how
+						I test it.
+					</p>
+				</header>
+				<div>
+					<ul>
+						<li>
+							<strong>Test the agent’s path.</strong> Can it find the right docs, run the example, and recover when something
+							fails?
+						</li>
+						<li>
+							<strong>Publish evidence people can check.</strong> Show the workflow, the methodology, and where the results
+							vary.
+						</li>
+						<li>
+							<strong>Stay close to practitioners.</strong> Listen to what people are trying to build and use your own judgment
+							about where the team can help.
+						</li>
+					</ul>
+					<a class="forma-button" href="/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding-agents"
+						>Read my DevRel outlook</a
+					>
+				</div>
+			</div>
+		</section>
+	</div>
+</Layout>
+
+<style>
+	.devrel :is(h1, h2, h3) {
+		margin: 0;
+		line-height: 1.12;
+		text-wrap: balance;
+	}
+
+	.devrel h1 {
+		font-size: clamp(3rem, 7.1vw, 6rem);
+		font-weight: 750;
+		letter-spacing: -0.04em;
+	}
+
+	.devrel h2 {
+		font-size: clamp(1.9rem, 4vw, 3rem);
+		font-weight: 720;
+		letter-spacing: -0.035em;
+	}
+
+	.devrel h3 {
+		font-size: clamp(1.15rem, 2vw, 1.5rem);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+	}
+
+	.devrel p {
+		max-width: 65ch;
+		margin: 0.75rem 0 0;
+		color: var(--muted);
+	}
+
+	.devrel a:not(.forma-button) {
+		font-weight: 650;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.devrel :is(section, article)[id] {
+		scroll-margin-top: 6rem;
+	}
+
+	.devrel-hero,
+	.editorial-split,
+	.advisor-case {
+		display: grid;
+		align-items: start;
+		gap: clamp(1.8rem, 5vw, 4.5rem);
+	}
+
+	.devrel-hero {
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+		align-items: center;
+		padding-block: clamp(3rem, 7vw, 6.5rem);
+	}
+
+	.devrel .hero-premise {
+		margin-top: 0.9rem;
+		color: var(--ink);
+		font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+		font-weight: 600;
+		line-height: 1.35;
+	}
+
+	.devrel .definition-heading {
+		margin-top: 1.65rem;
+		font-size: 1.125rem;
+		letter-spacing: 0;
+	}
+
+	.devrel-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem 1.1rem;
+		margin-top: 1.35rem;
+	}
+
+	.devrel-section {
+		padding-block: clamp(3rem, 6vw, 5.5rem);
+	}
+	.devrel-band {
+		border-block: 1px solid var(--rule);
+		background: var(--surface);
+	}
+
+	.editorial-split {
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+	}
+
+	.principles,
+	.contribution-record {
+		border-top: 1px solid var(--rule);
+	}
+
+	.principle,
+	.contribution-record article {
+		padding-block: 1.2rem;
+		border-bottom: 1px solid var(--rule);
+	}
+
+	.principle p,
+	.contribution-record p {
+		margin-top: 0.45rem;
+	}
+
+	.section-intro {
+		margin-bottom: 1.65rem;
+	}
+
+	.advisor-case {
+		grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+		align-items: center;
+		padding: clamp(1.25rem, 4.5vw, 3rem);
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--paper);
+	}
+
+	.advisor-story h3 {
+		font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+	}
+
+	.devrel .case-premise {
+		color: var(--ink);
+		font-size: 1.125rem;
+		font-weight: 600;
+	}
+
+	.advisor-story > a,
+	.paired-cases article > a,
+	.contribution-record a {
+		display: inline-block;
+		margin-top: 0.85rem;
+	}
+
+	.advisor-model {
+		margin: 0;
+		overflow: hidden;
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+	}
+
+	.advisor-model figcaption {
+		padding: 0.7rem 1rem;
+		border-bottom: 1px solid var(--rule);
+		background: var(--surface);
+		font-weight: 650;
+	}
+
+	.advisor-model dl {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1px;
+		margin: 0;
+		background: var(--rule);
+	}
+
+	.advisor-model dl > div {
+		padding: 1rem;
+		background: var(--paper);
+		line-height: 1.45;
+	}
+
+	.advisor-model dt {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		font-weight: 650;
+	}
+
+	.advisor-model dd {
+		margin: 0.3rem 0 0;
+		color: var(--muted);
+		font-size: 0.8125rem;
+	}
+
+	.advisor-model svg {
+		flex: 0 0 1rem;
+		height: 1rem;
+	}
+
+	.paired-cases {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+		margin-top: 1rem;
+	}
+
+	.paired-cases article {
+		padding: clamp(1.25rem, 3vw, 2rem);
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--paper);
+	}
+
+	.case-evidence {
+		display: grid;
+		align-content: start;
+		gap: 0.35rem;
+		margin-bottom: 1.25rem;
+		font-size: clamp(1.8rem, 4vw, 2.6rem);
+		font-weight: 720;
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
+		letter-spacing: -0.03em;
+	}
+
+	.case-evidence span {
+		color: var(--muted);
+		font-size: 0.8125rem;
+		font-weight: 500;
+		line-height: 1.4;
+		letter-spacing: 0;
+	}
+
+	.case-research svg {
+		width: 1em;
+		height: 1em;
+	}
+
+	.contribution-record article {
+		display: grid;
+		grid-template-columns: 1.65rem minmax(0, 1fr);
+		gap: 1rem;
+	}
+
+	.contribution-record svg {
+		width: 1.65rem;
+		height: 1.65rem;
+	}
+
+	.outlook-wrap {
+		margin-bottom: clamp(3rem, 7vw, 6rem);
+	}
+
+	.outlook {
+		padding: clamp(1.5rem, 5vw, 3rem);
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--surface);
+	}
+
+	.outlook ul {
+		margin: 0 0 1.35rem;
+		padding-left: 1.2rem;
+		color: var(--muted);
+	}
+
+	.outlook li + li {
+		margin-top: 0.6rem;
+	}
+	.outlook strong {
+		color: var(--ink);
+	}
+
+	@media (max-width: 760px) {
+		.devrel-hero,
+		.editorial-split,
+		.advisor-case,
+		.paired-cases {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

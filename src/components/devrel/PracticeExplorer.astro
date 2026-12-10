@@ -1,0 +1,132 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const practices = [
+	{
+		icon: 'tabler:users-group',
+		title: 'Community advocacy',
+		description:
+			'Create ways for practitioners to learn from one another, develop skills, and contribute. At Snyk that has included a community fix-a-thon, an ambassador program, and a community and certification for AI security engineers.',
+		signal: 'Who comes back, who starts contributing, and what they’re able to do next.',
+		href: '#the-big-fix',
+		link: 'See how The Big Fix worked',
+	},
+	{
+		icon: 'tabler:microscope',
+		title: 'Forward Research',
+		description:
+			'Investigate questions practitioners have before the answers are easy to find. My team studies how reliably coding agents perform security tasks and shares the methodology so others can inspect and repeat the work.',
+		signal: 'Whether others cite, reproduce, or build on the research, and which findings inform product decisions.',
+		href: '#vulnbench',
+		link: 'Explore the VulnBench case study',
+	},
+	{
+		icon: 'tabler:tools',
+		title: 'Growth Engineering',
+		description:
+			'Build something useful at the point where a developer needs it. Free tools and integrations can solve an immediate problem and give people a natural path into the wider product.',
+		signal: 'Whether people reach the first useful outcome, come back, or adopt more of the product.',
+		href: '#snyk-advisor',
+		link: 'Explore the Snyk Advisor case study',
+	},
+];
+---
+
+<div class="practice-explorer">
+	{
+		practices.map((practice, index) => (
+			<details name="devrel-practice" open={index === 0}>
+				<summary>
+					<Icon name={practice.icon} aria-hidden="true" />
+					<span>{practice.title}</span>
+					<Icon class="chevron" name="tabler:chevron-down" aria-hidden="true" />
+				</summary>
+				<div class="practice-content">
+					<p>{practice.description}</p>
+					<dl>
+						<dt>What I look for</dt>
+						<dd>{practice.signal}</dd>
+					</dl>
+					<a href={practice.href}>{practice.link}</a>
+				</div>
+			</details>
+		))
+	}
+</div>
+
+<style>
+	.practice-explorer {
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--paper);
+	}
+
+	details + details {
+		border-top: 1px solid var(--rule);
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		padding: 1rem clamp(1rem, 3vw, 1.5rem);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary:hover {
+		background: var(--surface);
+	}
+	summary:focus-visible {
+		outline-offset: -3px;
+	}
+
+	summary svg {
+		flex: 0 0 1.25rem;
+		height: 1.25rem;
+	}
+
+	summary span {
+		margin: 0;
+		font-size: 1.0625rem;
+		font-weight: 700;
+	}
+
+	.chevron {
+		margin-left: auto;
+		color: var(--muted);
+	}
+
+	details[open] .chevron {
+		transform: rotate(180deg);
+	}
+
+	.practice-content {
+		padding: 0 clamp(1rem, 3vw, 1.5rem) 1.35rem;
+	}
+
+	p,
+	dl {
+		margin: 0 0 0.85rem;
+	}
+	p,
+	dd {
+		color: var(--muted);
+	}
+	dt,
+	a {
+		font-weight: 650;
+	}
+	a {
+		text-decoration: underline;
+	}
+
+	dl {
+		padding: 0.65rem 0.95rem;
+		background: var(--surface);
+		border-radius: 6px;
+	}
+</style>
