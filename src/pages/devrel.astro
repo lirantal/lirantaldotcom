@@ -113,13 +113,13 @@ const advisorDimensions = [
 
 		<section id="manifesto" class="devrel-band" aria-labelledby="manifesto-heading">
 			<div class="forma-wrap devrel-section editorial-split">
-				<header>
+				<div>
 					<h2 id="manifesto-heading">What I believe about DevRel</h2>
 					<p>
 						I came to Developer Relations through engineering and open-source maintenance. Both taught me how much trust
 						depends on the quality of the work and how you handle the rough edges in public.
 					</p>
-				</header>
+				</div>
 				<div class="principles">
 					{
 						principles.map(({ title, description }) => (
@@ -135,23 +135,23 @@ const advisorDimensions = [
 
 		<section id="practice" class="forma-wrap devrel-section" aria-labelledby="practice-heading">
 			<div class="editorial-split">
-				<header>
+				<div>
 					<h2 id="practice-heading">How I practice DevRel</h2>
 					<p>
 						At Snyk, I organize our work around three areas. Each has its own way to contribute to the product, support
 						developers, and assess the results.
 					</p>
-				</header>
+				</div>
 				<PracticeExplorer />
 			</div>
 			<div class="workflow-panel launch-workflow">
-				<header>
+				<div>
 					<h3 id="launch-workflow-heading">Give developers something they can use</h3>
 					<p>
 						In a launch, I call this the gift. A demo shows what’s possible, and a tool, template, or integration gives
 						developers a way to try it for themselves.
 					</p>
-				</header>
+				</div>
 				<WorkflowSteps labelledBy="launch-workflow-heading" steps={launchSteps} />
 				<div class="devrel-actions">
 					<a href="/blog/devrel-engagement-gtm-tactics-on-x-twitter">How I approach launches on X</a>
@@ -259,13 +259,13 @@ const advisorDimensions = [
 		<section id="ai" class="forma-wrap outlook-wrap" aria-labelledby="outlook-heading">
 			<div class="outlook">
 				<div class="editorial-split outlook-intro">
-					<header>
+					<div>
 						<h2 id="outlook-heading">DevRel in the age of AI</h2>
 						<p>
 							Coding agents now read our docs, try our tools, and act on what they find. I want developers to be able to
 							hand an agent a real task and see it through.
 						</p>
-					</header>
+					</div>
 					<div>
 						<p>
 							When prototypes are cheap to build, I can test more ideas and stop sooner when one fails to get traction.
@@ -280,10 +280,10 @@ const advisorDimensions = [
 					</div>
 				</div>
 				<div class="workflow-panel agent-workflow">
-					<header>
+					<div>
 						<h3 id="agent-workflow-heading">Run the quickstart with a coding agent</h3>
 						<p>Give it a sample repo and ask it to complete one task with your tool. Watch where it gets stuck.</p>
-					</header>
+					</div>
 					<WorkflowSteps labelledBy="agent-workflow-heading" steps={agentSteps} />
 					<div class="devrel-actions">
 						<a href="/blog/five-pillars-augmented-agentic-software-development">Five pillars of agentic development</a>
