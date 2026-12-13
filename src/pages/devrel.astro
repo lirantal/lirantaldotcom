@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components';
 import RelationshipMap from '~/components/devrel/RelationshipMap.astro';
 import PracticeExplorer from '~/components/devrel/PracticeExplorer.astro';
 import WorkflowSteps from '~/components/devrel/WorkflowSteps.astro';
+import ForwardResearch from '~/components/devrel/ForwardResearch.astro';
 import Layout from '~/layouts/PageLayout.astro';
 import { getCanonical } from '~/utils/permalinks';
 
@@ -17,7 +18,7 @@ const principles = [
 	{
 		title: 'Show your work.',
 		description:
-			'Build something that gives developers ideas for what they could do next, then put the work in front of them. Give people an example they can run or research they can inspect. Let the work speak for itself.',
+			'Build something that gives developers ideas for what they could do next, then put the work in front of them. Give people an example they can run or research they can inspect. Let the work speak for itself. In research, that includes publishing where our own product missed something.',
 	},
 	{
 		title: 'Give product advocacy a technical job.',
@@ -86,6 +87,27 @@ const agentSteps = [
 		description:
 			'Try the task with a missing setting. Keep logs concise and give errors a searchable code, enough context, and a clear next step.',
 		icon: 'tabler:tool',
+	},
+];
+
+const researchWorkflow = [
+	{
+		title: 'Write down the repeatable steps',
+		description:
+			'I encoded common fixture tasks as three Cursor skills and used Plan Mode to agree on an approach before making code changes.',
+		icon: 'tabler:list-details',
+	},
+	{
+		title: 'Delegate the repetitive work',
+		description:
+			'Agents surveyed codebases in parallel and handled run orchestration. I made the judgment calls when the plan needed to change.',
+		icon: 'tabler:git-branch',
+	},
+	{
+		title: 'Make the output checkable',
+		description:
+			'A deterministic scorer made runs comparable. The team published the reference set and run archive so other people could check our work.',
+		icon: 'tabler:clipboard-check',
 	},
 ];
 
@@ -235,22 +257,29 @@ const advisorDimensions = [
 						</p>
 						<a href="https://snyk.io/blog/fixing-half-a-million-vulnerabilities/">Read the event results</a>
 					</article>
-					<article id="vulnbench">
-						<div class="case-evidence case-research">
-							<Icon name="tabler:microscope" aria-hidden="true" />
-							<span>Open benchmark and co-authored preprint</span>
-						</div>
-						<h3>Snyk VulnBench</h3>
+					<article id="ai-security-engineers">
+						<div class="case-evidence">30+<span>local chapters across 20+ countries, December 2026</span></div>
+						<h3>AI Security Engineers</h3>
 						<p>
-							I built the benchmark to study how reliably coding agents perform security reviews. We published the
-							benchmark and its methodology so others could run it and scrutinize the results.
+							Our DevRel team helps run this Snyk-powered community for practitioners securing AI systems. Members can
+							meet through local chapters or work through a free, self-paced course with a certificate of completion.
 						</p>
-						<div class="devrel-actions">
-							<a href="https://github.com/snyk-labs/snyk-vulnbench">View the benchmark</a>
-							<a href="https://arxiv.org/abs/2606.15762">Read the preprint</a>
-						</div>
+						<a href="https://aiseceng.io">Explore the community and training</a>
 					</article>
 				</div>
+				<ForwardResearch />
+				<article id="vulnbump" class="related-research">
+					<Icon name="tabler:git-pull-request" aria-hidden="true" />
+					<div>
+						<h3>VulnBump</h3>
+						<p>
+							I co-authored this Snyk research collaboration on a different question: can an agent upgrade a vulnerable
+							dependency and keep the project working? Across 307 upgrade tasks in 43 repositories, a pass required
+							dependency resolution, a clean rescan for the targeted issue, a successful build, and passing tests.
+						</p>
+						<a href="https://arxiv.org/abs/2610.17374">Read the VulnBump preprint</a>
+					</div>
+				</article>
 			</div>
 		</section>
 
@@ -290,6 +319,20 @@ const advisorDimensions = [
 					<div class="devrel-actions">
 						<a href="/blog/five-pillars-augmented-agentic-software-development">Five pillars of agentic development</a>
 						<a href="/blog/ai-first-devtool-companies-and-devrel">Designing products for agent workflows</a>
+					</div>
+				</div>
+				<div id="research-workflow" class="workflow-panel agent-workflow">
+					<div>
+						<h3 id="research-workflow-heading">How I used agents to build VulnBench 2.0</h3>
+						<p>
+							I led most of the build in Cursor, with four co-authors contributing applications, write-ups, and review.
+							We completed 180 benchmark runs across nine configurations. Here’s how I divided the work.
+						</p>
+					</div>
+					<WorkflowSteps labelledBy="research-workflow-heading" steps={researchWorkflow} />
+					<div class="devrel-actions">
+						<a href="https://snyk.io/blog/180-run-security-benchmark-cursor/">Read Snyk’s account of the build</a>
+						<a href="#vulnbench">See what the benchmark found</a>
 					</div>
 				</div>
 			</div>
@@ -474,7 +517,8 @@ const advisorDimensions = [
 	}
 
 	.advocacy-note,
-	.vuln-cost-case {
+	.vuln-cost-case,
+	.related-research {
 		padding: clamp(1rem, 2.5vw, 1.5rem);
 		border: 1px solid var(--rule);
 		border-radius: 6px;
@@ -485,19 +529,21 @@ const advisorDimensions = [
 		margin-top: 1.5rem;
 	}
 
-	.vuln-cost-case {
+	.vuln-cost-case,
+	.related-research {
 		display: grid;
 		grid-template-columns: 1.4rem minmax(0, 1fr);
 		gap: 0.75rem;
 		margin-top: 1rem;
 	}
 
-	.vuln-cost-case svg {
+	.vuln-cost-case svg,
+	.related-research svg {
 		width: 1.4rem;
 		height: 1.4rem;
 	}
 
-	.devrel :is(.advocacy-note, .vuln-cost-case) a {
+	.devrel :is(.advocacy-note, .vuln-cost-case, .related-research) a {
 		display: inline-block;
 		margin-top: 0.65rem;
 	}
@@ -534,11 +580,6 @@ const advisorDimensions = [
 		font-weight: 500;
 		line-height: 1.4;
 		letter-spacing: 0;
-	}
-
-	.case-research svg {
-		width: 1em;
-		height: 1em;
 	}
 
 	.outlook-wrap {

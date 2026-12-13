@@ -11,8 +11,8 @@
 | What is DevRel? | Split hero and relationship map | Define the discipline in terms of developers, product teams, and open-source ecosystems. Use linked map nodes as a second way into the page. The ecosystem node leads to the stewardship principle. |
 | What I believe | Manifesto with an editorial rail | Take positions on trust, practical demos, small tools, how ecosystem signals shape product bets, stewardship, and accountability. The Haifa talk gives a firsthand example of changing course. |
 | How I practice DevRel | Native accordion and launch workflow | Show how community advocacy, Forward Research, and Growth Engineering work at Snyk. The launch workflow adapts “the gift” from Liran’s X playbook and pairs discovery, first use, and repeat use with their respective signals. |
-| Selected work | Featured case and paired case studies | Lead with Snyk Advisor and a diagram of what its package assessment covered. Pair it with Vuln Cost as a second path from a DevRel tool to a product capability. Follow with The Big Fix and VulnBench. Credit the team and link to public evidence. |
-| DevRel in the age of AI | Outlook and agent quickstart workflow | Use a sample task to illustrate context, execution, and failure recovery. Keep rapid experimentation, firsthand feedback, and reproducible evidence in the outlook. |
+| Selected work | Featured case and paired case studies | Lead with Snyk Advisor and a diagram of what its package assessment covered. Pair it with Vuln Cost as a second path from a DevRel tool to a product capability. Pair The Big Fix with AI Security Engineers. Give VulnBench room to compare the two studies and disclose Snyk’s role, then connect VulnBump as a co-authored case. |
+| DevRel in the age of AI | Outlook and agent quickstart workflow | Keep the agent quickstart and add a second workflow about building VulnBench 2.0, from documenting the process to publishing evidence others can check. |
 
 Use the existing Forma Refined shell, Inter, and shared paper, ink, surface, muted, and rule tokens. Desktop pairs a left-aligned headline with a framed relationship diagram, and uses asymmetric splits for the manifesto and featured work. Mobile follows source order in a single column. Practical artifacts and explicit outcomes supply the visual detail. Navigation belongs in the shared menu, with contextual entry points from the homepage and CV.
 
@@ -24,6 +24,14 @@ The route is static. The accordion uses native disclosure with a shared name for
 - [DevRel engagement and GTM on X](https://lirantal.com/blog/devrel-engagement-gtm-tactics-on-x-twitter) gives the launch workflow its demo and actionable gift. Discovery and referrals are signals at different stages. Repeat use comes from Liran’s measurement approach in the CV.
 - [Five Pillars of Augmented Agentic Software Development](https://lirantal.com/blog/five-pillars-augmented-agentic-software-development) grounds instructions, specs, and tool access. [Traits of AI-native Products](https://lirantal.com/blog/ai-first-devtool-companies-and-devrel) grounds concise logs and structured errors. The latter title is the article served by the shared slug.
 - [Agentic Marketing](https://lirantal.com/blog/agentic-marketing-future-ai-driven-marketing-strategies) informs possible Radar experiments on ecosystem listening and onboarding.
+
+The public-post brief supplied leads. The Haifa account and editorial strategy draw on the 2026 essay. Vuln Cost draws on the [CV](https://lirantal.com/cv#questions) and the [archived project](https://github.com/snyk/vulncost).
+
+The work-agent handoff supplied public sources for the following additions:
+
+- [VulnBench JS 1.0](https://arxiv.org/abs/2606.15762) and [VulnBench 2.0](https://arxiv.org/abs/2610.38617) ground the comparison of repeatability, benchmark design, and complementary results. The counts are findings within the study, with a disclosed vendor role.
+- [Snyk’s account of the Cursor build](https://snyk.io/blog/180-run-security-benchmark-cursor/) grounds the workflow, human approvals, team credit, and the run count.
+- [VulnBump](https://arxiv.org/abs/2610.17374) supplies the task counts and pass criteria. [AI Security Engineers](https://aiseceng.io) supplies the chapter and country counts and the course completion credential.
 
 ## Follow-up — DevRel Radar
 
@@ -39,8 +47,7 @@ Candidate entries for a first edition:
 
 - **AI-assisted ecosystem listening.** Look for recurring problems in public developer conversations, verify them with practitioners, and record whether the findings changed a product decision.
 - **Onboarding based on developer milestones.** Try context-specific help after a meaningful milestone. Assess whether developers complete the next useful task and come back.
-
 - **Agent skills as a DevRel deliverable.** Test whether developers find, use, and return to a skill for a specific workflow. Revisit the stance when there is evidence of repeat use or community contributions.
 - **Public benchmarks as a DevRel deliverable.** Track whether outside practitioners can reproduce the results, build on the work, or change their practices because of it.
-
-The public-post brief supplied leads. The Haifa account and editorial strategy draw on the 2026 essay. Vuln Cost draws on the [CV](https://lirantal.com/cv#questions) and the [archived project](https://github.com/snyk/vulncost).
+- **Harness settings in agent evaluations.** Watch whether published benchmarks report what the review tool can inspect and what its policy allows it to flag. Revisit as studies reproduce these effects across tools and models. [VulnBench 2.0](https://arxiv.org/abs/2610.38617)
+- **Documented workflows for agent-assisted research.** Watch for a second public project that reuses the same skills and reports review effort or defects. [VulnBench 2.0 build](https://snyk.io/blog/180-run-security-benchmark-cursor/)

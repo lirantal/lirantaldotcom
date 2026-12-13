@@ -1,0 +1,143 @@
+<article id="vulnbench" class="forward-research" aria-labelledby="vulnbench-heading">
+	<div class="research-intro">
+		<div>
+			<h3 id="vulnbench-heading">Snyk VulnBench</h3>
+			<p class="research-premise">Can you trust the result the second time you run it?</p>
+		</div>
+		<p>
+			I was first author on both preprints. We started with repeatability, then tested which findings AI security tools
+			and a deterministic static analyzer each contribute. We published the benchmark so others could inspect and
+			re-score the work.
+		</p>
+	</div>
+
+	<div class="study-grid">
+		<section aria-labelledby="vulnbench-v1">
+			<h4 id="vulnbench-v1">JS 1.0 tested repeatability</h4>
+			<p>
+				Across 300 scans, 134 of 158 unique findings that matched the reference repeated in all five runs. Of 161 unique
+				unmatched reports, 80 appeared just once.
+			</p>
+			<p>
+				The reference came from Snyk Code and the scorer matched by vulnerability type. That design measured agreement
+				and consistency on small JavaScript apps.
+			</p>
+			<a href="https://arxiv.org/abs/2606.15762">Read the JS 1.0 preprint</a>
+		</section>
+		<section aria-labelledby="vulnbench-v2">
+			<h4 id="vulnbench-v2">2.0 tested where the tools differ</h4>
+			<p>
+				We curated 108 vulnerabilities across 20 open-source web apps and required tools to pinpoint both ends of each
+				vulnerable data flow. Snyk Code found 89 and the strongest Claude Code configuration found 85. Together they
+				covered 101.
+			</p>
+			<p>
+				The AI tools also reported at least seven real vulnerabilities outside the reference set that Snyk Code missed.
+				Review policy and file selection affected what the tools saw and reported.
+			</p>
+			<a href="https://arxiv.org/abs/2610.38617">Read the 2.0 preprint</a>
+		</section>
+	</div>
+	<div class="research-footer">
+		<p>
+			Snyk employees authored 2.0, and Snyk Code was one of the tools we evaluated. The public reference set, scoring
+			code, and run data let others check the results.
+		</p>
+		<a href="https://github.com/snyk-labs/snyk-vulnbench">Explore the open benchmark repository</a>
+	</div>
+</article>
+
+<style>
+	.forward-research {
+		margin-top: 1rem;
+		scroll-margin-top: 6rem;
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--paper);
+	}
+
+	.research-intro,
+	.research-footer {
+		padding: clamp(1.25rem, 4vw, 2.25rem);
+	}
+
+	.research-intro {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+		gap: 1rem 2rem;
+		align-items: start;
+	}
+
+	h3,
+	h4,
+	p {
+		margin: 0;
+	}
+
+	h3,
+	h4 {
+		color: var(--ink);
+		line-height: 1.25;
+		font-weight: 700;
+		text-wrap: balance;
+	}
+
+	h3 {
+		font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+		letter-spacing: -0.02em;
+	}
+
+	h4 {
+		font-size: 1.15rem;
+	}
+
+	p {
+		color: var(--muted);
+	}
+
+	.research-premise {
+		margin-top: 0.45rem;
+		color: var(--ink);
+		font-size: 1.05rem;
+		font-weight: 600;
+	}
+
+	.study-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		border-block: 1px solid var(--rule);
+		background: var(--surface);
+	}
+
+	.study-grid section {
+		padding: clamp(1.25rem, 4vw, 2.25rem);
+	}
+
+	.study-grid section + section {
+		border-left: 1px solid var(--rule);
+	}
+
+	.study-grid p {
+		margin-top: 0.65rem;
+	}
+
+	a {
+		display: inline-block;
+		margin-top: 0.8rem;
+		font-weight: 650;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	@media (max-width: 760px) {
+		.research-intro,
+		.study-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.study-grid section + section {
+			border-top: 1px solid var(--rule);
+			border-left: 0;
+		}
+	}
+</style>
