@@ -8,11 +8,10 @@
 
 | Section | Component | Content |
 | --- | --- | --- |
-| What is DevRel? | Split hero and relationship map | Define the discipline in terms of developers, product teams, and open-source ecosystems. Use linked map nodes as a second way into the page. |
+| What is DevRel? | Split hero and relationship map | Define the discipline in terms of developers, product teams, and open-source ecosystems. Use linked map nodes as a second way into the page. The ecosystem node leads to the stewardship principle. |
 | What I believe | Manifesto with an editorial rail | Take positions on trust, practical demos, small tools, how ecosystem signals shape product bets, stewardship, and accountability. The Haifa talk gives a firsthand example of changing course. |
 | How I practice DevRel | Native accordion and launch workflow | Show how community advocacy, Forward Research, and Growth Engineering work at Snyk. The launch workflow adapts “the gift” from Liran’s X playbook and pairs discovery, first use, and repeat use with their respective signals. |
 | Selected work | Featured case and paired case studies | Lead with Snyk Advisor and a diagram of what its package assessment covered. Pair it with Vuln Cost as a second path from a DevRel tool to a product capability. Follow with The Big Fix and VulnBench. Credit the team and link to public evidence. |
-| Beyond the company | Community contribution records | Give the Node.js Foundation working group and OWASP room for specific contributions and source links. |
 | DevRel in the age of AI | Outlook and agent quickstart workflow | Use a sample task to illustrate context, execution, and failure recovery. Keep rapid experimentation, firsthand feedback, and reproducible evidence in the outlook. |
 
 Use the existing Forma Refined shell, Inter, and shared paper, ink, surface, muted, and rule tokens. Desktop pairs a left-aligned headline with a framed relationship diagram, and uses asymmetric splits for the manifesto and featured work. Mobile follows source order in a single column. Practical artifacts and explicit outcomes supply the visual detail. Navigation belongs in the shared menu, with contextual entry points from the homepage and CV.

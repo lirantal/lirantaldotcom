@@ -9,7 +9,7 @@ import { getCanonical } from '~/utils/permalinks';
 const meta = {
 	title: 'Developer Relations by Liran Tal — philosophy and practice',
 	description:
-		'Liran Tal’s Developer Relations manifesto, with examples from Snyk, the Node.js Foundation, and OWASP, and a practitioner’s outlook on DevRel in the age of AI.',
+		'Liran Tal’s Developer Relations manifesto, how he practices DevRel at Snyk, and his outlook on the discipline in the age of AI.',
 	canonical: getCanonical('/devrel'),
 };
 
@@ -17,12 +17,12 @@ const principles = [
 	{
 		title: 'Show your work.',
 		description:
-			'Developers should be able to run the example, inspect the methodology, and see where a claim stops holding up. I want what I publish to be useful even to someone who never becomes a customer.',
+			'Build something that gives developers ideas for what they could do next, then put the work in front of them. Give people an example they can run or research they can inspect. Let the work speak for itself.',
 	},
 	{
-		title: 'Show where the product helps.',
+		title: 'Give product advocacy a technical job.',
 		description:
-			'Use the product the way a developer would. A short demo should show how it solves a real problem and leave people with something they can try.',
+			'Use the product the way a developer would. Show where it helps in a real workflow, give people something they can try, and bring the friction you uncover back to product and engineering.',
 	},
 	{
 		title: 'Ship small tools.',
@@ -35,6 +35,7 @@ const principles = [
 			'I pay attention to problems developers keep working around, from GitHub issues to conversations at meetups. A small tool or prototype lets me test whether the problem is worth solving. I bring what I learn back to product and engineering to help decide what to build next.',
 	},
 	{
+		id: 'ecosystem',
 		title: 'Take responsibility for the commons.',
 		description:
 			'Community includes the people who triage reports, document decisions, and make it easier for the next person to contribute. I look for work the ecosystem needs and a way to keep it going.',
@@ -138,8 +139,8 @@ const advisorDimensions = [
 				</div>
 				<div class="principles">
 					{
-						principles.map(({ title, description }) => (
-							<div class="principle">
+						principles.map(({ id, title, description }) => (
+							<div class="principle" id={id}>
 								<h3>{title}</h3>
 								<p>{description}</p>
 							</div>
@@ -253,37 +254,6 @@ const advisorDimensions = [
 			</div>
 		</section>
 
-		<section id="ecosystem" class="forma-wrap devrel-section editorial-split" aria-labelledby="ecosystem-heading">
-			<header>
-				<h2 id="ecosystem-heading">Community and open source</h2>
-				<p>Some of the work I value most happens in working groups and volunteer-led projects.</p>
-			</header>
-			<div class="contribution-record">
-				<article>
-					<Icon name="tabler:brand-nodejs" aria-hidden="true" />
-					<div>
-						<h3>Node.js Foundation Ecosystem Security Working Group</h3>
-						<p>
-							I joined the vulnerability triage team in 2018. I contributed vulnerability records, a responsible
-							disclosure policy template, and working-group documentation.
-						</p>
-						<a href="/open-source/contributions#security-wg">See my working-group contributions</a>
-					</div>
-				</article>
-				<article>
-					<Icon name="tabler:school" aria-hidden="true" />
-					<div>
-						<h3>OWASP NodeGoat and CWE tooling</h3>
-						<p>
-							I co-lead NodeGoat, which gives people a hands-on way to learn about Node.js security. I also lead OWASP’s
-							CWE command-line tool and JavaScript SDK.
-						</p>
-						<a href="/open-source/contributions#owasp">Explore my OWASP work</a>
-					</div>
-				</article>
-			</div>
-		</section>
-
 		<section id="ai" class="forma-wrap outlook-wrap" aria-labelledby="outlook-heading">
 			<div class="outlook">
 				<div class="editorial-split outlook-intro">
@@ -364,7 +334,7 @@ const advisorDimensions = [
 		text-underline-offset: 0.2em;
 	}
 
-	.devrel :is(section, article)[id] {
+	.devrel :is(section, article, .principle)[id] {
 		scroll-margin-top: 6rem;
 	}
 
@@ -415,19 +385,16 @@ const advisorDimensions = [
 		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
 	}
 
-	.principles,
-	.contribution-record {
+	.principles {
 		border-top: 1px solid var(--rule);
 	}
 
-	.principle,
-	.contribution-record article {
+	.principle {
 		padding-block: 1.2rem;
 		border-bottom: 1px solid var(--rule);
 	}
 
-	.principle p,
-	.contribution-record p {
+	.principle p {
 		margin-top: 0.45rem;
 	}
 
@@ -455,8 +422,7 @@ const advisorDimensions = [
 	}
 
 	.advisor-story > a,
-	.paired-cases article > a,
-	.contribution-record a {
+	.paired-cases article > a {
 		display: inline-block;
 		margin-top: 0.85rem;
 	}
@@ -575,19 +541,8 @@ const advisorDimensions = [
 		height: 1em;
 	}
 
-	.contribution-record article {
-		display: grid;
-		grid-template-columns: 1.65rem minmax(0, 1fr);
-		gap: 1rem;
-	}
-
-	.contribution-record svg {
-		width: 1.65rem;
-		height: 1.65rem;
-	}
-
 	.outlook-wrap {
-		margin-bottom: clamp(3rem, 7vw, 6rem);
+		margin-block: clamp(3rem, 7vw, 6rem);
 	}
 
 	.outlook {
