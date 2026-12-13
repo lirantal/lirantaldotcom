@@ -1,0 +1,255 @@
+---
+const referenceCount = 108;
+const snykMatches = 89;
+const claudeMatches = 85;
+const coveredByEither = 101;
+const shared = snykMatches + claudeMatches - coveredByEither;
+
+const groups = [
+	{ id: 'both', label: 'Found by both', count: shared },
+	{ id: 'snyk', label: 'Snyk Code only', count: snykMatches - shared },
+	{ id: 'claude', label: 'Claude Code only', count: claudeMatches - shared },
+	{ id: 'neither', label: 'Missed by both', count: referenceCount - coveredByEither },
+];
+
+const scale = 1.55;
+const startX = 14;
+const middleX = 360;
+const endX = 706;
+const nodeWidth = 14;
+let sourceY = 32;
+let middleY = 10;
+let resultY = 28;
+
+const flows = groups.map((group) => {
+	const height = group.count * scale;
+	const flow = { ...group, height, sourceY, middleY, resultY };
+	sourceY += height;
+	middleY += height + 15;
+	resultY += height + (group.id === 'claude' ? 24 : 0);
+	return flow;
+});
+
+function ribbon(fromX: number, fromY: number, toX: number, toY: number, height: number) {
+	const controlX = (fromX + toX) / 2;
+	return `M ${fromX} ${fromY}
+		C ${controlX} ${fromY}, ${controlX} ${toY}, ${toX} ${toY}
+		v ${height}
+		C ${controlX} ${toY + height}, ${controlX} ${fromY + height}, ${fromX} ${fromY + height} Z`;
+}
+---
+
+<figure class="coverage" aria-labelledby="coverage-heading">
+	<figcaption>
+		<h4 id="coverage-heading">What the two tools found together</h4>
+		<p>
+			VulnBench 2.0 compared Snyk Code with Claude Code running Opus 5 at xhigh effort. Each ribbon’s thickness shows
+			how many vulnerabilities took that path.
+		</p>
+	</figcaption>
+
+	<div class="coverage-totals">
+		<div><strong>{referenceCount}</strong><span>in the reference set</span></div>
+		<div><strong>{coveredByEither}</strong><span>found by at least one tool</span></div>
+	</div>
+	<svg viewBox="0 0 734 231" aria-hidden="true" focusable="false">
+		{
+			flows.map((flow) => (
+				<g class:list={['coverage-flow', flow.id]}>
+					<path d={ribbon(startX + nodeWidth, flow.sourceY, middleX, flow.middleY, flow.height)} />
+					<path d={ribbon(middleX + nodeWidth, flow.middleY, endX, flow.resultY, flow.height)} />
+					<rect x={startX} y={flow.sourceY} width={nodeWidth} height={flow.height} />
+					<rect x={middleX} y={flow.middleY} width={nodeWidth} height={flow.height} />
+					<rect x={endX} y={flow.resultY} width={nodeWidth} height={flow.height} />
+				</g>
+			))
+		}
+	</svg>
+
+	<fieldset>
+		<legend>Highlight a finding group</legend>
+		<div class="coverage-choices">
+			<label class="coverage-choice">
+				<input type="radio" name="vulnbench-coverage" value="all" checked />
+				<span>All findings</span>
+			</label>
+			{
+				groups.map(({ id, label, count }) => (
+					<label class:list={['coverage-choice', id]}>
+						<input type="radio" name="vulnbench-coverage" value={id} />
+						<span>
+							<span class="swatch" aria-hidden="true" />
+							{label} <strong>{count}</strong>
+						</span>
+					</label>
+				))
+			}
+		</div>
+	</fieldset>
+	<a class="coverage-source" href="https://arxiv.org/abs/2610.38617">Source: VulnBench 2.0 preprint</a>
+</figure>
+
+<style>
+	.coverage {
+		--coverage-both: color-mix(in srgb, var(--ink) 76%, var(--paper));
+		--coverage-snyk: color-mix(in srgb, var(--ink) 53%, var(--paper));
+		--coverage-claude: color-mix(in srgb, var(--ink) 34%, var(--paper));
+		--coverage-neither: color-mix(in srgb, var(--ink) 19%, var(--paper));
+		margin: 0;
+		padding: clamp(1.25rem, 4vw, 2.25rem);
+		border-bottom: 1px solid var(--rule);
+	}
+
+	figcaption h4 {
+		margin: 0;
+		color: var(--ink);
+		font-size: clamp(1.2rem, 2.35vw, 1.65rem);
+		font-weight: 700;
+		line-height: 1.25;
+		text-wrap: balance;
+	}
+
+	figcaption p {
+		max-width: 64ch;
+		margin: 0.45rem 0 0;
+		color: var(--muted);
+	}
+
+	.coverage-totals {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 1rem;
+		max-width: 52rem;
+		margin: 1.25rem auto 0;
+	}
+
+	.coverage-totals > :last-child {
+		text-align: right;
+	}
+
+	.coverage-totals strong,
+	.coverage-totals span {
+		display: block;
+	}
+
+	.coverage-totals strong {
+		font-size: clamp(1.55rem, 4vw, 2.65rem);
+		font-weight: 700;
+		line-height: 1.1;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.coverage-totals span {
+		color: var(--muted);
+		font-size: 0.8125rem;
+		line-height: 1.35;
+	}
+
+	svg {
+		display: block;
+		width: 100%;
+		max-width: 52rem;
+		height: auto;
+		margin: 0.5rem auto;
+	}
+
+	.both {
+		--flow-color: var(--coverage-both);
+	}
+	.snyk {
+		--flow-color: var(--coverage-snyk);
+	}
+	.claude {
+		--flow-color: var(--coverage-claude);
+	}
+	.neither {
+		--flow-color: var(--coverage-neither);
+	}
+
+	.coverage-flow {
+		fill: var(--flow-color);
+	}
+
+	.coverage-flow path {
+		fill-opacity: 0.72;
+	}
+
+	.coverage:has(input:checked[value='both']) .coverage-flow:not(.both),
+	.coverage:has(input:checked[value='snyk']) .coverage-flow:not(.snyk),
+	.coverage:has(input:checked[value='claude']) .coverage-flow:not(.claude),
+	.coverage:has(input:checked[value='neither']) .coverage-flow:not(.neither) {
+		opacity: 0.2;
+	}
+
+	fieldset {
+		min-inline-size: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	legend {
+		margin-bottom: 0.5rem;
+		font-size: 0.875rem;
+		font-weight: 650;
+	}
+
+	.coverage-choices {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.coverage-choice {
+		position: relative;
+		cursor: pointer;
+	}
+
+	.coverage-choice input {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		opacity: 0;
+	}
+
+	.coverage-choice > span {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		min-height: 2.75rem;
+		padding: 0.35rem 0.55rem;
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--surface);
+		font-size: 0.8125rem;
+		line-height: 1.25;
+	}
+
+	.coverage-choice input:checked + span {
+		border-color: var(--ink);
+		background: var(--paper);
+	}
+
+	.coverage-choice input:focus-visible + span {
+		outline: 2px solid var(--ink);
+		outline-offset: 2px;
+	}
+
+	.swatch {
+		width: 0.65rem;
+		height: 0.65rem;
+		flex-shrink: 0;
+		border-radius: 2px;
+		background: var(--flow-color);
+	}
+
+	.coverage-source {
+		display: inline-block;
+		margin-top: 0.85rem;
+		color: var(--muted);
+		font-size: 0.8125rem;
+		font-weight: 650;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+</style>

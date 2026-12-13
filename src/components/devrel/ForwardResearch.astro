@@ -1,3 +1,8 @@
+---
+import VulnBenchCoverage from '~/components/devrel/VulnBenchCoverage.astro';
+import VulnBenchRepeatability from '~/components/devrel/VulnBenchRepeatability.astro';
+---
+
 <article id="vulnbench" class="forward-research" aria-labelledby="vulnbench-heading">
 	<div class="research-intro">
 		<div>
@@ -15,13 +20,14 @@
 		<section aria-labelledby="vulnbench-v1">
 			<h4 id="vulnbench-v1">JS 1.0 tested repeatability</h4>
 			<p>
-				Across 300 scans, 134 of 158 unique findings that matched the reference repeated in all five runs. Of 161 unique
-				unmatched reports, 80 appeared just once.
+				Across 300 scans, 134 of 158 unique findings that matched the reference repeated in all five runs. Reports
+				outside the reference set varied much more.
 			</p>
 			<p>
 				The reference came from Snyk Code and the scorer matched by vulnerability type. That design measured agreement
 				and consistency on small JavaScript apps.
 			</p>
+			<VulnBenchRepeatability />
 			<a href="https://arxiv.org/abs/2606.15762">Read the JS 1.0 preprint</a>
 		</section>
 		<section aria-labelledby="vulnbench-v2">
@@ -38,6 +44,7 @@
 			<a href="https://arxiv.org/abs/2610.38617">Read the 2.0 preprint</a>
 		</section>
 	</div>
+	<VulnBenchCoverage />
 	<div class="research-footer">
 		<p>
 			Snyk employees authored 2.0, and Snyk Code was one of the tools we evaluated. The public reference set, scoring

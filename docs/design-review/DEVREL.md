@@ -33,6 +33,10 @@ The work-agent handoff supplied public sources for the following additions:
 - [Snyk’s account of the Cursor build](https://snyk.io/blog/180-run-security-benchmark-cursor/) grounds the workflow, human approvals, team credit, and the run count.
 - [VulnBump](https://arxiv.org/abs/2610.17374) supplies the task counts and pass criteria. [AI Security Engineers](https://aiseceng.io) supplies the chapter and country counts and the course completion credential.
 
+### VulnBench visuals
+
+The JS 1.0 chart shows the distribution of 161 unique unmatched reports by recurrence across five runs. The 2.0 Sankey partitions the 108 reference vulnerabilities into findings shared by the two evaluated configurations, findings unique to either, and misses. The ribbon sizes encode the published counts. The totals and labeled group counts remain readable in text, and native radio controls highlight each flow without JavaScript. [JS 1.0 preprint](https://arxiv.org/abs/2606.15762) · [2.0 preprint](https://arxiv.org/abs/2610.38617)
+
 ## Follow-up — DevRel Radar
 
 Publish a separate `/devrel/radar` route when the first set of entries is ready. Link to its latest edition from the outlook panel. Take inspiration from the [Thoughtworks Technology Radar](https://www.thoughtworks.com/radar) as a way to communicate an editorial stance over time.
