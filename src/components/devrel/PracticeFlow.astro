@@ -1,0 +1,269 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const paths = [
+	{
+		id: 'community',
+		icon: 'tabler:users-group',
+		title: 'Bring people together',
+		description: 'When people need to learn from each other, give them a place to practice and share what works.',
+		href: '#ai-security-engineers',
+		link: 'Community advocacy',
+	},
+	{
+		id: 'research',
+		icon: 'tabler:microscope',
+		title: 'Test the claim',
+		description: 'When the answer is unclear, run a study and publish enough for someone else to check it.',
+		href: '#vulnbench',
+		link: 'Forward Research',
+	},
+	{
+		id: 'engineering',
+		icon: 'tabler:tools',
+		title: 'Build a small tool',
+		description: 'When the same friction keeps showing up, ship something people can use in their own workflow.',
+		href: '#snyk-advisor',
+		link: 'Growth Engineering',
+	},
+];
+
+const lanes = [100 / 6, 50, 500 / 6];
+---
+
+<figure class="practice-flow" aria-labelledby="practice-flow-heading">
+	<figcaption>
+		<h3 id="practice-flow-heading">From developer signal to DevRel decision</h3>
+		<p>I start with what developers are trying to do. What I build depends on where they get stuck.</p>
+	</figcaption>
+
+	<div class="flow-body">
+		<div class="flow-stage flow-start">
+			<Icon name="tabler:messages" aria-hidden="true" />
+			<h4>Notice recurring friction</h4>
+			<p>
+				Listen at meetups, in GitHub issues, and while using the product. Look for problems people keep working around.
+			</p>
+		</div>
+
+		<svg class="flow-branch" viewBox="0 0 54 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+			{
+				lanes.map((lane, index) => (
+					<path class={paths[index].id} d={`M0 50 C25 50 28 ${lane} 54 ${lane}`} vector-effect="non-scaling-stroke" />
+				))
+			}
+		</svg>
+
+		<ul class="flow-paths" aria-label="Ways to respond" role="list">
+			{
+				paths.map(({ id, icon, title, description, href, link }) => (
+					<li class={id}>
+						<Icon name={icon} aria-hidden="true" />
+						<div>
+							<h4>{title}</h4>
+							<p>{description}</p>
+							<a href={href}>{link}</a>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+
+		<svg class="flow-merge" viewBox="0 0 54 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+			{
+				lanes.map((lane, index) => (
+					<path class={paths[index].id} d={`M0 ${lane} C25 ${lane} 28 50 54 50`} vector-effect="non-scaling-stroke" />
+				))
+			}
+		</svg>
+
+		<div class="flow-stage flow-end">
+			<Icon name="tabler:route" aria-hidden="true" />
+			<h4>Decide what to do next</h4>
+			<p>
+				Look for repeat use, contributions, or findings others can reproduce. Keep investing, change course, or stop.
+			</p>
+		</div>
+	</div>
+
+	<div class="flow-feedback">
+		<Icon name="tabler:arrow-back-up" aria-hidden="true" />
+		<p>
+			<strong>Bring what you learned back.</strong> Share the evidence with product and engineering, and use it to decide
+			what to investigate next.
+		</p>
+	</div>
+</figure>
+
+<style>
+	.practice-flow {
+		margin: clamp(2rem, 5vw, 3.75rem) 0 0;
+		padding: clamp(1rem, 3.25vw, 2.25rem);
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--surface);
+	}
+
+	figcaption h3,
+	h4,
+	p {
+		margin: 0;
+	}
+
+	figcaption h3 {
+		font-size: clamp(1.3rem, 3vw, 1.9rem);
+		line-height: 1.2;
+		font-weight: 730;
+		text-wrap: balance;
+		letter-spacing: -0.025em;
+	}
+
+	p {
+		color: var(--muted);
+	}
+
+	figcaption p {
+		margin-top: 0.55rem;
+	}
+
+	.flow-body {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) clamp(1rem, 4vw, 3.4rem) minmax(0, 1.65fr) clamp(1rem, 4vw, 3.4rem) minmax(
+				0,
+				0.9fr
+			);
+		align-items: center;
+		margin-top: 1.25rem;
+	}
+
+	.flow-stage,
+	.flow-paths li {
+		padding: 0.85rem;
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--paper);
+	}
+
+	.flow-stage h4,
+	.flow-paths h4 {
+		font-size: 1rem;
+		line-height: 1.3;
+		font-weight: 700;
+		text-wrap: balance;
+	}
+
+	.flow-stage svg,
+	.flow-paths svg,
+	.flow-feedback svg {
+		width: 1.15rem;
+		height: 1.15rem;
+		flex-shrink: 0;
+	}
+
+	.flow-stage > svg {
+		margin-bottom: 0.4rem;
+	}
+
+	.flow-stage p,
+	.flow-paths p,
+	.flow-feedback p {
+		margin-top: 0.35rem;
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+
+	.flow-paths {
+		display: grid;
+		grid-template-rows: repeat(3, 1fr);
+		gap: 0.6rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.flow-paths li {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.55rem;
+	}
+
+	.flow-paths li:focus-within,
+	.flow-paths li:hover {
+		border-color: var(--muted);
+	}
+
+	.flow-paths a {
+		display: inline-block;
+		margin-top: 0.35rem;
+		font-size: 0.8125rem;
+		font-weight: 650;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.flow-branch,
+	.flow-merge {
+		width: 100%;
+		height: 100%;
+		fill: none;
+		stroke: var(--muted);
+		stroke-width: 1.4;
+	}
+
+	.flow-body:has(li.community:is(:hover, :focus-within)) path.community,
+	.flow-body:has(li.research:is(:hover, :focus-within)) path.research,
+	.flow-body:has(li.engineering:is(:hover, :focus-within)) path.engineering {
+		stroke: var(--ink);
+		stroke-width: 2.5;
+	}
+
+	.flow-feedback {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.55rem;
+		margin-top: 1rem;
+		padding-top: 0.85rem;
+		border-top: 1px solid var(--rule);
+	}
+
+	.flow-feedback p {
+		margin: 0;
+	}
+
+	.flow-feedback strong {
+		color: var(--ink);
+	}
+
+	@media (max-width: 760px) {
+		.flow-body {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.flow-branch,
+		.flow-merge {
+			display: none;
+		}
+
+		.flow-paths {
+			position: relative;
+			grid-template-rows: none;
+			gap: 0.5rem;
+			padding: 0.65rem 0 0.65rem 0.85rem;
+			margin-left: 0.9rem;
+			border-left: 1px solid var(--muted);
+		}
+
+		.flow-paths li {
+			position: relative;
+		}
+
+		.flow-paths li::before {
+			position: absolute;
+			top: 50%;
+			left: -0.9rem;
+			width: 0.85rem;
+			border-top: 1px solid var(--muted);
+			content: '';
+		}
+	}
+</style>

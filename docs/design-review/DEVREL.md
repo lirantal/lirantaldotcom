@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | What is DevRel? | Split hero and relationship map | Define the discipline in terms of developers, product teams, and open-source ecosystems. Use linked map nodes as a second way into the page. The ecosystem node leads to the stewardship principle. |
 | What I believe | Manifesto with an editorial rail | Take positions on trust, practical demos, small tools, how ecosystem signals shape product bets, stewardship, and accountability. The Haifa talk gives a firsthand example of changing course. |
-| How I practice DevRel | Native accordion and launch workflow | Show how community advocacy, Forward Research, and Growth Engineering work at Snyk. The launch workflow adapts “the gift” from Liran’s X playbook and pairs discovery, first use, and repeat use with their respective signals. |
+| How I practice DevRel | Native accordion, practice flow, and launch workflow | Show how community advocacy, Forward Research, and Growth Engineering work at Snyk. The launch workflow adapts “the gift” from Liran’s X playbook and pairs discovery, first use, and repeat use with their respective signals. |
 | Selected work | Featured case and paired case studies | Lead with Snyk Advisor and a diagram of what its package assessment covered. Pair it with Vuln Cost as a second path from a DevRel tool to a product capability. Pair The Big Fix with AI Security Engineers. Give VulnBench room to compare the two studies and disclose Snyk’s role, then connect VulnBump as a co-authored case. |
 | DevRel in the age of AI | Outlook and agent quickstart workflow | Keep the agent quickstart and add a second workflow about building VulnBench 2.0, from documenting the process to publishing evidence others can check. |
 
@@ -33,9 +33,9 @@ The work-agent handoff supplied public sources for the following additions:
 - [Snyk’s account of the Cursor build](https://snyk.io/blog/180-run-security-benchmark-cursor/) grounds the workflow, human approvals, team credit, and the run count.
 - [VulnBump](https://arxiv.org/abs/2610.17374) supplies the task counts and pass criteria. [AI Security Engineers](https://aiseceng.io) supplies the chapter and country counts and the course completion credential.
 
-### VulnBench visuals
+### Practice flow
 
-The JS 1.0 chart shows the distribution of 161 unique unmatched reports by recurrence across five runs. The 2.0 Sankey partitions the 108 reference vulnerabilities into findings shared by the two evaluated configurations, findings unique to either, and misses. The ribbon sizes encode the published counts. The totals and labeled group counts remain readable in text, and native radio controls highlight each flow without JavaScript. [JS 1.0 preprint](https://arxiv.org/abs/2606.15762) · [2.0 preprint](https://arxiv.org/abs/2610.38617)
+The branching diagram is a qualitative model of how developer friction can lead to community advocacy, Forward Research, or Growth Engineering. Equal-width connectors show possible responses and their return to an investment or product decision. The three paths link to examples. [DevRel in 2026](https://lirantal.com/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding-agents) · [CV](https://lirantal.com/cv#questions)
 
 ## Follow-up — DevRel Radar
 
