@@ -59,10 +59,10 @@ const choices = [
 	<h2 id="guide-heading">Where should a founder start with DevRel?</h2>
 	<p>
 		Pick a question a developer asked you this week. How well do you understand the problem, and how hard is it for them
-		to take the next step? Choose a square to see what I’d try.
+		to take the next step? <span data-markdown-ignore>Choose a square to see what I’d try.</span>
 	</p>
 	<div class="explorer">
-		<fieldset>
+		<fieldset data-markdown-ignore>
 			<legend class="sr-only">Choose a situation to see an example experiment</legend>
 			<div class="plot">
 				<div class="axis effort" aria-hidden="true">Easy <span>Next step</span> Hard</div>
@@ -87,7 +87,10 @@ const choices = [
 				choices.map((choice) => (
 					<article class={choice.id}>
 						<div class="brief">
-							<p class="situation">{choice.situation}</p>
+							<p class="situation">
+								<span class="sr-only">{choice.label} · </span>
+								{choice.situation}
+							</p>
 							<h3>{choice.title}</h3>
 							<p>{choice.try}</p>
 							<p>
@@ -96,7 +99,7 @@ const choices = [
 							<p>{choice.decision}</p>
 						</div>
 						<div class="follow-up">
-							<button type="button" hidden class="forma-button forma-button-secondary">
+							<button type="button" data-markdown-ignore hidden class="forma-button forma-button-secondary">
 								<Icon name="tabler:copy" aria-hidden="true" /> <span role="status">Copy brief</span>
 							</button>
 							<a href={choice.link}>{choice.example}</a>

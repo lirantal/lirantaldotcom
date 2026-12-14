@@ -21,7 +21,7 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 
 <Layout {meta}>
 	<article class="devrel">
-		<header class="forma-wrap intro">
+		<div class="forma-wrap intro">
 			<div>
 				<h1>Developer Relations</h1>
 				<p class="thesis">If you trust DevRel to launch your product, why leave us out of deciding what to build?</p>
@@ -37,7 +37,7 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 				</div>
 			</div>
 			<PracticeKnot />
-		</header>
+		</div>
 
 		<section class="band" id="manifesto" aria-labelledby="manifesto-title">
 			<div class="forma-wrap chapter split">
@@ -260,7 +260,7 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 		font-size: 16px;
 		line-height: 1.65;
 	}
-	.devrel :is(section, header, article)[id] {
+	.devrel section[id] {
 		scroll-margin-top: 28px;
 	}
 	.devrel p {
