@@ -14,7 +14,7 @@ import { getCanonical } from '~/utils/permalinks';
 const meta = {
 	title: 'Developer Relations | Liran Tal',
 	description:
-		'How I practice DevRel at Snyk, prototype with coding agents and test developer onboarding. Includes a decision guide for founders and an eval you can try.',
+		'How I practice DevRel at Snyk and help founders decide what to build. Explore a decision guide, research benchmarks and an onboarding eval for coding agents.',
 	canonical: getCanonical('/devrel'),
 };
 const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding-agents';
@@ -86,9 +86,8 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 					<section>
 						<h3>Give product advocacy a technical job.</h3>
 						<p>
-							Ask a coding agent to upgrade a dependency in a real project. Walk me through the diff and what your
-							product caught. Would you merge that pull request? If you had to step in, that’s the part I want your
-							engineers to see.
+							If your product flags a vulnerable dependency, show me how to fix it. Which version would you upgrade to?
+							What might break? Walk me through the diff and the tests you’d run before shipping it.
 						</p>
 					</section>
 					<section>
@@ -118,9 +117,9 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 					<section>
 						<h3>Stop fast, start fast.</h3>
 						<p>
-							I want DevRel teams to experiment often. Decide up front what would make each experiment worth the
-							investment. For that skill, I’d compare the time it saves developers with the time we spend building and
-							maintaining it. If you don’t get the return you expected, kill it and try the next idea.
+							Experiment often. Before you launch, decide what would make the work worth repeating. If you run a
+							workshop to get teams to adopt your SDK, find out how many still use it a month later. If you don’t get
+							the return you expected, kill it and try the next idea.
 						</p>
 					</section>
 				</div>
@@ -190,9 +189,8 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 					</p>
 					<p>
 						With <a href="https://aiseceng.io/">AI Security Engineers</a>, our team brings practitioners together
-						through local chapters and a free course. One session I’d love to see is two developers giving their agents
-						the same task and comparing where they had to intervene. When someone comes back to lead the next session,
-						that tells me the community is working.
+						through local chapters and a free course. For an ongoing community, I want to know who comes back and
+						eventually teaches the next session.
 					</p>
 				</div>
 			</section>
@@ -255,10 +253,15 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 							often did it work without a hint? Where did the agent start guessing?
 						</p>
 						<p>
-							Take this site. I publish <a href="/devrel.md">this page as Markdown</a> and a <a href="/docs/agents.md"
+							On this site I publish <a href="/devrel.md">this page as Markdown</a> and a <a href="/docs/agents.md"
 								>guide for agents</a
-							>. If agents keep asking my API for page 2 when it expects a cursor, I’d try returning a link to the next
-							page in the API response. Then I’d rerun the same eval and keep it in CI to catch regressions.
+							>. Try asking an agent to find the first article on page two. Even if it gets the answer right, I’d open
+							the run’s tool history. The first response tells the agent where the next batch of posts starts. Did it
+							use that value (<code>nextCursor</code>) or try a few URLs before one worked?
+						</p>
+						<p>
+							If I saw the same detour across several runs, I’d try including a direct link to the next page in the API
+							response. Then I’d rerun the eval and keep it in CI to catch regressions.
 						</p>
 						<a href="/blog/how-to-build-a-coding-agent-benchmark-with-claudes-agent-sdk">How I build agent benchmarks</a
 						>
@@ -282,8 +285,8 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 			<div>
 				<h2 id="consult-title">Bring me a developer question.</h2>
 				<p>
-					I advise founders building developer tools. Send me your quickstart and the task you want a developer or their
-					agent to finish on day one. Let’s figure out how to tell if it works and why they’d come back.
+					I advise founders building developer tools. Tell me what developers are trying to do, where they get stuck and
+					what you’re thinking of building next. That’s enough to start a conversation.
 				</p>
 			</div>
 			<a class="forma-button" href={PROFILE.linkedinURL}

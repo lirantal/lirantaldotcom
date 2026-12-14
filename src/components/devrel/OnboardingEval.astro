@@ -22,7 +22,7 @@ const prompt = `Start at ${SITE.origin}/docs/agents.md. Use the paginated posts 
 		<output for="eval-results" aria-live="polite"></output>
 	</form>
 	<details>
-		<summary>How to score a run</summary>
+		<summary>How to check the answer and the requests</summary>
 		<p>
 			Compare the answer with the first item’s <code>markdownUrl</code> on
 			<a href={`/api/posts/cursor/${PUBLIC_POSTS_PAGE_SIZE}.json`}>page two</a>. The expected answer is <a
@@ -31,8 +31,12 @@ const prompt = `Start at ${SITE.origin}/docs/agents.md. Use the paginated posts 
 			>.
 		</p>
 		<p>
-			The checker scores the answer locally. Look at the agent’s requests to see if it followed the cursor or guessed
-			the page number.
+			The checker scores the URLs you paste here, locally in your browser. If your agent logs its tool calls, expand
+			them to see which URLs it requested.
+			<a href="/api/posts/cursor/0.json">The first response</a> gives <code>nextCursor</code> as
+			<code>{PUBLIC_POSTS_PAGE_SIZE}</code>. Look for a request to <code
+				>{`/api/posts/cursor/${PUBLIC_POSTS_PAGE_SIZE}.json`}</code
+			>. A request to <code>/api/posts/cursor/2.json</code> uses the page number as the cursor and returns a 404.
 		</p>
 	</details>
 </section>
@@ -58,8 +62,8 @@ const prompt = `Start at ${SITE.origin}/docs/agents.md. Use the paginated posts 
 		const tip = html
 			? 'Got the right article in HTML? Check the markdownUrl field.'
 			: passed === runs.length
-				? 'Check the requests to see how the agent reached page two.'
-				: 'Compare the missed responses with the expected URL below. Did the agent follow nextCursor?';
+				? 'Check the agent’s tool calls to see how it reached page two.'
+				: 'Compare the answers with the expected URL below, then check the agent’s tool calls.';
 		result.value = `${passed} of ${runs.length} correct. ${tip}`;
 	});
 	input.addEventListener('input', () => {

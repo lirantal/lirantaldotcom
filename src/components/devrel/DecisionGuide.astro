@@ -22,10 +22,10 @@ const choices = [
 		label: 'Build',
 		situation: 'Clear problem, hard next step',
 		title: 'Is this npm package worth installing?',
-		try: 'Ask a coding agent to choose between two dependencies. Check the sources it used. Then give it a tool that returns maintenance and security data for both packages and repeat the task.',
-		watch: 'Does the new evidence change the recommendation? Can a maintainer verify it from the PR?',
+		try: 'Ask a developer how they picked their last dependency. If they had to dig through npm, GitHub and security advisories, put the evidence they needed on one page.',
+		watch: 'The next time they’re choosing a package, do they come back? What do they share with their team?',
 		decision:
-			'If the evidence helps, put it in the pull request. See whether the team keeps the check enabled for their next dependency change.',
+			'If they still open another tab before deciding, find out what’s missing. That’s where I’d start on the next version.',
 		link: '#engineering',
 		example: 'How Snyk Advisor grew',
 	},
@@ -48,12 +48,12 @@ const choices = [
 		label: 'Demo',
 		situation: 'Clear problem, easy next step',
 		title: 'Can your product actually do that?',
-		try: 'Turn a question from a meetup into a demo. Give an agent the same task and just your public docs. Show the prompt, the tool it calls and the result you’d act on.',
-		watch: 'Can the agent repeat the workflow in a fresh project without your private setup?',
+		try: 'Take a question someone asked at a meetup. Show how you’d solve it in a real project, explain the output and share a runnable example with the room.',
+		watch: 'Can someone adapt the example to their own project? What’s the first thing they have to change?',
 		decision:
-			'If it needs a hint, turn that missing instruction into a docs fix. Rerun the task before sharing the demo and the example project.',
-		link: '#onboarding',
-		example: 'Try an onboarding eval',
+			'If everyone needs the same workaround, show it to the product team. Give the people who tried it a chance to test the fix.',
+		link: '#manifesto',
+		example: 'What I learned in Haifa',
 	},
 ];
 ---

@@ -14,23 +14,22 @@ const steps = [
 	{
 		action: 'See the demo',
 		signal: 'Reach',
-		question: 'Who saw the tool in action?',
+		question: 'How far did the demo reach?',
 		response:
-			'Show the agent explaining a lockfile change on a real pull request. Share it where developers asked about the change.',
+			'Post a short demo in the thread where developers asked about the problem. Track how many people watched it.',
 	},
 	{
 		action: 'Run the tool',
 		signal: 'Activation',
 		question: 'Did it explain their own diff?',
-		response:
-			'Test onboarding with fresh agent runs. Then check how many teams got a useful comparison on their own repo.',
+		response: 'Count the teams that compared two versions of their own lockfile and saw which dependencies changed.',
 	},
 	{
 		action: 'Use it on the next PR',
 		signal: 'Retention',
-		question: 'Did the team keep the check?',
+		question: 'Did the team come back?',
 		response:
-			'Look for the same team using the tool on a later dependency update. Ten agent retries on the first PR still count as one task.',
+			'Look for the same team running the tool on a later dependency update. Ten runs on the first PR still count as one task.',
 	},
 ];
 ---
@@ -40,8 +39,8 @@ const steps = [
 		<h2 id="launch-title">What’s the gift?</h2>
 		<p>
 			Say you <a href="/blog/devrel-engagement-gtm-tactics-on-x-twitter">launch a tool on X</a> that explains what changed
-			in a lockfile. The video gets my attention. The gift is the working integration I can give my coding agent to review
-			my own pull request. Here’s how I’d measure that launch.
+			in a lockfile. The video gets my attention. The gift is the command I can copy straight from your post and run on my
+			own project. Here’s how I’d measure that launch.
 		</p>
 		<ol>
 			{
