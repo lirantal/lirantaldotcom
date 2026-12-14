@@ -24,11 +24,13 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 		<div class="forma-wrap intro">
 			<div>
 				<h1>Developer Relations</h1>
-				<p class="thesis">If you trust DevRel to launch your product, why leave us out of deciding what to build?</p>
+				<p class="thesis">
+					The best time to bring DevRel into a product launch is when you’re still deciding what to build.
+				</p>
 				<p>
-					I lead Developer Relations at Snyk and advise startup founders. To me, DevRel means working alongside
-					developers long enough to spot a problem, building something useful together, and taking what we learn back to
-					the product team.
+					I lead Developer Relations at Snyk and advise startup founders. A lot of my work is finding and fixing
+					papercuts in the developer experience (DX). When developers document the same workaround for themselves in a
+					README and for their coding agents in AGENTS.md, I ask the product team, “Can we make that step disappear?”
 				</p>
 				<div class="actions">
 					<a class="forma-button" href="#manifesto">My manifesto <Icon name="tabler:arrow-down" aria-hidden="true" /></a
@@ -53,40 +55,55 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 						/>
 						<figcaption>Cursor User Group · Haifa, September 2025</figcaption>
 					</figure>
-					<h3>The demo I talked myself out of</h3>
+					<h3>How much product belongs in a talk?</h3>
 					<p>
-						I gave a whole talk on MCP security in Haifa and managed to keep Snyk off the slides until the very last
-						one. I didn’t want anyone to feel like they’d sat through a sales pitch.
+						A decade ago, showing your own product on stage could make organizers and developers wonder if they’d signed
+						up for a sales pitch. I still catch myself worrying about that.
 					</p>
-					<p>Then someone in the Q&amp;A asked, “Can Snyk scan the MCP servers?”</p>
 					<p>
-						Well, there you go. The part I’d left out was the part people wanted to see. I should have opened my
-						terminal and shown them how it works.
+						At the Cursor meetup in Haifa, I showed how to scan MCP servers with <a
+							href="https://github.com/snyk/agent-scan">Snyk’s Agent Scan</a
+						> and walked through what it flagged. In the Q&amp;A, developers wanted to know how to use MCP servers safely
+						in their own setups.
 					</p>
-					<a href={essay + '#product-centric-advocacy'}>What I’d do differently</a>
+					<p>
+						I’d been wondering how much of the product to show. The question I ask myself now is, “Could someone in the
+						audience do this on their own tomorrow?” Developers are hungry for direction. Show me what you ran, how you
+						read the output and what you’d do next.
+					</p>
+					<a href={essay + '#product-centric-advocacy'}>Why I’m leaning into product demos</a>
 				</div>
 				<div class="beliefs">
 					<section>
 						<h3>Show your work.</h3>
 						<p>
-							If you open your laptop halfway through my talk, I hope it’s because I’ve given you a repo to fork and
-							you’ve just thought of something I haven’t tried yet.
+							Build something that gives developers ideas for what they could do next, then put the work in front of
+							them. Give people an example they can run or research they can inspect. Let the work speak for itself. In
+							research, that includes publishing where our own product missed something.
 						</p>
 					</section>
 					<section>
 						<h3>Give product advocacy a technical job.</h3>
 						<p>
-							Use the product on a real project. Show the awkward bit where you had to leave the editor, look up a flag
-							or ask a teammate. Now you have a demo for developers and a bug report for your own team.
+							Ask a coding agent to upgrade a dependency in a real project. Walk me through the diff and what your
+							product caught. Would you merge that pull request? If you had to step in, that’s the part I want your
+							engineers to see.
 						</p>
 					</section>
 					<section>
-						<h3>Earn a place in the community.</h3>
+						<h3>Help decide what gets built.</h3>
 						<p>
-							Before Snyk took on the Node.js ecosystem’s disclosure program, I volunteered to <a
-								href="https://github.com/nodejs/security-wg/pull/78">triage security reports</a
-							>. If you want to work with an open source community, find the queue of work its maintainers could use a
-							hand with.
+							I pay attention to problems developers keep working around, from GitHub issues to conversations at
+							meetups. A small tool or prototype lets me test whether the problem is worth solving. I bring what I learn
+							back to product and engineering to help decide what to build next.
+						</p>
+					</section>
+					<section>
+						<h3>Learn by pitching in.</h3>
+						<p>
+							I volunteered to <a href="https://github.com/nodejs/security-wg/pull/78">triage security reports</a> in the
+							Node.js Ecosystem Security Working Group. If you’re curious how a community works, try helping with one issue.
+							You’ll see who gets involved, what they need and where things get stuck.
 						</p>
 					</section>
 					<section>
