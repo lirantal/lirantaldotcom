@@ -43,6 +43,10 @@ test('postbuild emits heading-led twins for HTML, API pages, and llms indexes in
 			'dist/blog/example/index.html',
 			'<title>Example</title><link rel="canonical" href="https://lirantal.com/blog/example"><main><h2>Article</h2><p>Full text</p></main>'
 		);
+		await write(
+			'dist/devrel/index.html',
+			'<main><h1>DevRel</h1><h2 data-markdown-ignore>Choose</h2><a href="#guide" data-markdown-ignore>Jump</a><p>Brief</p><button data-markdown-ignore>Copy</button></main>'
+		);
 		const payload = { name: 'Posts', items: [{ title: 'Example' }], cursor: '0', nextCursor: '50' };
 		await write('dist/api/posts.json', JSON.stringify(payload));
 		await write('dist/api/posts/cursor/0.json', JSON.stringify(payload));
@@ -77,6 +81,7 @@ test('postbuild emits heading-led twins for HTML, API pages, and llms indexes in
 			assert.equal(await fs.readFile(path.join(fixture, 'dist/_markdown', twin), 'utf8'), markdown);
 
 		}
+		assert.equal(await fs.readFile(path.join(fixture, 'dist/devrel.md'), 'utf8'), '# DevRel\n\nBrief\n');
 		const homeMarkdown = await fs.readFile(path.join(fixture, 'dist/index.md'), 'utf8');
 		assert.equal(
 			homeMarkdown,

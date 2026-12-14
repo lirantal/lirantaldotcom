@@ -16,8 +16,6 @@ const turndown = new TurndownService({
 });
 
 turndown.remove(['script', 'style', 'noscript', 'svg']);
-// Leave interactive controls out when their full content is already rendered.
-turndown.remove((node) => node.hasAttribute('data-markdown-ignore'));
 turndown.addRule('singleLineHeadings', {
 	filter: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
 	replacement(content, node) {
@@ -25,6 +23,12 @@ turndown.addRule('singleLineHeadings', {
 		const heading = content.replace(/[ \t]*\n\s*/g, ' ').trim();
 		return `\n\n${'#'.repeat(level)} ${heading}\n\n`;
 	},
+});
+
+// Register last so the opt-out takes precedence over headings and built-in rules.
+turndown.addRule('markdownIgnore', {
+	filter: (node) => node.hasAttribute('data-markdown-ignore'),
+	replacement: () => '',
 });
 
 await fs.rm(outputRoot, { recursive: true, force: true });
