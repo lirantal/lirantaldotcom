@@ -1,0 +1,430 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+// Photo from the Cursor User Group entry in lirantal/public-speaking, images/2025/2025-09-15-1.jpg.
+import haifa from '~/assets/images/cursor-haifa.jpg';
+import DecisionGuide from '~/components/devrel/DecisionGuide.astro';
+import Launch from '~/components/devrel/Launch.astro';
+import PracticeKnot from '~/components/devrel/PracticeKnot.astro';
+import { PROFILE } from '~/config.mjs';
+import Layout from '~/layouts/PageLayout.astro';
+import { getCanonical } from '~/utils/permalinks';
+
+const meta = {
+	title: 'Developer Relations | Liran Tal',
+	description:
+		'How I practice DevRel at Snyk, what I’ve changed my mind about, and a decision guide for founders building developer tools.',
+	canonical: getCanonical('/devrel'),
+};
+const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding-agents';
+---
+
+<Layout {meta}>
+	<article class="devrel">
+		<header class="forma-wrap intro">
+			<div>
+				<h1>Developer Relations</h1>
+				<p class="thesis">If you trust DevRel to launch your product, why leave us out of deciding what to build?</p>
+				<p>
+					I lead Developer Relations at Snyk and advise startup founders. To me, DevRel means working alongside
+					developers long enough to spot a problem, building something useful together, and taking what we learn back to
+					the product team.
+				</p>
+				<div class="actions">
+					<a class="forma-button" href="#manifesto">My manifesto <Icon name="tabler:arrow-down" aria-hidden="true" /></a
+					>
+					<a class="forma-button forma-button-secondary" href="#founders">For founders</a>
+				</div>
+			</div>
+			<PracticeKnot />
+		</header>
+
+		<section class="band" id="manifesto" aria-labelledby="manifesto-title">
+			<div class="forma-wrap chapter split">
+				<div>
+					<h2 id="manifesto-title">My DevRel manifesto</h2>
+					<figure>
+						<Image
+							src={haifa}
+							alt="Liran presenting to the Cursor User Group in Haifa, with code projected behind him"
+							widths={[400, 600, 800]}
+							sizes="(max-width: 760px) 100vw, 460px"
+							loading="lazy"
+						/>
+						<figcaption>Cursor User Group · Haifa, September 2025</figcaption>
+					</figure>
+					<h3>The demo I talked myself out of</h3>
+					<p>
+						I gave a whole talk on MCP security in Haifa and managed to keep Snyk off the slides until the very last
+						one. I didn’t want anyone to feel like they’d sat through a sales pitch.
+					</p>
+					<p>Then someone in the Q&amp;A asked, “Can Snyk scan the MCP servers?”</p>
+					<p>
+						Well, there you go. The part I’d left out was the part people wanted to see. I should have opened my
+						terminal and shown them how it works.
+					</p>
+					<a href={essay + '#product-centric-advocacy'}>What I’d do differently</a>
+				</div>
+				<div class="beliefs">
+					<section>
+						<h3>Show your work.</h3>
+						<p>
+							If you open your laptop halfway through my talk, I hope it’s because I’ve given you a repo to fork and
+							you’ve just thought of something I haven’t tried yet.
+						</p>
+					</section>
+					<section>
+						<h3>Give product advocacy a technical job.</h3>
+						<p>
+							Use the product on a real project. Show the awkward bit where you had to leave the editor, look up a flag
+							or ask a teammate. Now you have a demo for developers and a bug report for your own team.
+						</p>
+					</section>
+					<section>
+						<h3>Earn a place in the community.</h3>
+						<p>
+							Before Snyk took on the Node.js ecosystem’s disclosure program, I volunteered to <a
+								href="https://github.com/nodejs/security-wg/pull/78">triage security reports</a
+							>. If you want to work with an open source community, find the queue of work its maintainers could use a
+							hand with.
+						</p>
+					</section>
+					<section>
+						<h3>Ship the smallest useful thing.</h3>
+						<p>
+							A recurring workaround in GitHub issues is a pretty good invitation to write a tiny CLI. Put it in the
+							thread. If people start asking how to run it in CI, you’ve learned something worth taking to Product.
+						</p>
+					</section>
+					<section>
+						<h3>Stop fast, start fast.</h3>
+						<p>
+							Decide in advance what would persuade you to keep going. A launch can get plenty of attention on X and
+							still leave you with a tool nobody uses twice. If the whole premise was repeat use, I’d move on.
+						</p>
+					</section>
+				</div>
+			</div>
+		</section>
+		<DecisionGuide />
+		<Launch />
+		<section id="snyk" class="forma-wrap chapter work" aria-labelledby="work-title">
+			<h2 id="work-title">How I practice DevRel at Snyk</h2>
+			<p>
+				I’ve run DevRel inside both Marketing and Engineering. Whichever org chart you put me on, there are three kinds
+				of work I want my team to be able to do. I measure each differently.
+			</p>
+
+			<section id="engineering" class="pillar">
+				<div>
+					<h3>Growth Engineering</h3>
+					<p>Build something a developer would bookmark even if they never became a customer.</p>
+					<div class="numbers">
+						<div><strong>37%</strong> of new website visitors</div>
+						<div><strong>500+</strong> signups a month</div>
+					</div>
+					<a class="source" href="/cv#questions">Snyk Advisor, Q1 2021</a>
+				</div>
+				<div>
+					<h4>Should I install this package?</h4>
+					<p>
+						That’s a question you ask <em>before</em> you have a dependency for a security tool to scan. We built <a
+							href="https://snyk.io/advisor/">Snyk Advisor</a
+						> in DevRel so anyone could look up a package and see its maintenance, popularity, community and security history
+						for free.
+					</p>
+					<p>
+						I led Advisor through launch and early growth, then mentored the teammate who took it forward. Those package
+						insights made it into the product. Today even a coding agent can ask the question through <a
+							href="https://snyk.io/blog/llms-resurrecting-open-source-dormant-majority/">Snyk’s MCP server</a
+						>.
+					</p>
+					<p>
+						<a href="https://github.com/snyk/vulncost">Vuln Cost</a> answered a related question in VS Code, right as you
+						typed an import. The archived extension recorded 28,500 installs. The part I care about most is that the capability
+						lives on in the official Snyk Security extension.
+					</p>
+				</div>
+			</section>
+			<section id="community" class="pillar">
+				<div>
+					<h3>Community advocacy</h3>
+					<p>Give people a reason to work on their own projects together.</p>
+					<div class="numbers">
+						<div><strong>597,000+</strong> security fixes by participants</div>
+					</div>
+					<a class="source" href="https://snyk.io/blog/fixing-half-a-million-vulnerabilities/"
+						>The Big Fix, 2023 results</a
+					>
+				</div>
+				<div>
+					<h4>What did people fix?</h4>
+					<p>
+						I led <strong>The Big Fix</strong> with our DevRel team. Developers brought their own projects to the fix-a-thon
+						and worked through their own backlogs. Registrations told us how many people were interested. Counting fixes told
+						us what got done.
+					</p>
+					<p>
+						With <a href="https://aiseceng.io/">AI Security Engineers</a>, our team brings practitioners together
+						through local chapters and a free course. For an ongoing community, I want to know who comes back and
+						eventually teaches the next session.
+					</p>
+				</div>
+			</section>
+			<section id="research" class="pillar">
+				<div>
+					<h3>Forward Research</h3>
+					<p>Run the experiment you’d want to see before betting your own codebase on a tool.</p>
+					<div class="numbers">
+						<div><strong>108</strong> vulnerabilities</div>
+						<div><strong>20</strong> open source apps</div>
+					</div>
+					<a class="source" href="https://arxiv.org/abs/2610.38617">VulnBench 2.0, October 2026 preprint</a>
+				</div>
+				<div>
+					<h4>Would we publish the misses?</h4>
+					<p>
+						I built Forward Research inside DevRel. In <a href="https://arxiv.org/abs/2606.15762">VulnBench JS 1.0</a>,
+						my co-authors and I asked whether running the same AI security review twice yields the same findings.
+					</p>
+					<p>
+						In 2.0 we tested where different tools complement each other. Snyk Code and the strongest Claude Code
+						configuration together found 101 of the 108 issues. The AI tools also found real issues outside our
+						reference set that Snyk Code missed.
+					</p>
+					<p>
+						We work at Snyk. We evaluated our own product. That’s exactly why I want you to have the <a
+							href="https://github.com/snyk-labs/snyk-vulnbench">reference set, scorer and runs</a
+						> so you can challenge the result. I pay attention to who cites the work and what they use it to argue.
+					</p>
+					<p>
+						I also co-authored <a href="https://arxiv.org/abs/2610.17374">VulnBump</a>. For a dependency upgrade to
+						count as a fix, the project still had to build and pass its tests.
+					</p>
+				</div>
+			</section>
+		</section>
+		<section class="band" id="ai" aria-labelledby="ai-title">
+			<div class="forma-wrap chapter split">
+				<div>
+					<h2 id="ai-title">DevRel in the age of AI</h2>
+					<p>In 2023 I built ContentGPT to help my team publish more. It worked. I’d picked the wrong problem.</p>
+					<p>
+						If a coding agent can answer a generic how-to in the editor, I have very little interest in competing for
+						that search click. I want to publish something the agent couldn’t have known until we did the work.
+					</p>
+					<a href={essay}>Read my essay on DevRel in 2026</a>
+				</div>
+				<div class="beliefs">
+					<section>
+						<h3>Give the agent your quickstart.</h3>
+						<p>
+							Open a clean repo. Give an agent the URL of your docs and a task. Leave out one setting on purpose. Can it
+							find the right command, make sense of the error and recover without you pasting the answer?
+						</p>
+						<p>
+							Try it here. This site serves <a href="/devrel.md">this page as Markdown</a> and publishes a <a
+								href="/docs/agents.md">guide for agents</a
+							>.
+						</p>
+					</section>
+					<section>
+						<h3>Decide what you’ll put your name on.</h3>
+						<p>
+							For VulnBench 2.0 I turned repeatable work into Cursor skills. When a run stalled, the agent proposed
+							changing how we ran it. I approved the change. I’m the one who has to explain the method to someone who
+							disagrees with the result.
+						</p>
+						<a href="https://snyk.io/blog/180-run-security-benchmark-cursor/">How we built the benchmark</a>
+					</section>
+				</div>
+			</div>
+		</section>
+		<section class="forma-wrap chapter consult" aria-labelledby="consult-title">
+			<div>
+				<h2 id="consult-title">Bring me a developer question.</h2>
+				<p>
+					I advise founders building developer tools. Send me your quickstart, the last question a developer asked you,
+					and what you’re thinking of building next. That’s enough to start a conversation.
+				</p>
+			</div>
+			<a class="forma-button" href={PROFILE.linkedinURL}
+				>Talk DevRel on LinkedIn <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a
+			>
+		</section>
+	</article>
+</Layout>
+
+<style>
+	.devrel {
+		font-size: 16px;
+		line-height: 1.65;
+	}
+	.devrel :is(section, header, article)[id] {
+		scroll-margin-top: 28px;
+	}
+	.devrel p {
+		color: var(--muted);
+		margin-top: 14px;
+		text-wrap: pretty;
+	}
+	.devrel a:not(.forma-button) {
+		color: var(--ink);
+		text-decoration: underline;
+		text-underline-offset: 4px;
+		text-decoration-color: var(--muted);
+	}
+	.devrel a:hover {
+		text-decoration-thickness: 2px;
+	}
+	.intro,
+	.split {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 6%;
+	}
+	.intro {
+		align-items: center;
+		padding-block: clamp(26px, 4vw, 60px) clamp(48px, 6.2vw, 90px);
+	}
+	.devrel .intro h1 {
+		font-size: clamp(3.5rem, 7vw, 6rem);
+		line-height: 0.99;
+		letter-spacing: -0.04em;
+		font-weight: 680;
+		max-width: 10ch;
+	}
+	.intro .thesis {
+		color: var(--ink);
+		font-size: clamp(1.3rem, 2vw, 1.65rem);
+		line-height: 1.32;
+		letter-spacing: -0.026em;
+		font-weight: 530;
+		margin-top: 28px;
+		text-wrap: balance;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 28px;
+		align-items: center;
+	}
+	.band {
+		background: var(--surface);
+	}
+	.chapter {
+		padding-block: clamp(52px, 7vw, 96px);
+	}
+	.split {
+		grid-template-columns: 0.87fr 1fr;
+		gap: 10%;
+	}
+	.devrel .chapter h2 {
+		font-size: clamp(2rem, 3.5vw, 2.85rem);
+		line-height: 1.1;
+		letter-spacing: -0.04em;
+	}
+	figure {
+		margin-block: 30px;
+	}
+	figure img {
+		width: 100%;
+		height: auto;
+		border-radius: 6px;
+	}
+	figcaption {
+		margin-top: 8px;
+		font-size: 13px;
+		color: var(--muted);
+	}
+	.split div > a {
+		display: inline-block;
+		margin-top: 16px;
+		font-weight: 550;
+		font-size: 14px;
+	}
+	.beliefs section + section {
+		padding-top: 24px;
+		margin-top: 24px;
+		border-top: 1px solid var(--rule);
+	}
+	.beliefs p {
+		margin-top: 7px;
+	}
+
+	.work > p {
+		max-width: 69ch;
+		font-size: 17px;
+	}
+	.pillar {
+		margin-top: 48px;
+		padding-top: 44px;
+		border-top: 1px solid var(--rule);
+		display: grid;
+		grid-template-columns: 0.64fr 1fr;
+		gap: 10%;
+	}
+	.devrel .pillar h3 {
+		font-size: clamp(1.6rem, 2.6vw, 2rem);
+		line-height: 1.2;
+	}
+	.pillar h4 {
+		font-size: 21px;
+		font-weight: 620;
+		letter-spacing: -0.02em;
+	}
+	.pillar .numbers {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 20px 32px;
+		margin-top: 28px;
+		font-size: 14px;
+	}
+	.numbers strong {
+		display: block;
+		font-size: clamp(2rem, 3vw, 2.6rem);
+		letter-spacing: -0.04em;
+		font-weight: 600;
+		line-height: 1.2;
+	}
+	.pillar .source {
+		font-size: 13px;
+		display: inline-block;
+		margin-top: 12px;
+	}
+	.consult {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 32px;
+	}
+	.consult .forma-button {
+		flex-shrink: 0;
+	}
+	@media (max-width: 760px) {
+		.consult {
+			display: grid;
+		}
+		.pillar {
+			grid-template-columns: 1fr;
+			gap: 24px;
+			margin-top: 32px;
+			padding-top: 32px;
+		}
+		.intro,
+		.split {
+			grid-template-columns: 1fr;
+			gap: 40px;
+		}
+		.intro {
+			padding-top: 30px;
+		}
+		.devrel .intro h1 {
+			font-size: clamp(2.95rem, 14vw, 4.6rem);
+		}
+		.devrel {
+			font-size: 15px;
+		}
+	}
+</style>

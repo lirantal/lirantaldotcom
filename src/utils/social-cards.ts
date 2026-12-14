@@ -65,6 +65,13 @@ async function loadSocialCards(): Promise<SocialCard[]> {
 			detail: 'AI agents and software supply chain security.',
 		},
 		{
+			key: 'devrel',
+			paths: ['/devrel'],
+			section: 'DevRel',
+			title: 'Developer Relations',
+			detail: 'How I decide what to demo, research, and build.',
+		},
+		{
 			key: 'open-source',
 			paths: ['/open-source'],
 			section: 'Open source',

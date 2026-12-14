@@ -1,0 +1,109 @@
+---
+import { Icon } from 'astro-icon/components';
+
+// One lobe of a trefoil. The three copies meet at tangents 120° apart.
+// Vary the radii together to draw the individual strands of the ribbon.
+function lobe(t: number) {
+	const r = 36 + 56 * t;
+	const outer = 183 + 66 * t;
+	const a = 162 + 40 * t;
+	const b = 106 + 21 * t;
+	const x = Math.sqrt(3) / 2;
+	const point = (u: number, v: number) => [u.toFixed(1), v.toFixed(1)].join(' ');
+	return [
+		`M0 -${r} C${point(a, -r)} ${point(x * outer + b / 2, outer / 2 - x * b)} ${point(x * outer, outer / 2)}`,
+		`C${point(x * outer - b / 2, outer / 2 + x * b)} ${point(-x * r + a / 2, r / 2 + x * a)} ${point(-x * r, r / 2)}`,
+	].join(' ');
+}
+
+const strands = Array.from({ length: 19 }, (_, i) => lobe(i / 18));
+const links = [
+	{ name: 'Community', id: 'community' },
+	{ name: 'Research', id: 'research' },
+	{ name: 'Engineering', id: 'engineering' },
+];
+---
+
+<nav aria-label="How I practice DevRel" class="knot">
+	<svg aria-hidden="true" viewBox="-290 -292 580 534" fill="none" stroke="currentColor">
+		<defs>
+			<g id="devrel-lobe">
+				<path d={lobe(0.5)} stroke="var(--paper)" stroke-width="78"></path>
+				{strands.map((d) => <path d={d} stroke-width="1.55" />)}
+			</g>
+			<clipPath id="devrel-crossing"><rect x="-1" y="-145" width="170" height="139"></rect></clipPath>
+		</defs>
+		<a href="#engineering" tabindex="-1"><use href="#devrel-lobe"></use></a>
+		<a href="#research" tabindex="-1"><use href="#devrel-lobe" transform="rotate(120)"></use></a>
+		<a href="#community" tabindex="-1"><use href="#devrel-lobe" transform="rotate(240)"></use></a>
+		<a href="#engineering" tabindex="-1"><use href="#devrel-lobe" clip-path="url(#devrel-crossing)"></use></a>
+	</svg>
+	{
+		links.map(({ name, id }) => (
+			<a href={`#${id}`}>
+				{name}
+				<Icon name="tabler:arrow-down-right" aria-hidden="true" />
+			</a>
+		))
+	}
+</nav>
+
+<style>
+	.knot {
+		position: relative;
+		max-width: 540px;
+		width: 100%;
+		justify-self: center;
+	}
+	.knot > svg {
+		width: 100%;
+		display: block;
+		margin-block: 10px;
+	}
+	.knot svg a {
+		stroke: currentColor;
+	}
+	.knot > a {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		position: absolute;
+		bottom: 0;
+		min-height: 40px;
+		font-weight: 600;
+		font-size: clamp(0.8rem, 1.15vw, 1rem);
+		text-decoration: none;
+		letter-spacing: -0.02em;
+	}
+	.knot > a:first-of-type {
+		top: 0;
+		bottom: auto;
+		left: 50%;
+		transform: translateX(-50%);
+	}
+	.knot > a:nth-of-type(2) {
+		left: 3%;
+	}
+	.knot > a:last-of-type {
+		right: 2%;
+	}
+	.knot > a:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	.knot:has(a[href='#community']:is(:hover, :focus-visible)) svg a:not([href='#community']),
+	.knot:has(a[href='#engineering']:is(:hover, :focus-visible)) svg a:not([href='#engineering']),
+	.knot:has(a[href='#research']:is(:hover, :focus-visible)) svg a:not([href='#research']) {
+		color: var(--rule);
+	}
+	@media (max-width: 980px) {
+		.knot > svg {
+			margin-block: 22px;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.knot svg a {
+			transition: color 0.22s ease-out;
+		}
+	}
+</style>

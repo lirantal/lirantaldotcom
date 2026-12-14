@@ -430,3 +430,25 @@ test('a theme change during a delayed Mermaid import uses the final theme', asyn
 	assert.equal(await page.evaluate(() => document.documentElement.classList.contains('dark')), true);
 	assert.ok(await page.locator('[data-mermaid-host] svg').first().isVisible());
 });
+
+test('DevRel guide supports all four choices with the keyboard and without JavaScript', async (t) => {
+	for (const [width, javaScriptEnabled] of [
+		[390, false],
+		[1280, true],
+	]) {
+		const page = await pageFor(t, { viewport: { width, height: 850 }, javaScriptEnabled });
+		assert.equal((await page.goto(base + '/devrel')).status(), 200);
+		const guide = page.locator('#founders');
+		const selected = guide.getByRole('radio', { checked: true });
+		await selected.focus();
+		for (const choice of ['build', 'experiment', 'demo', 'investigate']) {
+			assert.equal(await selected.getAttribute('value'), choice);
+			const brief = guide.getByRole('article');
+			assert.equal(await brief.count(), 1);
+			assert.equal(await brief.getAttribute('class'), choice);
+			assert.equal(await brief.getByRole('button').count(), javaScriptEnabled ? 1 : 0);
+			assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+			await page.keyboard.press('ArrowRight');
+		}
+	}
+});

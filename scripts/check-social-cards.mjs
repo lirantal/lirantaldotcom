@@ -11,6 +11,7 @@ export function expectedCardPrefix(route) {
 		'/writing': 'blog',
 		'/speaking': 'speaking',
 		'/research': 'research',
+		'/devrel': 'devrel',
 		'/open-source': 'open-source',
 		'/research/papers': 'papers',
 		'/research/reports': 'reports',

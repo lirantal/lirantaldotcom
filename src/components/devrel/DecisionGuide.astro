@@ -1,0 +1,327 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const choices = [
+	{
+		id: 'investigate',
+		icon: 'tabler:zoom-question',
+		label: 'Investigate',
+		situation: 'Unclear problem, hard next step',
+		title: 'Would you trust an agent to review a pull request?',
+		try: 'Ask two maintainers for a review they’d be nervous to delegate. Agree on what a good review catches, then run the same review several times.',
+		watch: 'Which findings come and go between runs? Which ones would change the decision to merge?',
+		decision: 'Publish the cases and the misses. If the results vary, narrow the task before recommending it.',
+		link: '#research',
+		example: 'How we tested repeatability',
+	},
+	{
+		id: 'build',
+		icon: 'tabler:terminal-2',
+		label: 'Build',
+		situation: 'Clear problem, hard next step',
+		title: 'Is this npm package worth installing?',
+		try: 'Watch a developer choose between two dependencies. If they’re opening six tabs to check maintenance and security, put those answers on one page.',
+		watch: 'Do they pull up the page again for the next package? Do they paste the link into a pull request?',
+		decision:
+			'If the team keeps sharing results in code review, try a pull request integration. If nobody comes back, find out which question you missed.',
+		link: '#engineering',
+		example: 'How Snyk Advisor grew',
+	},
+	{
+		id: 'experiment',
+		icon: 'tabler:flask',
+		label: 'Experiment',
+		situation: 'Unclear problem, easy next step',
+		title: 'Does anyone need a CLI for this?',
+		try: 'Post a short script in the issue where a developer asked for a CLI. Include the command, sample input and expected output.',
+		watch: 'What do they change when they run it on their own project? Ask for the diff.',
+		decision: 'If several people add the same flag, build it. If the snippet solves the problem, leave it in the docs.',
+		link: '#launch',
+		example: 'What to ship with a launch',
+	},
+	{
+		id: 'demo',
+		icon: 'tabler:player-play',
+		label: 'Demo',
+		situation: 'Clear problem, easy next step',
+		title: 'Can your product actually do that?',
+		try: 'Open a fresh project. Show the exact command, the result and the decision you’d make from it. Hand the project to someone in the room.',
+		watch: 'Can they repeat it on their own? Stay quiet until they get stuck.',
+		decision:
+			'If they get there, publish the example. If you have to step in, take that exact moment back to the team.',
+		link: '#manifesto',
+		example: 'The question I got in Haifa',
+	},
+];
+---
+
+<section id="founders" class="forma-wrap guide" aria-labelledby="guide-heading">
+	<h2 id="guide-heading">Where should a founder start with DevRel?</h2>
+	<p>
+		Pick a question a developer asked you this week. How well do you understand the problem, and how hard is it for them
+		to take the next step? Choose a square to see what I’d try.
+	</p>
+	<div class="explorer">
+		<fieldset>
+			<legend class="sr-only">Choose a situation to see an example experiment</legend>
+			<div class="plot">
+				<div class="axis effort" aria-hidden="true">Easy <span>Next step</span> Hard</div>
+				<div class="quadrants">
+					{
+						choices.map(({ id, icon, label, situation }) => (
+							<label>
+								<input class="sr-only" type="radio" name="scenario" value={id} checked={id === 'build'} />
+								<Icon name={icon} aria-hidden="true" />
+								<span>{label}</span>
+								<span class="sr-only">{situation}</span>
+								<Icon name="tabler:circle-check-filled" class="checkmark" aria-hidden="true" />
+							</label>
+						))
+					}
+				</div>
+				<div class="axis clarity" aria-hidden="true">Unclear <span>Problem</span> Clear</div>
+			</div>
+		</fieldset>
+		<div class="results" aria-live="polite">
+			{
+				choices.map((choice) => (
+					<article class={choice.id}>
+						<div class="brief">
+							<p class="situation">{choice.situation}</p>
+							<h3>{choice.title}</h3>
+							<p>{choice.try}</p>
+							<p>
+								<strong>{choice.watch}</strong>
+							</p>
+							<p>{choice.decision}</p>
+						</div>
+						<div class="follow-up">
+							<button type="button" hidden class="forma-button forma-button-secondary">
+								<Icon name="tabler:copy" aria-hidden="true" /> <span role="status">Copy brief</span>
+							</button>
+							<a href={choice.link}>{choice.example}</a>
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<script>
+	if (navigator.clipboard) {
+		for (const button of document.querySelectorAll<HTMLButtonElement>('.guide .follow-up button')) {
+			button.hidden = false;
+			const status = button.querySelector('span')!;
+			let reset: number;
+			button.addEventListener('click', async () => {
+				const brief = button.closest('article')!.querySelector<HTMLElement>('.brief')!;
+				try {
+					await navigator.clipboard.writeText(brief.innerText);
+					status.textContent = 'Copied';
+				} catch {
+					window.getSelection()?.selectAllChildren(brief);
+					status.textContent = 'Text selected. Copy manually.';
+				}
+				window.clearTimeout(reset);
+				reset = window.setTimeout(() => {
+					status.textContent = 'Copy brief';
+				}, 2500);
+			});
+		}
+	}
+</script>
+
+<style>
+	.guide {
+		padding-block: clamp(52px, 7vw, 96px);
+		scroll-margin-top: 8px;
+	}
+	.guide > p {
+		font-size: 17px;
+		margin-top: 16px;
+		max-width: 69ch;
+		color: var(--muted);
+	}
+	.explorer {
+		display: grid;
+		grid-template-columns: 0.92fr 1fr;
+		gap: 8%;
+		margin-top: 44px;
+	}
+	fieldset {
+		min-width: 0;
+	}
+	.plot {
+		display: grid;
+		grid-template-columns: 2.5rem 1fr;
+		grid-template-rows: 1fr auto;
+		height: 100%;
+	}
+	.quadrants {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 6px;
+	}
+	label {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 14px 6px;
+		gap: 12px;
+		min-height: 144px;
+		cursor: pointer;
+		font-size: clamp(1rem, 1.6vw, 1.3rem);
+		letter-spacing: -0.02em;
+		font-weight: 600;
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--surface);
+		transition:
+			background-color 0.18s,
+			color 0.18s;
+	}
+	label svg {
+		width: 30px;
+		height: 30px;
+		stroke-width: 1.6;
+	}
+	label:hover {
+		border-color: var(--ink);
+	}
+	label:has(:focus-visible) {
+		outline: 2px solid var(--ink);
+		outline-offset: 2px;
+	}
+	label:has(:checked) {
+		background: var(--ink);
+		color: var(--paper);
+		border-color: var(--ink);
+	}
+	label .checkmark {
+		position: absolute;
+		top: 10px;
+		right: 10px;
+		width: 18px;
+		height: 18px;
+		visibility: hidden;
+	}
+	label:has(:checked) .checkmark {
+		visibility: visible;
+	}
+	.axis {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		font-size: 13px;
+		color: var(--muted);
+	}
+	.axis span {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex: 1;
+		justify-content: center;
+		color: var(--ink);
+		font-weight: 600;
+	}
+	.axis span::before,
+	.axis span::after {
+		content: '';
+		flex: 1;
+		height: 1px;
+		background: var(--rule);
+	}
+	.effort {
+		writing-mode: vertical-lr;
+		transform: rotate(180deg);
+		padding-left: 18px;
+	}
+	.effort span::before,
+	.effort span::after {
+		height: auto;
+		width: 1px;
+	}
+	.clarity {
+		grid-column: 2;
+		padding-top: 12px;
+	}
+	.results p {
+		margin-top: 14px;
+		color: var(--muted);
+	}
+	.results strong {
+		color: var(--ink);
+		font-weight: 600;
+	}
+	.results .situation {
+		margin: 0 0 8px;
+		font-size: 14px;
+	}
+	.guide .results h3 {
+		font-size: clamp(1.5rem, 2.45vw, 2rem);
+		line-height: 1.18;
+	}
+	.explorer:has([value='investigate']:checked) article:not(.investigate),
+	.explorer:has([value='build']:checked) article:not(.build),
+	.explorer:has([value='experiment']:checked) article:not(.experiment),
+	.explorer:has([value='demo']:checked) article:not(.demo),
+	.guide .follow-up button[hidden] {
+		display: none;
+	}
+	.follow-up {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+		align-items: center;
+		margin-top: 22px;
+		font-size: 14px;
+	}
+	.follow-up a {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	@media (max-width: 860px) {
+		.explorer {
+			grid-template-columns: 1fr;
+			gap: 32px;
+			margin-top: 28px;
+		}
+		.plot {
+			max-width: 540px;
+			margin: auto;
+			grid-template-columns: 2rem 1fr;
+		}
+		.axis {
+			font-size: 12px;
+		}
+		.effort {
+			padding-left: 10px;
+		}
+		label {
+			min-height: 124px;
+		}
+		.guide > p {
+			font-size: 16px;
+		}
+	}
+	@media (max-width: 390px) {
+		label {
+			font-size: 0.9rem;
+		}
+		label .checkmark {
+			width: 15px;
+			height: 15px;
+			top: 6px;
+			right: 6px;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		label {
+			transition: none;
+		}
+	}
+</style>
