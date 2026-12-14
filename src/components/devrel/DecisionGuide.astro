@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import CopyText from './CopyText.astro';
 
 const choices = [
 	{
@@ -8,9 +9,10 @@ const choices = [
 		label: 'Investigate',
 		situation: 'Unclear problem, hard next step',
 		title: 'Would you trust an agent to review a pull request?',
-		try: 'Ask two maintainers for a review they’d be nervous to delegate. Agree on what a good review catches, then run the same review several times.',
-		watch: 'Which findings come and go between runs? Which ones would change the decision to merge?',
-		decision: 'Publish the cases and the misses. If the results vary, narrow the task before recommending it.',
+		try: 'Pick a past PR where a maintainer caught a release blocker. Give a review agent the original diff without the comments. Run it several times in fresh sessions.',
+		watch: 'How often does it catch the blocker? Would its explanation help you fix it?',
+		decision:
+			'Have the maintainer check the results. If the agent misses the issue intermittently, keep that review step with a person and add the case to your evals.',
 		link: '#research',
 		example: 'How we tested repeatability',
 	},
@@ -20,10 +22,10 @@ const choices = [
 		label: 'Build',
 		situation: 'Clear problem, hard next step',
 		title: 'Is this npm package worth installing?',
-		try: 'Watch a developer choose between two dependencies. If they’re opening six tabs to check maintenance and security, put those answers on one page.',
-		watch: 'Do they pull up the page again for the next package? Do they paste the link into a pull request?',
+		try: 'Ask a coding agent to choose between two dependencies. Check the sources it used. Then give it a tool that returns maintenance and security data for both packages and repeat the task.',
+		watch: 'Does the new evidence change the recommendation? Can a maintainer verify it from the PR?',
 		decision:
-			'If the team keeps sharing results in code review, try a pull request integration. If nobody comes back, find out which question you missed.',
+			'If the evidence helps, put it in the pull request. See whether the team keeps the check enabled for their next dependency change.',
 		link: '#engineering',
 		example: 'How Snyk Advisor grew',
 	},
@@ -33,11 +35,12 @@ const choices = [
 		label: 'Experiment',
 		situation: 'Unclear problem, easy next step',
 		title: 'Does anyone need a CLI for this?',
-		try: 'Post a short script in the issue where a developer asked for a CLI. Include the command, sample input and expected output.',
-		watch: 'What do they change when they run it on their own project? Ask for the diff.',
-		decision: 'If several people add the same flag, build it. If the snippet solves the problem, leave it in the docs.',
+		try: 'Say a developer wants a CLI to compare two lockfiles. Give a coding agent a pair of sample files and ask it to build both a CLI and a web app that shows the same diff. Test both and share them in the issue.',
+		watch: 'On the next upgrade, do they add the CLI to their CI workflow or send a teammate a link to the diff?',
+		decision:
+			'That choice tells you whether to invest in automation or collaboration. If neither gets used, ask how they handled the upgrade.',
 		link: '#launch',
-		example: 'What to ship with a launch',
+		example: 'How to tell if a launch stuck',
 	},
 	{
 		id: 'demo',
@@ -45,12 +48,12 @@ const choices = [
 		label: 'Demo',
 		situation: 'Clear problem, easy next step',
 		title: 'Can your product actually do that?',
-		try: 'Open a fresh project. Show the exact command, the result and the decision you’d make from it. Hand the project to someone in the room.',
-		watch: 'Can they repeat it on their own? Stay quiet until they get stuck.',
+		try: 'Turn a question from a meetup into a demo. Give an agent the same task and just your public docs. Show the prompt, the tool it calls and the result you’d act on.',
+		watch: 'Can the agent repeat the workflow in a fresh project without your private setup?',
 		decision:
-			'If they get there, publish the example. If you have to step in, take that exact moment back to the team.',
-		link: '#manifesto',
-		example: 'The question I got in Haifa',
+			'If it needs a hint, turn that missing instruction into a docs fix. Rerun the task before sharing the demo and the example project.',
+		link: '#onboarding',
+		example: 'Try an onboarding eval',
 	},
 ];
 ---
@@ -86,7 +89,7 @@ const choices = [
 			{
 				choices.map((choice) => (
 					<article class={choice.id}>
-						<div class="brief">
+						<div class="brief" id={`brief-${choice.id}`}>
 							<p class="situation">
 								<span class="sr-only">{choice.label} · </span>
 								{choice.situation}
@@ -99,9 +102,7 @@ const choices = [
 							<p>{choice.decision}</p>
 						</div>
 						<div class="follow-up">
-							<button type="button" data-markdown-ignore hidden class="forma-button forma-button-secondary">
-								<Icon name="tabler:copy" aria-hidden="true" /> <span role="status">Copy brief</span>
-							</button>
+							<CopyText target={`brief-${choice.id}`} label="Copy brief" />
 							<a href={choice.link}>{choice.example}</a>
 						</div>
 					</article>
@@ -110,30 +111,6 @@ const choices = [
 		</div>
 	</div>
 </section>
-
-<script>
-	if (navigator.clipboard) {
-		for (const button of document.querySelectorAll<HTMLButtonElement>('.guide .follow-up button')) {
-			button.hidden = false;
-			const status = button.querySelector('span')!;
-			let reset: number;
-			button.addEventListener('click', async () => {
-				const brief = button.closest('article')!.querySelector<HTMLElement>('.brief')!;
-				try {
-					await navigator.clipboard.writeText(brief.innerText);
-					status.textContent = 'Copied';
-				} catch {
-					window.getSelection()?.selectAllChildren(brief);
-					status.textContent = 'Text selected. Copy manually.';
-				}
-				window.clearTimeout(reset);
-				reset = window.setTimeout(() => {
-					status.textContent = 'Copy brief';
-				}, 2500);
-			});
-		}
-	}
-</script>
 
 <style>
 	.guide {
@@ -271,8 +248,7 @@ const choices = [
 	.explorer:has([value='investigate']:checked) article:not(.investigate),
 	.explorer:has([value='build']:checked) article:not(.build),
 	.explorer:has([value='experiment']:checked) article:not(.experiment),
-	.explorer:has([value='demo']:checked) article:not(.demo),
-	.guide .follow-up button[hidden] {
+	.explorer:has([value='demo']:checked) article:not(.demo) {
 		display: none;
 	}
 	.follow-up {

@@ -4,6 +4,7 @@ import { Icon } from 'astro-icon/components';
 // Photo from the Cursor User Group entry in lirantal/public-speaking, images/2025/2025-09-15-1.jpg.
 import haifa from '~/assets/images/cursor-haifa.jpg';
 import DecisionGuide from '~/components/devrel/DecisionGuide.astro';
+import OnboardingEval from '~/components/devrel/OnboardingEval.astro';
 import Launch from '~/components/devrel/Launch.astro';
 import PracticeKnot from '~/components/devrel/PracticeKnot.astro';
 import { PROFILE } from '~/config.mjs';
@@ -13,7 +14,7 @@ import { getCanonical } from '~/utils/permalinks';
 const meta = {
 	title: 'Developer Relations | Liran Tal',
 	description:
-		'How I practice DevRel at Snyk, what I’ve changed my mind about, and a decision guide for founders building developer tools.',
+		'How I practice DevRel at Snyk, prototype with coding agents and test developer onboarding. Includes a decision guide for founders and an eval you can try.',
 	canonical: getCanonical('/devrel'),
 };
 const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding-agents';
@@ -107,17 +108,19 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 						</p>
 					</section>
 					<section>
-						<h3>Ship the smallest useful thing.</h3>
+						<h3>Keep the question small.</h3>
 						<p>
-							A recurring workaround in GitHub issues is a pretty good invitation to write a tiny CLI. Put it in the
-							thread. If people start asking how to run it in CI, you’ve learned something worth taking to Product.
+							Sometimes I’m one prompt away from a working app. That changes what I can put in front of a developer. If
+							I’m trying to find out whether a team would use a tool in code review, I can give them a working GitHub
+							integration and find out on their next pull request.
 						</p>
 					</section>
 					<section>
 						<h3>Stop fast, start fast.</h3>
 						<p>
-							Decide in advance what would persuade you to keep going. A launch can get plenty of attention on X and
-							still leave you with a tool nobody uses twice. If the whole premise was repeat use, I’d move on.
+							A coding agent can finish my quickstart ten times out of ten. That tells me the flow works for that agent.
+							Whether anyone wants it is a different question. Before I build, I decide what a developer would have to
+							do next to convince me to keep investing.
 						</p>
 					</section>
 				</div>
@@ -135,7 +138,7 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 			<section id="engineering" class="pillar">
 				<div>
 					<h3>Growth Engineering</h3>
-					<p>Build something a developer would bookmark even if they never became a customer.</p>
+					<p>Build a tool worth bookmarking. Make the same capability easy for a coding agent to call.</p>
 					<div class="numbers">
 						<div><strong>37%</strong> of new website visitors</div>
 						<div><strong>500+</strong> signups a month</div>
@@ -152,9 +155,13 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 					</p>
 					<p>
 						I led Advisor through launch and early growth, then mentored the teammate who took it forward. Those package
-						insights made it into the product. Today even a coding agent can ask the question through <a
+						insights made it into the product. Today a coding agent can get them through <a
 							href="https://snyk.io/blog/llms-resurrecting-open-source-dormant-majority/">Snyk’s MCP server</a
 						>.
+					</p>
+					<p>
+						That changes what I’d measure. Did the package check change which dependency the developer installed? That
+						can happen without a single visit to Advisor.
 					</p>
 					<p>
 						<a href="https://github.com/snyk/vulncost">Vuln Cost</a> answered a related question in VS Code, right as you
@@ -183,8 +190,9 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 					</p>
 					<p>
 						With <a href="https://aiseceng.io/">AI Security Engineers</a>, our team brings practitioners together
-						through local chapters and a free course. For an ongoing community, I want to know who comes back and
-						eventually teaches the next session.
+						through local chapters and a free course. One session I’d love to see is two developers giving their agents
+						the same task and comparing where they had to intervene. When someone comes back to lead the next session,
+						that tells me the community is working.
 					</p>
 				</div>
 			</section>
@@ -224,28 +232,34 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 		<section class="band" id="ai" aria-labelledby="ai-title">
 			<div class="forma-wrap chapter split">
 				<div>
-					<h2 id="ai-title">DevRel in the age of AI</h2>
+					<h2 id="ai-title">DevRel in the age of AI agents</h2>
 					<p>In 2023 I built ContentGPT to help my team publish more. It worked. I’d picked the wrong problem.</p>
 					<p>
-						If a coding agent can answer a generic how-to in the editor, I have very little interest in competing for
-						that search click. I want to publish something the agent couldn’t have known until we did the work.
+						Now a developer can ask a coding agent to integrate a product and go get coffee. By the time they’re back,
+						the agent may have tried the quickstart, hit an error and picked a different library. Who’s going to file
+						the GitHub issue?
 					</p>
 					<a href={essay}>Read my essay on DevRel in 2026</a>
-				</div>
-				<div class="beliefs">
-					<section>
-						<h3>Give the agent your quickstart.</h3>
+					<section class="eval-method">
+						<h3>Turn a support question into an eval.</h3>
 						<p>
-							Open a clean repo. Give an agent the URL of your docs and a task. Leave out one setting on purpose. Can it
-							find the right command, make sense of the error and recover without you pasting the answer?
+							I use coding agents to test onboarding. I start with a task in a developer’s own words, a link to the docs
+							and a result I can verify independently. I run it in fresh sessions with the same model and tools. How
+							often did it work without a hint? Where did the agent start guessing?
 						</p>
 						<p>
-							Try it here. This site serves <a href="/devrel.md">this page as Markdown</a> and publishes a <a
-								href="/docs/agents.md">guide for agents</a
-							>.
+							Take this site. I publish <a href="/devrel.md">this page as Markdown</a> and a <a href="/docs/agents.md"
+								>guide for agents</a
+							>. If agents keep asking my API for page 2 when it expects a cursor, I’d try returning a link to the next
+							page in the API response. Then I’d rerun the same eval and keep it in CI to catch regressions.
 						</p>
+						<a href="/blog/how-to-build-a-coding-agent-benchmark-with-claudes-agent-sdk">How I build agent benchmarks</a
+						>
 					</section>
-					<section>
+				</div>
+				<div>
+					<OnboardingEval />
+					<section class="eval-method">
 						<h3>Decide what you’ll put your name on.</h3>
 						<p>
 							For VulnBench 2.0 I turned repeatable work into Cursor skills. When a run stalled, the agent proposed
@@ -261,8 +275,8 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 			<div>
 				<h2 id="consult-title">Bring me a developer question.</h2>
 				<p>
-					I advise founders building developer tools. Send me your quickstart, the last question a developer asked you,
-					and what you’re thinking of building next. That’s enough to start a conversation.
+					I advise founders building developer tools. Send me your quickstart and the task you want a developer or their
+					agent to finish on day one. Let’s figure out how to tell if it works and why they’d come back.
 				</p>
 			</div>
 			<a class="forma-button" href={PROFILE.linkedinURL}
@@ -355,7 +369,10 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 		font-size: 13px;
 		color: var(--muted);
 	}
-	.split div > a {
+	.eval-method {
+		margin-top: 32px;
+	}
+	.split :is(div, .eval-method) > a {
 		display: inline-block;
 		margin-top: 16px;
 		font-weight: 550;

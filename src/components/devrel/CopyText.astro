@@ -1,0 +1,47 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+	target: string;
+	label: string;
+}
+
+const { target, label } = Astro.props;
+---
+
+<button type="button" data-copy-target={target} data-markdown-ignore hidden class="forma-button forma-button-secondary">
+	<Icon name="tabler:copy" aria-hidden="true" />
+	<span aria-live="polite" aria-atomic="true">{label}</span>
+</button>
+
+<script>
+	if (navigator.clipboard) {
+		for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-copy-target]')) {
+			const text = document.getElementById(button.dataset.copyTarget!);
+			if (!text) continue;
+			button.hidden = false;
+			const status = button.querySelector('span')!;
+			const label = status.textContent;
+			let reset: number;
+			button.addEventListener('click', async () => {
+				try {
+					await navigator.clipboard.writeText(text.innerText);
+					status.textContent = 'Copied';
+				} catch {
+					window.getSelection()?.selectAllChildren(text);
+					status.textContent = 'Text selected. Copy manually.';
+				}
+				window.clearTimeout(reset);
+				reset = window.setTimeout(() => {
+					status.textContent = label;
+				}, 2500);
+			});
+		}
+	}
+</script>
+
+<style>
+	button.forma-button[hidden] {
+		display: none;
+	}
+</style>

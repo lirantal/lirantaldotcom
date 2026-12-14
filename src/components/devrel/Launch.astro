@@ -12,22 +12,25 @@ function branch(stage: number) {
 
 const steps = [
 	{
-		action: 'See it',
-		signal: 'Demo views',
-		question: 'Who saw the demo?',
-		response: 'Post the demo in the conversation that prompted it.',
+		action: 'See the demo',
+		signal: 'Reach',
+		question: 'Who saw the tool in action?',
+		response:
+			'Show the agent explaining a lockfile change on a real pull request. Share it where developers asked about the change.',
 	},
 	{
-		action: 'Try it',
-		signal: 'First successful run',
-		question: 'Where did they get stuck?',
-		response: 'Run your own quickstart on a clean machine.',
+		action: 'Run the tool',
+		signal: 'Activation',
+		question: 'Did it explain their own diff?',
+		response:
+			'Test onboarding with fresh agent runs. Then check how many teams got a useful comparison on their own repo.',
 	},
 	{
-		action: 'Use it again',
-		signal: 'Repeat use',
-		question: 'What brought them back?',
-		response: 'Look for the step they repeat and build it into their workflow.',
+		action: 'Use it on the next PR',
+		signal: 'Retention',
+		question: 'Did the team keep the check?',
+		response:
+			'Look for the same team using the tool on a later dependency update. Ten agent retries on the first PR still count as one task.',
 	},
 ];
 ---
@@ -36,9 +39,9 @@ const steps = [
 	<div class="forma-wrap">
 		<h2 id="launch-title">What’s the gift?</h2>
 		<p>
-			When you <a href="/blog/devrel-engagement-gtm-tactics-on-x-twitter">launch on X</a>, show me the feature doing
-			something useful. Then give me the repo, the template or the tool so I can try it on my own project. I follow what
-			happens next with three questions.
+			Say you <a href="/blog/devrel-engagement-gtm-tactics-on-x-twitter">launch a tool on X</a> that explains what changed
+			in a lockfile. The video gets my attention. The gift is the working integration I can give my coding agent to review
+			my own pull request. Here’s how I’d measure that launch.
 		</p>
 		<ol>
 			{
