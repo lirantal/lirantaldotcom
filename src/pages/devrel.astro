@@ -199,7 +199,7 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 			<section id="research" class="pillar">
 				<div>
 					<h3>Forward Research</h3>
-					<p>Run the experiment you’d want to see before betting your own codebase on a tool.</p>
+					<p>Benchmarks are the new “State of” reports.</p>
 					<div class="numbers">
 						<div><strong>108</strong> vulnerabilities</div>
 						<div><strong>20</strong> open source apps</div>
@@ -207,20 +207,27 @@ const essay = '/blog/devrel-2026-thematic-shifts-product-centric-advocacy-coding
 					<a class="source" href="https://arxiv.org/abs/2610.38617">VulnBench 2.0, October 2026 preprint</a>
 				</div>
 				<div>
-					<h4>Would we publish the misses?</h4>
+					<h4>Why build benchmarks in DevRel?</h4>
 					<p>
-						I built Forward Research inside DevRel. In <a href="https://arxiv.org/abs/2606.15762">VulnBench JS 1.0</a>,
-						my co-authors and I asked whether running the same AI security review twice yields the same findings.
+						A survey can tell me how many teams use AI for code review. When I’m reviewing a pull request, I want to
+						know which vulnerabilities I can count on an agent to catch.
 					</p>
 					<p>
-						In 2.0 we tested where different tools complement each other. Snyk Code and the strongest Claude Code
-						configuration together found 101 of the 108 issues. The AI tools also found real issues outside our
-						reference set that Snyk Code missed.
+						I built Forward Research inside DevRel because we know our product and the alternatives developers are
+						weighing. That helps us ask the right questions. Answering them takes hands-on engineering. We build agents,
+						design evals and write the harnesses to run them.
 					</p>
 					<p>
-						We work at Snyk. We evaluated our own product. That’s exactly why I want you to have the <a
-							href="https://github.com/snyk-labs/snyk-vulnbench">reference set, scorer and runs</a
-						> so you can challenge the result. I pay attention to who cites the work and what they use it to argue.
+						In <a href="https://arxiv.org/abs/2606.15762">VulnBench JS 1.0</a>, my co-authors and I asked whether
+						running the same AI security review twice yields the same findings. In 2.0 we tested how the tools
+						complement each other. Together, Snyk Code and the strongest Claude Code configuration found 101 of 108
+						known vulnerabilities across 20 open source apps.
+					</p>
+					<p>
+						“Which 101?” That’s the question I want you to ask, especially when we’re evaluating our own product. We
+						earn your trust by making the result attestable. With the <a
+							href="https://github.com/snyk-labs/snyk-vulnbench">VulnBench harness and scoring rules</a
+						>, you can trace a score back to individual findings, rerun the experiment and challenge our conclusions.
 					</p>
 					<p>
 						I also co-authored <a href="https://arxiv.org/abs/2610.17374">VulnBump</a>. For a dependency upgrade to
