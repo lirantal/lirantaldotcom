@@ -11,6 +11,7 @@ export const NAVIGATION = [
 	{ href: '/writing', label: 'Blog' },
 	{ href: '/research', label: 'Research' },
 	{ href: '/open-source', label: 'Open source' },
+	{ href: '/devrel', label: 'DevRel' },
 	{ href: '/#books', label: 'Books' },
 	{ href: '/speaking', label: 'Speaking' },
 	{ href: '/cv', label: 'CV' },

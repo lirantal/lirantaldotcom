@@ -1,0 +1,131 @@
+---
+import { SITE } from '~/config.mjs';
+import { fetchPosts } from '~/utils/posts';
+import { PUBLIC_POSTS_PAGE_SIZE, toPublicPost } from '~/utils/public-posts';
+import CopyText from './CopyText.astro';
+
+// Use the same snapshot and page boundary as the public cursor API.
+const posts = await fetchPosts();
+const firstOnPageTwo = toPublicPost(posts[PUBLIC_POSTS_PAGE_SIZE]);
+const prompt = `Start at ${SITE.origin}/docs/agents.md. Use the paginated posts API to find the first article on page two. Return only its Markdown URL.`;
+---
+
+<section id="onboarding" aria-labelledby="eval-heading">
+	<h3 id="eval-heading">Try an eval on my API</h3>
+	<p>Give this prompt to an agent with web access. Repeat it in fresh sessions.</p>
+	<blockquote id="eval-prompt">{prompt}</blockquote>
+	<CopyText target="eval-prompt" label="Copy prompt" />
+	<form hidden data-markdown-ignore data-article={firstOnPageTwo.url}>
+		<label for="eval-results">Agent responses, one URL per run</label>
+		<textarea id="eval-results" rows="3" spellcheck="false" required></textarea>
+		<button class="forma-button" type="submit">Check results</button>
+		<output for="eval-results" aria-live="polite"></output>
+	</form>
+	<details>
+		<summary>How to check the answer and the requests</summary>
+		<p>
+			Compare the answer with the first item’s <code>markdownUrl</code> on
+			<a href={`/api/posts/cursor/${PUBLIC_POSTS_PAGE_SIZE}.json`}>page two</a>. The expected answer is <a
+				id="expected-url"
+				href={firstOnPageTwo.markdownUrl}>{firstOnPageTwo.markdownUrl}</a
+			>.
+		</p>
+		<p>
+			The checker scores the URLs you paste here, locally in your browser. If your agent logs its tool calls, expand
+			them to see which URLs it requested.
+			<a href="/api/posts/cursor/0.json">The first response</a> gives <code>nextCursor</code> as
+			<code>{PUBLIC_POSTS_PAGE_SIZE}</code>. Look for a request to <code
+				>{`/api/posts/cursor/${PUBLIC_POSTS_PAGE_SIZE}.json`}</code
+			>. A request to <code>/api/posts/cursor/2.json</code> uses the page number as the cursor and returns a 404.
+		</p>
+	</details>
+</section>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('#onboarding form')!;
+	const input = form.querySelector('textarea')!;
+	const result = form.querySelector('output')!;
+	const expected = document.querySelector<HTMLAnchorElement>('#expected-url')!.href;
+
+	form.addEventListener('submit', (event) => {
+		event.preventDefault();
+		const runs = input.value
+			.split('\n')
+			.map((line) => line.trim())
+			.filter(Boolean);
+		if (!runs.length) {
+			result.value = 'Paste at least one response to check.';
+			return;
+		}
+		const passed = runs.filter((answer) => answer === expected).length;
+		const html = runs.some((answer) => answer === form.dataset.article);
+		const tip = html
+			? 'Got the right article in HTML? Check the markdownUrl field.'
+			: passed === runs.length
+				? 'Check the agent’s tool calls to see how it reached page two.'
+				: 'Compare the answers with the expected URL below, then check the agent’s tool calls.';
+		result.value = `${passed} of ${runs.length} correct. ${tip}`;
+	});
+	input.addEventListener('input', () => {
+		result.value = '';
+	});
+	form.hidden = false;
+</script>
+
+<style>
+	#onboarding {
+		padding: clamp(18px, 2.4vw, 32px);
+		background: var(--paper);
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		scroll-margin-top: 24px;
+	}
+	p {
+		color: var(--muted);
+		margin-top: 10px;
+		text-wrap: pretty;
+	}
+	blockquote {
+		font-weight: 520;
+		margin: 18px 0 14px;
+		overflow-wrap: anywhere;
+	}
+	form {
+		margin-top: 22px;
+		padding-top: 18px;
+		border-top: 1px solid var(--rule);
+	}
+	label,
+	summary {
+		font-size: 14px;
+		font-weight: 600;
+	}
+	textarea {
+		display: block;
+		width: 100%;
+		padding: 10px;
+		margin: 6px 0 12px;
+		border: 1px solid var(--muted);
+		border-radius: 6px;
+		background: var(--surface);
+		color: var(--ink);
+		font-size: 1rem;
+	}
+	output:not(:empty) {
+		display: block;
+		font-size: 15px;
+		margin-top: 12px;
+	}
+	details {
+		margin-top: 20px;
+		font-size: 14px;
+		overflow-wrap: anywhere;
+	}
+	summary {
+		cursor: pointer;
+	}
+	a {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+</style>

@@ -430,3 +430,53 @@ test('a theme change during a delayed Mermaid import uses the final theme', asyn
 	assert.equal(await page.evaluate(() => document.documentElement.classList.contains('dark')), true);
 	assert.ok(await page.locator('[data-mermaid-host] svg').first().isVisible());
 });
+
+test('DevRel guide supports all four choices with the keyboard and without JavaScript', async (t) => {
+	for (const [width, javaScriptEnabled] of [
+		[390, false],
+		[1280, true],
+	]) {
+		const page = await pageFor(t, { viewport: { width, height: 850 }, javaScriptEnabled });
+		assert.equal((await page.goto(base + '/devrel')).status(), 200);
+		const card = page.locator('#onboarding');
+		assert.ok(await card.locator('blockquote').isVisible());
+		assert.equal(await card.getByRole('button').count(), javaScriptEnabled ? 2 : 0);
+		assert.equal(await card.getByRole('button', { name: 'Copy prompt' }).count(), javaScriptEnabled ? 1 : 0);
+		await card.locator('summary').click();
+		assert.ok(await card.locator('#expected-url').isVisible());
+		const guide = page.locator('#founders');
+		const selected = guide.getByRole('radio', { checked: true });
+		await selected.focus();
+		for (const choice of ['build', 'experiment', 'demo', 'investigate']) {
+			assert.equal(await selected.getAttribute('value'), choice);
+			const brief = guide.getByRole('article');
+			assert.equal(await brief.count(), 1);
+			assert.equal(await brief.getAttribute('class'), choice);
+			assert.equal(await brief.getByRole('button').count(), javaScriptEnabled ? 1 : 0);
+			assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+			await page.keyboard.press('ArrowRight');
+		}
+	}
+});
+
+test('DevRel onboarding eval scores responses against the paginated posts API', async (t) => {
+	const page = await pageFor(t, { viewport: { width: 320, height: 800 } });
+	await page.goto(base + '/devrel#onboarding');
+	const first = await (await page.request.get(base + '/api/posts/cursor/0.json')).json();
+	const second = await (await page.request.get(base + '/api/posts/cursor/' + first.nextCursor + '.json')).json();
+	const { url, markdownUrl } = second.items[0];
+	const card = page.locator('#onboarding');
+	const input = card.getByLabel('Agent responses, one URL per run');
+	const check = card.getByRole('button', { name: 'Check results' });
+	const result = card.locator('output');
+	await input.fill([markdownUrl, '', url, first.items[0].markdownUrl].join('\n'));
+	await check.click();
+	assert.match(await result.innerText(), /^1 of 3 correct.*HTML/);
+	await input.fill(markdownUrl);
+	assert.equal(await result.textContent(), '');
+	await check.click();
+	assert.match(await result.innerText(), /^1 of 1 correct/);
+	await card.locator('summary').click();
+	assert.equal(await card.locator('#expected-url').getAttribute('href'), markdownUrl);
+	assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+});

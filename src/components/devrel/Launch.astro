@@ -1,0 +1,152 @@
+---
+// Each question takes one bundle of four lines from the diagram.
+// The paths are transposed on narrow screens.
+function branch(stage: number) {
+	const remaining = 4 * (steps.length - stage);
+	return Array.from({ length: remaining }, (_, i) => {
+		const y = 12 + i * 4;
+		const x = 156 - (i % 4) * 4;
+		return i < remaining - 4 ? `M0 ${y} H300` : `M0 ${y} H64 Q${x} ${y} ${x} 92`;
+	});
+}
+
+const steps = [
+	{
+		action: 'See the demo',
+		signal: 'Reach',
+		question: 'How far did the demo reach?',
+		response:
+			'Post a short demo in the thread where developers asked about the problem. Track how many people watched it.',
+	},
+	{
+		action: 'Run the tool',
+		signal: 'Activation',
+		question: 'Did it explain their own diff?',
+		response: 'Count the teams that compared two versions of their own lockfile and saw which dependencies changed.',
+	},
+	{
+		action: 'Use it on the next PR',
+		signal: 'Retention',
+		question: 'Did the team come back?',
+		response:
+			'Look for the same team running the tool on a later dependency update. Ten runs on the first PR still count as one task.',
+	},
+];
+---
+
+<section id="launch" class="launch" aria-labelledby="launch-title">
+	<div class="forma-wrap">
+		<h2 id="launch-title">What’s the gift?</h2>
+		<p>
+			Say you <a href="/blog/devrel-engagement-gtm-tactics-on-x-twitter">launch a tool on X</a> that explains what changed
+			in a lockfile. The video gets my attention. The gift is the command I can copy straight from your post and run on my
+			own project. Here’s how I’d measure that launch.
+		</p>
+		<ol>
+			{
+				steps.map(({ action, signal, question, response }, index) => (
+					<li>
+						<h3>{action}</h3>
+						<span>{signal}</span>
+						<svg class="across" aria-hidden="true" viewBox="0 0 300 92" preserveAspectRatio="none">
+							<g id={`launch-${index}`} fill="none" stroke="currentColor" stroke-width="1.35">
+								{branch(index).map((d) => (
+									<path d={d} />
+								))}
+							</g>
+						</svg>
+						<svg class="down" aria-hidden="true" viewBox="0 0 92 300" preserveAspectRatio="none">
+							<use href={`#launch-${index}`} transform="matrix(0 1 1 0 0 0)" />
+						</svg>
+						<strong>{question}</strong>
+						<p>{response}</p>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.launch {
+		padding-block: clamp(48px, 5vw, 76px);
+		background: var(--ink);
+		color: var(--paper);
+	}
+	.launch h2,
+	.launch h3 {
+		color: inherit;
+	}
+	.launch a {
+		color: var(--paper);
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	.launch p {
+		margin-top: 12px;
+		color: color-mix(in srgb, var(--paper) 80%, var(--ink));
+		text-wrap: pretty;
+	}
+	ol {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		margin: 44px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		text-align: center;
+	}
+	li span {
+		font-size: 14px;
+	}
+	.across {
+		width: 100%;
+		height: 84px;
+		margin: 12px 0 16px;
+	}
+	.down {
+		display: none;
+	}
+	.launch li p {
+		max-width: 32ch;
+		margin: 6px auto 0;
+		padding-inline: 16px;
+		font-size: 15px;
+	}
+	@media (max-width: 760px) {
+		ol {
+			display: block;
+			margin-top: 32px;
+		}
+		li {
+			text-align: left;
+			position: relative;
+			padding-left: 72px;
+			padding-bottom: 32px;
+		}
+		li:last-child {
+			padding-bottom: 0;
+		}
+		.across {
+			display: none;
+		}
+		.down {
+			display: block;
+			position: absolute;
+			width: 58px;
+			height: 100%;
+			left: 0;
+			top: 0;
+		}
+		.launch li p {
+			padding: 0;
+			margin: 4px 0;
+			max-width: 42ch;
+		}
+		li strong {
+			display: block;
+			margin-top: 12px;
+		}
+	}
+</style>

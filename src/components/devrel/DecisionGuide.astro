@@ -1,0 +1,306 @@
+---
+import { Icon } from 'astro-icon/components';
+import CopyText from './CopyText.astro';
+
+const choices = [
+	{
+		id: 'investigate',
+		icon: 'tabler:zoom-question',
+		label: 'Investigate',
+		situation: 'Unclear problem, hard next step',
+		title: 'Would you trust an agent to review a pull request?',
+		try: 'Pick a past PR where a maintainer caught a release blocker. Give a review agent the original diff without the comments. Run it several times in fresh sessions.',
+		watch: 'How often does it catch the blocker? Would its explanation help you fix it?',
+		decision:
+			'Have the maintainer check the results. If the agent misses the issue intermittently, keep that review step with a person and add the case to your evals.',
+		link: '#research',
+		example: 'How we tested repeatability',
+	},
+	{
+		id: 'build',
+		icon: 'tabler:terminal-2',
+		label: 'Build',
+		situation: 'Clear problem, hard next step',
+		title: 'Is this npm package worth installing?',
+		try: 'Ask a developer how they picked their last dependency. If they had to dig through npm, GitHub and security advisories, put the evidence they needed on one page.',
+		watch: 'The next time they’re choosing a package, do they come back? What do they share with their team?',
+		decision:
+			'If they still open another tab before deciding, find out what’s missing. That’s where I’d start on the next version.',
+		link: '#engineering',
+		example: 'How Snyk Advisor grew',
+	},
+	{
+		id: 'experiment',
+		icon: 'tabler:flask',
+		label: 'Experiment',
+		situation: 'Unclear problem, easy next step',
+		title: 'Does anyone need a CLI for this?',
+		try: 'Say a developer wants a CLI to compare two lockfiles. Give a coding agent a pair of sample files and ask it to build both a CLI and a web app that shows the same diff. Test both and share them in the issue.',
+		watch: 'On the next upgrade, do they add the CLI to their CI workflow or send a teammate a link to the diff?',
+		decision:
+			'That choice tells you whether to invest in automation or collaboration. If neither gets used, ask how they handled the upgrade.',
+		link: '#launch',
+		example: 'How to tell if a launch stuck',
+	},
+	{
+		id: 'demo',
+		icon: 'tabler:player-play',
+		label: 'Demo',
+		situation: 'Clear problem, easy next step',
+		title: 'Can your product actually do that?',
+		try: 'Take a question someone asked at a meetup. Show how you’d solve it in a real project, explain the output and share a runnable example with the room.',
+		watch: 'Can someone adapt the example to their own project? What’s the first thing they have to change?',
+		decision:
+			'If everyone needs the same workaround, show it to the product team. Give the people who tried it a chance to test the fix.',
+		link: '#manifesto',
+		example: 'What I learned in Haifa',
+	},
+];
+---
+
+<section id="founders" class="forma-wrap guide" aria-labelledby="guide-heading">
+	<h2 id="guide-heading">Where should a founder start with DevRel?</h2>
+	<p>
+		Pick a question a developer asked you this week. How well do you understand the problem, and how hard is it for them
+		to take the next step? <span data-markdown-ignore>Choose a square to see what I’d try.</span>
+	</p>
+	<div class="explorer">
+		<fieldset data-markdown-ignore>
+			<legend class="sr-only">Choose a situation to see an example experiment</legend>
+			<div class="plot">
+				<div class="axis effort" aria-hidden="true">Easy <span>Next step</span> Hard</div>
+				<div class="quadrants">
+					{
+						choices.map(({ id, icon, label, situation }) => (
+							<label>
+								<input class="sr-only" type="radio" name="scenario" value={id} checked={id === 'build'} />
+								<Icon name={icon} aria-hidden="true" />
+								<span>{label}</span>
+								<span class="sr-only">{situation}</span>
+								<Icon name="tabler:circle-check-filled" class="checkmark" aria-hidden="true" />
+							</label>
+						))
+					}
+				</div>
+				<div class="axis clarity" aria-hidden="true">Unclear <span>Problem</span> Clear</div>
+			</div>
+		</fieldset>
+		<div class="results" aria-live="polite">
+			{
+				choices.map((choice) => (
+					<article class={choice.id}>
+						<div class="brief" id={`brief-${choice.id}`}>
+							<p class="situation">
+								<span class="sr-only">{choice.label} · </span>
+								{choice.situation}
+							</p>
+							<h3>{choice.title}</h3>
+							<p>{choice.try}</p>
+							<p>
+								<strong>{choice.watch}</strong>
+							</p>
+							<p>{choice.decision}</p>
+						</div>
+						<div class="follow-up">
+							<CopyText target={`brief-${choice.id}`} label="Copy brief" />
+							<a href={choice.link}>{choice.example}</a>
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.guide {
+		padding-block: clamp(52px, 7vw, 96px);
+		scroll-margin-top: 8px;
+	}
+	.guide > p {
+		font-size: 17px;
+		margin-top: 16px;
+		max-width: 69ch;
+		color: var(--muted);
+	}
+	.explorer {
+		display: grid;
+		grid-template-columns: 0.92fr 1fr;
+		gap: 8%;
+		margin-top: 44px;
+	}
+	fieldset {
+		min-width: 0;
+	}
+	.plot {
+		display: grid;
+		grid-template-columns: 2.5rem 1fr;
+		grid-template-rows: 1fr auto;
+		height: 100%;
+	}
+	.quadrants {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 6px;
+	}
+	label {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 14px 6px;
+		gap: 12px;
+		min-height: 144px;
+		cursor: pointer;
+		font-size: clamp(1rem, 1.6vw, 1.3rem);
+		letter-spacing: -0.02em;
+		font-weight: 600;
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--surface);
+		transition:
+			background-color 0.18s,
+			color 0.18s;
+	}
+	label svg {
+		width: 30px;
+		height: 30px;
+		stroke-width: 1.6;
+	}
+	label:hover {
+		border-color: var(--ink);
+	}
+	label:has(:focus-visible) {
+		outline: 2px solid var(--ink);
+		outline-offset: 2px;
+	}
+	label:has(:checked) {
+		background: var(--ink);
+		color: var(--paper);
+		border-color: var(--ink);
+	}
+	label .checkmark {
+		position: absolute;
+		top: 10px;
+		right: 10px;
+		width: 18px;
+		height: 18px;
+		visibility: hidden;
+	}
+	label:has(:checked) .checkmark {
+		visibility: visible;
+	}
+	.axis {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		font-size: 13px;
+		color: var(--muted);
+	}
+	.axis span {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex: 1;
+		justify-content: center;
+		color: var(--ink);
+		font-weight: 600;
+	}
+	.axis span::before,
+	.axis span::after {
+		content: '';
+		flex: 1;
+		height: 1px;
+		background: var(--rule);
+	}
+	.effort {
+		writing-mode: vertical-lr;
+		transform: rotate(180deg);
+		padding-left: 18px;
+	}
+	.effort span::before,
+	.effort span::after {
+		height: auto;
+		width: 1px;
+	}
+	.clarity {
+		grid-column: 2;
+		padding-top: 12px;
+	}
+	.results p {
+		margin-top: 14px;
+		color: var(--muted);
+	}
+	.results strong {
+		color: var(--ink);
+		font-weight: 600;
+	}
+	.results .situation {
+		margin: 0 0 8px;
+		font-size: 14px;
+	}
+	.guide .results h3 {
+		font-size: clamp(1.5rem, 2.45vw, 2rem);
+		line-height: 1.18;
+	}
+	.explorer:has([value='investigate']:checked) article:not(.investigate),
+	.explorer:has([value='build']:checked) article:not(.build),
+	.explorer:has([value='experiment']:checked) article:not(.experiment),
+	.explorer:has([value='demo']:checked) article:not(.demo) {
+		display: none;
+	}
+	.follow-up {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+		align-items: center;
+		margin-top: 22px;
+		font-size: 14px;
+	}
+	.follow-up a {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	@media (max-width: 860px) {
+		.explorer {
+			grid-template-columns: 1fr;
+			gap: 32px;
+			margin-top: 28px;
+		}
+		.plot {
+			max-width: 540px;
+			margin: auto;
+			grid-template-columns: 2rem 1fr;
+		}
+		.axis {
+			font-size: 12px;
+		}
+		.effort {
+			padding-left: 10px;
+		}
+		label {
+			min-height: 124px;
+		}
+		.guide > p {
+			font-size: 16px;
+		}
+	}
+	@media (max-width: 390px) {
+		label {
+			font-size: 0.9rem;
+		}
+		label .checkmark {
+			width: 15px;
+			height: 15px;
+			top: 6px;
+			right: 6px;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		label {
+			transition: none;
+		}
+	}
+</style>

@@ -25,6 +25,12 @@ turndown.addRule('singleLineHeadings', {
 	},
 });
 
+// Register last so the opt-out takes precedence over headings and built-in rules.
+turndown.addRule('markdownIgnore', {
+	filter: (node) => node.hasAttribute('data-markdown-ignore'),
+	replacement: () => '',
+});
+
 await fs.rm(outputRoot, { recursive: true, force: true });
 
 const htmlFiles = await collectHtmlFiles(site);
