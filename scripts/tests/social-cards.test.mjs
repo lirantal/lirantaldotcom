@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import { mkdtemp, readdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import sharp from 'sharp';
 import { prepareSocialText, renderSocialCard, renderSocialCardSvg } from '../../src/utils/render-social-card.ts';
@@ -69,4 +72,15 @@ test('cards are 1200 × 630 PNGs with a circular, smaller original portrait', as
 	// Corner of the 200px avatar bounding box remains the rail, not a rectangular photo.
 	assert.deepEqual(pixel(919, 151), [247, 247, 247]);
 	assert.notDeepEqual(pixel(1018, 250), [247, 247, 247]);
+});
+
+test('social card cache reuses identical drawings and invalidates changed titles', async (t) => {
+	const dir = await mkdtemp(join(tmpdir(), 'social-cards-'));
+	t.after(() => rm(dir, { recursive: true, force: true }));
+	const card = { key: 'home', title: 'First title', section: '' };
+	const cold = await renderSocialCard(card, dir);
+	assert.deepEqual(await renderSocialCard(card, dir), cold);
+	assert.equal((await readdir(dir)).length, 1);
+	assert.notDeepEqual(await renderSocialCard({ ...card, title: 'Next title' }, dir), cold);
+	assert.equal((await readdir(dir)).length, 2);
 });

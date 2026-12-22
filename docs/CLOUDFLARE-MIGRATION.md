@@ -84,6 +84,14 @@ Cloudflare must have preview URLs enabled for the Worker. The account subdomain 
 
 ## Git integration
 
+### Build performance and preview logs
+
+Workers Builds packages and deploys the branch head. The GitHub Tests workflow checks the proposed merge on pull requests and the pushed commit on main. It needs its own local files for link checks, card validation, route negotiation, R2 fixtures and Chromium. These jobs run concurrently. Keep deployment credentials out of the pull request workflow.
+
+- In the Worker dashboard, check **Settings → Build → Build cache**. [Workers build caching](https://developers.cloudflare.com/workers/ci-cd/builds/build-caching/) covers npm downloads and Astro's `node_modules/.astro` directory. Allow one successful build to populate it. Check the next build for restored cache entries and Astro's `reused cache entry` lines. Clear the build cache after changing encoder settings if existing images must be regenerated. Astro's filename hash does not include the Sharp service configuration.
+- For a branch build, open **Workers Builds: lirantaldotcom → Details** on the GitHub commit or follow the build log link in Cloudflare's PR comment. The dashboard's Production view is scoped to main. Use the environment selector to inspect a preview branch.
+- GitHub Actions maintains its own npm and generated-image caches. PR caches are scoped to that pull request, while a successful main run seeds future branches. The build still regenerates HTML, Markdown, Pagefind, routing metadata and the Worker on each run.
+
 The Worker is connected to `lirantal/lirantaldotcom`, production branch `main`, with previews enabled. Configure both production and preview builds with:
 
 - Root directory: `/`.

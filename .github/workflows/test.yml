@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
 
+# A newer commit supersedes an in-flight check on the same PR or main.
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -17,6 +22,12 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package.json
+            cloudflare/package.json
+            .npmrc
+            cloudflare/.npmrc
       - name: Set up pinned npm
         run: bash "${{ github.workspace }}/.github/scripts/setup-npm.sh"
       - name: Install dependencies
@@ -26,17 +37,31 @@ jobs:
         run: npm run cf:install
       - name: Run regression tests
         run: npm test
-      - name: Build and check internal links in the deploy bundle
-        run: |
-          npm run build:cloudflare
-          npm run cf:build
-          node scripts/check-internal-links.mjs dist
-          node scripts/check-social-cards.mjs dist
+      # Astro and the card renderer key individual files by their inputs.
+      # Fall back to the previous snapshot when a single source changes.
+      - name: Restore generated images and social cards
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            node_modules/.astro/assets
+            node_modules/.astro/social-cards
+          key: astro-${{ runner.os }}-${{ hashFiles('astro.config.mjs', 'package.json') }}-${{ hashFiles('src/**', 'data/blog/**') }}
+          restore-keys: |
+            astro-${{ runner.os }}-${{ hashFiles('astro.config.mjs', 'package.json') }}-
+      - name: Build site and stage Cloudflare assets
+        run: npm run build:cloudflare
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
-      - name: Check responsive images and deferred diagrams in Chromium
+      - name: Bundle Worker
+        run: npm run cf:build
+      - name: Check internal links
+        run: node scripts/check-internal-links.mjs dist
+      - name: Check social cards
+        run: node scripts/check-social-cards.mjs dist
+      - name: Install Chromium
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Check Worker routes and browser behavior
         run: |
-          npx playwright install --with-deps chromium
           node scripts/upload-cloudflare-media.mjs --local
           npm run cf:dev > /tmp/performance-server.log 2>&1 &
           performance_server_pid=$!
