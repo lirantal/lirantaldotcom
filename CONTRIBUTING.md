@@ -77,9 +77,11 @@ The same applies to issues: prefix the title with 🤖🤖🤖 if it was opened 
 
 Run `bash .github/scripts/setup-npm.sh` from the repository to install the exact
 npm version in `package.json#packageManager`, then install dependencies using
-the existing project setup instructions. CI uses the same setup script.
+`npm ci`. Run `npm run cf:install` for the isolated Worker tools. Both use
+committed npm lockfiles. To change dependencies, use the pinned npm in the
+relevant directory and commit the updated manifest and lockfile together.
 
 Upgrade the pin and matching lockfile metadata together in a maintenance PR.
 Choose a release at least 30 days old and run the project checks with it.
-Keep `.npmrc` and `pnpm-workspace.yaml` security policies enabled.
+Keep both the root and Cloudflare `.npmrc` security policies enabled.
 Periodic upgrade automation is not configured.

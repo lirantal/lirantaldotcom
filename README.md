@@ -12,7 +12,7 @@ Use Node.js 24 or newer. From the repository root, install the project’s pinne
 
 ```sh
 bash .github/scripts/setup-npm.sh
-npm install --no-package-lock
+npm ci
 npm run dev
 ```
 

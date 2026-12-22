@@ -4,7 +4,7 @@ set -eu
 ROOT="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
 PAGEFIND="$ROOT/node_modules/.bin/pagefind"
 if [ ! -e "$PAGEFIND" ]; then
-	echo "postbuild: pagefind not found at $PAGEFIND (run npm install)" >&2
+	echo "postbuild: pagefind not found at $PAGEFIND (run npm ci)" >&2
 	exit 1
 fi
 

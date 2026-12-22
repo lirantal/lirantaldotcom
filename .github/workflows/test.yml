@@ -24,15 +24,14 @@ jobs:
           node-version: '24'
           cache: npm
           cache-dependency-path: |
-            package.json
-            cloudflare/package.json
+            package-lock.json
+            cloudflare/package-lock.json
             .npmrc
             cloudflare/.npmrc
       - name: Set up pinned npm
         run: bash "${{ github.workspace }}/.github/scripts/setup-npm.sh"
       - name: Install dependencies
-        # This repository does not commit a package lockfile.
-        run: npm install --no-package-lock
+        run: npm ci
       - name: Install Cloudflare tooling
         run: npm run cf:install
       - name: Run regression tests
@@ -45,9 +44,9 @@ jobs:
           path: |
             node_modules/.astro/assets
             node_modules/.astro/social-cards
-          key: astro-${{ runner.os }}-${{ hashFiles('astro.config.mjs', 'package.json') }}-${{ hashFiles('src/**', 'data/blog/**') }}
+          key: astro-${{ runner.os }}-${{ hashFiles('astro.config.mjs', 'package-lock.json') }}-${{ hashFiles('src/**', 'data/blog/**') }}
           restore-keys: |
-            astro-${{ runner.os }}-${{ hashFiles('astro.config.mjs', 'package.json') }}-
+            astro-${{ runner.os }}-${{ hashFiles('astro.config.mjs', 'package-lock.json') }}-
       - name: Build site and stage Cloudflare assets
         run: npm run build:cloudflare
         env:
