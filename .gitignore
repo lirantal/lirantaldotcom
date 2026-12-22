@@ -24,6 +24,8 @@ pnpm-debug.log*
 .DS_Store
 
 package-lock.json
+!/package-lock.json
+!/cloudflare/package-lock.json
 pnpm-lock.yaml
 .qodo
 .pnpm-store/

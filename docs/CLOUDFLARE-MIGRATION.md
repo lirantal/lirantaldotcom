@@ -14,7 +14,7 @@ The preview and future production deployment share the same public, read-only me
 
 ## Build and local validation
 
-Use Node 24 and the repository's pinned npm. Install the root dependencies using the established npm policies, then:
+Use Node 24 and the repository's pinned npm. Run `bash .github/scripts/setup-npm.sh` and `npm ci` at the root, then:
 
 ```sh
 npm run cf:install
@@ -95,12 +95,16 @@ Workers Builds packages and deploys the branch head. The GitHub Tests workflow c
 The Worker is connected to `lirantal/lirantaldotcom`, production branch `main`, with previews enabled. Configure both production and preview builds with:
 
 - Root directory: `/`.
-- Build command: `bash .github/scripts/setup-npm.sh && npm install --no-package-lock && npm run cf:install && npm run build:cloudflare`.
+- Build command: `bash .github/scripts/cloudflare-build.sh`.
 - Production deploy: `cd cloudflare && ./node_modules/.bin/cf deploy`.
 - Preview deploy: `cd cloudflare && ./node_modules/.bin/cf previews deploy`.
 - Build environment: `SKIP_DEPENDENCY_INSTALL=true`, `NODE_VERSION=24`, `CLOUDFLARE_ACCOUNT_ID=72bac654168b15b354744bf1e8b6762f`.
 
-Skipping automatic dependency installation is necessary so the pinned npm setup runs before the engine-strict root install. Do not replace the build command with bare `astro build` or `cf build`; both would miss required postbuild work. CI validates the Cloudflare build and Worker runtime, including local R2, the HTTP contract, and Chromium behavior.
+Keep automatic installation disabled so the pinned npm runs first. The script installs both projects with `npm ci` and preserves restored Astro image and social-card caches across the clean install. A missing or stale lockfile fails the build.
+
+During rollout the dashboard runs this script if either the script or root lockfile exists. Branches predating both files retain their old install command. Once old branches are retired, the dashboard can use the short build command above directly.
+
+Do not replace the build command with bare `astro build` or `cf build`; both would miss required postbuild work. CI validates the Cloudflare build and Worker runtime, including local R2, the HTTP contract, and Chromium behavior.
 
 Verify pushes from the scheduled speaking-data workflow trigger Cloudflare builds. It commits to main or creates an empty commit to refresh date-dependent event listings; keep that behavior after migration.
 
