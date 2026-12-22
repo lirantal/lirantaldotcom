@@ -43,6 +43,8 @@ export default defineConfig({
 	image: {
 		service: {
 			entrypoint: 'astro/assets/services/sharp',
+			// Reduce AVIF encoding work while retaining the requested quality and widths.
+			config: { avif: { effort: 2 } },
 		},
 	},
 	markdown: {

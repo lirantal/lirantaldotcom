@@ -1,7 +1,9 @@
-import { readFile } from 'node:fs/promises';
+import { createHash, randomUUID } from 'node:crypto';
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
+import resvgPackage from '@resvg/resvg-js/package.json' with { type: 'json' };
 import sharp from 'sharp';
 import opentype from '@shuding/opentype.js';
 import bidiFactory from 'bidi-js';
@@ -195,7 +197,24 @@ export async function renderSocialCardSvg(card: SocialCard) {
 	return { svg, fontSize, titleHeight, titleBudget };
 }
 
-export async function renderSocialCard(card: SocialCard) {
+export async function renderSocialCard(card: SocialCard, cacheDir?: string) {
 	const { svg } = await renderSocialCardSvg(card);
-	return new Resvg(svg).render().asPng();
+	if (!cacheDir) return new Resvg(svg).render().asPng();
+
+	// Hash the actual drawing, including font outlines and portrait bytes.
+	// Bump the namespace if rasterizer options change.
+	const key = createHash('sha256').update(`png-v1:${resvgPackage.version}:`).update(svg).digest('hex');
+	const file = path.join(cacheDir, key + '.png');
+	try {
+		return await readFile(file);
+	} catch (error) {
+		if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+	}
+
+	const png = new Resvg(svg).render().asPng();
+	await mkdir(cacheDir, { recursive: true });
+	const temp = file + '.' + randomUUID();
+	await writeFile(temp, png);
+	await rename(temp, file);
+	return png;
 }

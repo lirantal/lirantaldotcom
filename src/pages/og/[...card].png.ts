@@ -10,6 +10,6 @@ export async function getStaticPaths() {
 }
 
 export const GET: APIRoute = async ({ props }) => {
-	const png = await renderSocialCard(props.card);
+	const png = await renderSocialCard(props.card, 'node_modules/.astro/social-cards');
 	return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
 };
