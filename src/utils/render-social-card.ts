@@ -3,6 +3,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
+import resvgPackage from '@resvg/resvg-js/package.json' with { type: 'json' };
 import sharp from 'sharp';
 import opentype from '@shuding/opentype.js';
 import bidiFactory from 'bidi-js';
@@ -201,7 +202,8 @@ export async function renderSocialCard(card: SocialCard, cacheDir?: string) {
 	if (!cacheDir) return new Resvg(svg).render().asPng();
 
 	// Hash the actual drawing, including font outlines and portrait bytes.
-	const key = createHash('sha256').update(svg).digest('hex');
+	// Bump the namespace if rasterizer options change.
+	const key = createHash('sha256').update(`png-v1:${resvgPackage.version}:`).update(svg).digest('hex');
 	const file = path.join(cacheDir, key + '.png');
 	try {
 		return await readFile(file);

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readdir, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, rm, stat, utimes } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -79,7 +79,10 @@ test('social card cache reuses identical drawings and invalidates changed titles
 	t.after(() => rm(dir, { recursive: true, force: true }));
 	const card = { key: 'home', title: 'First title', section: '' };
 	const cold = await renderSocialCard(card, dir);
+	const file = join(dir, (await readdir(dir))[0]);
+	await utimes(file, 1, 1);
 	assert.deepEqual(await renderSocialCard(card, dir), cold);
+	assert.equal((await stat(file)).mtimeMs, 1000);
 	assert.equal((await readdir(dir)).length, 1);
 	assert.notDeepEqual(await renderSocialCard({ ...card, title: 'Next title' }, dir), cold);
 	assert.equal((await readdir(dir)).length, 2);
