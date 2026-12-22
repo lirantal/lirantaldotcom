@@ -102,7 +102,7 @@ The Worker is connected to `lirantal/lirantaldotcom`, production branch `main`, 
 
 Keep automatic installation disabled so the pinned npm runs first. The script installs both projects with `npm ci` and preserves restored Astro image and social-card caches across the clean install. A missing or stale lockfile fails the build.
 
-During rollout the dashboard runs this script if either the script or root lockfile exists. Branches predating both files retain their old install command. Once old branches are retired, the dashboard can use the short build command above directly.
+During rollout the dashboard runs the script whenever it exists. Older branches without the script run the pinned npm setup and use `npm ci` when a root lockfile exists. Only older revisions without either file use the original unlocked install. A failed clean install never falls back to an unlocked one. Once old branches are retired, the dashboard can use the short build command above directly.
 
 Do not replace the build command with bare `astro build` or `cf build`; both would miss required postbuild work. CI validates the Cloudflare build and Worker runtime, including local R2, the HTTP contract, and Chromium behavior.
 
