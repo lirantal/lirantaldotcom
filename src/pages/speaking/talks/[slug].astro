@@ -6,6 +6,7 @@ import EventRow from '~/components/speaking/EventRow.astro';
 import PhotoGallery from '~/components/speaking/PhotoGallery.astro';
 
 import { SPEAKING } from '~/config.mjs';
+import { talkAbstracts } from '~/data/speaking-talk-abstracts';
 import { getCanonical } from '~/utils/permalinks';
 import { SPEAKING_BASE, TYPES, countryFlag, formatDate, getSpeaking } from '~/utils/speaking';
 
@@ -15,6 +16,7 @@ export async function getStaticPaths() {
 }
 
 const { talk } = Astro.props;
+const abstract = talkAbstracts.get(talk.slug);
 const recording = talk.recording;
 const years = talk.firstYear === talk.lastYear ? `${talk.firstYear}` : `${talk.firstYear}–${talk.lastYear}`;
 
@@ -80,8 +82,17 @@ const meta = {
 				}
 
 				<section>
-					<h2 class="text-2xl font-bold font-heading mb-3">The topic</h2>
-					<p class="text-lg speaking-muted">{talk.topic.description}</p>
+					<h2 class="text-2xl font-bold font-heading mb-3">{abstract ? 'About this talk' : 'The topic'}</h2>
+					<p class="text-lg speaking-muted">{abstract?.summary ?? talk.topic.description}</p>
+					{
+						abstract && (
+							<p class="mt-3 text-sm">
+								<a href={abstract.sourceUrl} class="speaking-link">
+									{abstract.sourceLabel}
+								</a>
+							</p>
+						)
+					}
 				</section>
 
 				{
