@@ -107,6 +107,13 @@ async function loadSocialCards(): Promise<SocialCard[]> {
 			detail: 'Developer advocacy, open source, and security research.',
 		},
 		{
+			key: 'early-internet',
+			paths: ['/early-internet'],
+			section: '1990s–2009',
+			title: 'Early Internet Archives',
+			detail: 'Dial-up BBSes, Linux, X-Wrt, and IRC.',
+		},
+		{
 			key: 'cv',
 			paths: ['/cv'],
 			section: 'CV',

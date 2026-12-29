@@ -1,0 +1,446 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import { getCanonical } from '~/utils/permalinks';
+
+const meta = {
+	title: 'Early Internet Archives — Liran Tal',
+	description:
+		'My early internet years in original records, from dial-up BBSes in Israel to the Enginx blog, X-Wrt, Linux Kernel Janitors, and Maemo.',
+	canonical: getCanonical('/early-internet'),
+};
+
+const chapters = [
+	{ id: 'bbs-and-c-net', label: 'Dial-up BBSes and C-Net' },
+	{ id: 'debian-and-enginx', label: 'Debian and the Enginx blog' },
+	{ id: 'x-wrt', label: 'X-Wrt on the WRT54G' },
+	{ id: 'kernel-janitors', label: 'Linux Kernel Janitors' },
+	{ id: 'maemo-and-freemap', label: 'Maemo and FreeMap' },
+	{ id: 'open-leads', label: 'Open leads' },
+];
+
+const signedPatch = 'https://marc.info/?l=kernel-janitors&m=119018804706816&w=2';
+const patchExcerpt =
+	'-\tstruct proc_dir_entry *pde = (struct proc_dir_entry *) seq->private;\n+\tstruct proc_dir_entry *pde = seq->private;';
+---
+
+<Layout {meta}>
+	<article class="forma-wrap early-archive" aria-labelledby="early-internet-title">
+		<header class="archive-intro">
+			<div>
+				<h1 id="early-internet-title">Early Internet Archives</h1>
+				<p class="forma-lede">
+					I ran a dial-up bulletin board in Ashdod, wrote tools for Linux, and built features for a Linksys router’s web
+					interface. The surviving code, messages, and blog posts trace those years from the 1990s through 2009.
+				</p>
+			</div>
+			<nav aria-labelledby="archive-index-title" class="archive-index">
+				<p id="archive-index-title">On this page</p>
+				<ul>
+					{
+						chapters.map(({ id, label }) => (
+							<li>
+								<a href={`#${id}`}>
+									{label}
+									<Icon name="tabler:arrow-down-right" aria-hidden="true" />
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+		</header>
+
+		<section class="archive-chapter" id="bbs-and-c-net" aria-labelledby="bbs-title">
+			<p class="archive-period">1990s–2000</p>
+			<div class="archive-entry">
+				<h2 id="bbs-title">Dial-up BBSes and C-Net</h2>
+				<h3>The Hackers Choice in Ashdod</h3>
+				<p>
+					I ran The Hackers Choice on DOS with RemoteAccess. I remember getting a dedicated phone line around 1995 or
+					1996. The surviving BBS directory names me as the sysop in Ashdod and dates the board to 1997–2000. <a
+						href="https://bbsscene.com/board/6685154/the-hackers-choice">The Hackers Choice directory entry</a
+					>,
+					<a href="/blog/andrew-milner-shaped-my-childhood-47065fdfd8ad">my RemoteAccess recollection</a>, and a
+					<a href="https://appsecpodcast.com/liran-tal-the-state-of-open-source-software-security/"
+						>2019 interview about those years</a
+					>.
+				</p>
+
+				<h3>PC-Addict and Israel’s BBS networks</h3>
+				<p>
+					My friend Ofir Michaeli introduced me to the wider BBS scene. His January 1997 FidoNet message comes from
+					PC-Addict, and the June 1998 Israeli A-List names him as the board’s operator.
+					<a href="https://bbsscene.com/fidonet/ftp-fido/bb22ae0a4bc5">Ofir’s FidoNet message</a>,
+					<a href="https://bbs.digital-archive.org.il/batch01/lists/#a-list-v.290">A-List v290</a>, and the
+					<a href="https://bbsscene.com/board/2370837/pc-addict">PC-Addict directory entry</a>.
+				</p>
+				<p>
+					I remember taking part in C-Net (<span lang="he" dir="rtl">שיאנט</span>), the Israeli BBS message network. A
+					January 1997 MegaBase ad lists C-Net alongside UltiNet and FidoNet, and a February 1998 ANSI file preserves
+					C-Net’s artwork. The web-era Mikud site carried the community forward.
+					<a href="https://bbs.digital-archive.org.il/batch01/TXT/OTHER/BANG!-ARJ/#megabase.nfo">MegaBase ad</a>,
+					<a href="https://bbs.digital-archive.org.il/batch01/TXT/OTHER/CATPACK9-ARJ/#cnet.ans">C-Net ANSI file</a>,
+					<a href="https://web.archive.org/web/20020124103455/http://www.mikud.org:80/"
+						>Mikud’s January 2002 homepage capture</a
+					>, and <a href="https://www.ynet.co.il/articles/0,7340,L-2984509,00.html">Ynet’s history of the transition</a
+					>.
+				</p>
+				<p>
+					IRC was part of those years, too. I remember reading <em>2600</em> with friends I knew from IRC and using mIRC and
+					irssi. <a href="/blog/the-1990s-and-2600-the-hacker-quarterly-8284e5e140bd">My memories of <em>2600</em></a>
+					and <a
+						href="https://www.linkedin.com/posts/talliran_irc-crew-show-your-faces-aside-which-activity-7069926912055197697-3zhP"
+						>my post about IRC clients</a
+					>.
+				</p>
+			</div>
+		</section>
+
+		<section class="archive-chapter" id="debian-and-enginx" aria-labelledby="enginx-title">
+			<p class="archive-period">2005–2007</p>
+			<div class="archive-entry">
+				<h2 id="enginx-title">Debian and the Enginx blog</h2>
+				<h3>SourceForge, Openswan, and L2TPNS</h3>
+				<p>
+					My SourceForge account under <code>lirantal</code> dates to September 5, 2005. That December I asked the Openswan
+					list for help connecting the built-in VPN client in Windows XP to my Debian gateway. In April 2006 I published <em
+						>Practical VPNs</em
+					> for the L2TPNS project, crediting Yakov Shtutz and Shahar Fermon for their contributions. <a
+						href="https://sourceforge.net/u/lirantal/profile/">SourceForge profile</a
+					>,
+					<a href="https://marc.info/?l=openswan-users&m=113525331002079&w=2">Openswan mailing list</a>,
+					<a href="https://l2tpns.sourceforge.net/docs/vpn/practical-vpns.html">L2TPNS documentation</a>, and the
+					<a href="/blog/2006-04-24_practical_vpns_implemntation_with_l2tpns">April 2006 blog entry</a>.
+				</p>
+				<p>
+					Two other mailing-list threads capture the questions I was chasing that year. In May I wanted an infrared
+					remote to work with XMAME. On New Year’s Eve I asked Debian developers how to see disk I/O per process. <a
+						href="https://www.mail-archive.com/xmame%40toybox.twisted.org.uk/msg09413.html">XMAME thread</a
+					>,
+					<a href="https://lists.debian.org/debian-devel/2006/12/msg00787.html">Debian-devel question</a>, and the
+					<a href="https://lists.debian.org/debian-devel/2006/12/msg00797.html">Debian-devel reply</a>.
+				</p>
+
+				<h3>“Hello world!” on July 7, 2006</h3>
+				<p>
+					In the first post on <code>blog.enginx.com</code>, I wrote that I’d already been online for about twelve years
+					and signed off as <code>-lir</code>. The rest of that July archive jumps from tweaking a Qt/C++ MythTV email
+					plug-in after the Italy–France World Cup final to an Ubuntu laptop guide, poetry, and multiplayer games on
+					Linux. The following June I posted a Hebrew poem about networking and kernels from a Google Talk chat. <a
+						href="https://web.archive.org/web/20080415073948/http://blog.enginx.com/?m=200607#post-1">First post</a
+					>,
+					<a href="https://web.archive.org/web/20080415073948/http://blog.enginx.com/?m=200607">July 2006 archive</a>,
+					and the <a href="https://web.archive.org/web/20070715032908/http://blog.enginx.com/#post-78">June 2007 poem</a
+					>.
+				</p>
+				<p>
+					The original project page lists NetIL Connector, a Qt/C++ front end for connecting to Israel’s HOT cable
+					internet service, alongside the TCSS GUI, MythEmail, and Hebrew localization work. SourceForge still has the
+					TCSS project and its April 2006 development file listing. My SourceForge profile also lists Lesh, a shell
+					written in Perl. <a href="https://web.archive.org/web/20080415074405/http://blog.enginx.com/?page_id=3"
+						>Original project list</a
+					>,
+					<a href="/blog/2006-07-07">open-source projects on this site</a>,
+					<a href="https://sourceforge.net/projects/tcss/">TCSS project</a>,
+					<a href="https://sourceforge.net/projects/tcss/files/tcss/">TCSS files</a>, and the
+					<a href="https://sourceforge.net/projects/lesh/">Lesh project</a>.
+				</p>
+			</div>
+		</section>
+
+		<section class="archive-chapter" id="x-wrt" aria-labelledby="x-wrt-title">
+			<p class="archive-period">2007–2009</p>
+			<div class="archive-entry">
+				<h2 id="x-wrt-title">X-Wrt and the Linksys WRT54G</h2>
+				<p>
+					I worked on Webif, the X-Wrt web interface for OpenWrt routers like my Linksys WRT54G. The archived source
+					tree credits me on the developers page and in the SNMP and ChilliSpot hotspot configuration scripts. The old
+					Subversion metadata records revision 2485 under <code>liran</code> on February 7, 2007.
+					<a href="https://code.google.com/archive/p/x-wrt/source">Google Code source record</a> and the
+					<a
+						href="https://storage.googleapis.com/google-code-archive-source/v2/code.google.com/x-wrt/source-archive.zip"
+						>original source archive (ZIP)</a
+					>.
+				</p>
+
+				<figure class="archive-record">
+					<figcaption>Where to find the credits in the source archive</figcaption>
+					<ul class="archive-files">
+						<li><strong>Developer list</strong><code>x-wrt/website/about/developers.html</code></li>
+						<li>
+							<strong>SNMP · White Russian</strong><code>x-wrt/whiterussian/package/webif/files/bin/save_snmp</code>
+						</li>
+						<li>
+							<strong>Hotspot · Kamikaze 7.07</strong>
+							<code>x-wrt/tags/kamikaze_7.07/package/webif-hotspot/files/bin/save_hotspot</code>
+						</li>
+					</ul>
+				</figure>
+
+				<h3>The Webif Hotspot tab and ChilliSpot</h3>
+				<p>
+					I wrote about my WRT54G in January 2007 and about ChilliSpot that May. In June, Joe Barr described Webif and
+					its Hotspot tab for Linux.com. My April 2008 essay for <em>Free Software Magazine</em>
+					carries the byline “Liran Tal, X-WRT Developer.”
+					<a href="/blog/2007-01-16">WRT54G blog post</a>,
+					<a href="https://web.archive.org/web/20070715032908/http://blog.enginx.com/#post-75">May 2007 Enginx post</a>,
+					<a href="https://www.linux.com/news/x-wrt-extends-openwrt-router-firmware/">Linux.com coverage</a>, and the
+					<a href="https://freesoftwaremagazine.com/articles/development_open_source/">original magazine article</a>.
+				</p>
+				<p>
+					I was still working through hotspot questions on the CoovaChilli mailing list in 2009.
+					<a href="https://coova.github.io/mail-archive/chilli/2009-January/000553.html">January thread</a> and
+					<a href="https://coova.github.io/mail-archive/chilli/2009-November/000990.html">November thread</a>.
+				</p>
+			</div>
+		</section>
+
+		<section class="archive-chapter" id="kernel-janitors" aria-labelledby="kernel-title">
+			<p class="archive-period">2007</p>
+			<div class="archive-entry">
+				<h2 id="kernel-title">A patch for Linux Kernel Janitors</h2>
+				<p>
+					I submitted a one-line Netfilter cleanup for Linux 2.6.22 to the Kernel Janitors mailing list. Randy Dunlap
+					pointed out that Gmail had replaced the tabs with spaces and explained the sign-off format. I sent a signed
+					resubmission on September 19, and the discussion continued in October. The thread records the submission and
+					review. Its mainline merge status remains unverified.
+					<a href="https://marc.info/?l=kernel-janitors&m=118950526111069&w=2">September 11 submission</a>,
+					<a href="https://marc.info/?l=kernel-janitors&m=118961109707572&w=2">Randy Dunlap’s review</a>, and the
+					<a href="https://marc.info/?l=kernel-janitors&m=119195927013864&w=2">October follow-up</a>.
+				</p>
+
+				<figure class="archive-record">
+					<figcaption><code>net/netfilter/x_tables.c</code></figcaption>
+					<pre class="archive-diff"><code>{patchExcerpt}</code></pre>
+					<p class="archive-record-source">
+						<a href={signedPatch}>Signed patch</a> · <time datetime="2007-09-19">September 19, 2007</time>
+					</p>
+				</figure>
+
+				<p>
+					Earlier that February, I’d brought the per-process disk I/O question from Debian-devel to Kernel Janitors as a
+					question about kernel module programming.
+					<a href="https://marc.info/?l=kernel-janitors&m=117231393111995&w=2">February 2007 thread</a>.
+				</p>
+			</div>
+		</section>
+
+		<section class="archive-chapter" id="maemo-and-freemap" aria-labelledby="maemo-title">
+			<p class="archive-period">2008</p>
+			<div class="archive-entry">
+				<h2 id="maemo-title">Maemo, the Nokia N810, and FreeMap</h2>
+				<p>
+					On March 20, I asked <code>#maemo</code> under the nickname <code>liri</code> to try the Israeli FreeMap project
+					with mapping software on the Nokia N810. I was trying to get a map working on the tablet. Waze later traced its
+					origins back to that FreeMap project.
+					<a href="https://mg.pov.lt/maemo-irclog/%23maemo.2008-03-20.log.html#t2008-03-20T10:41:47"
+						>March 2008 IRC exchange</a
+					>,
+					<a href="https://mg.pov.lt/maemo-irclog/%23maemo.2008-01-29.log.html#t2008-01-29T12:15:14"
+						>earlier mapping discussion</a
+					>, and <a href="https://medium.com/waze/a-living-history-of-the-waze-map-bec8da549659"
+						>Waze’s account of its origins</a
+					>.
+				</p>
+				<p>
+					An August log ties <code>liri</code> to my email address. That day I was experimenting with PyKaraoke in Scratchbox
+					and with a GTK tray icon. A later log picks up the thread with Pygame on the N810.
+					<a href="https://mg.pov.lt/maemo-irclog/%23maemo.2008-08-14.log.html#t2008-08-14T18:17:02"
+						>IRC identity record</a
+					>,
+					<a href="https://mg.pov.lt/maemo-irclog/%23maemo.2008-08-14.log.html#t2008-08-14T10:54:39"
+						>PyKaraoke discussion</a
+					>,
+					<a href="https://mg.pov.lt/maemo-irclog/%23maemo.2008-08-14.log.html#t2008-08-14T12:20:22">GTK discussion</a>,
+					and the <a href="https://mg.pov.lt/maemo-irclog/%23maemo.2008-08-22.log.html#t2008-08-22T19:39:10"
+						>Pygame thread</a
+					>.
+				</p>
+			</div>
+		</section>
+
+		<section class="archive-chapter archive-leads" id="open-leads" aria-labelledby="leads-title">
+			<div class="archive-entry">
+				<h2 id="leads-title">Open leads</h2>
+				<h3>Was I <code>coll</code> in <code>#debian</code>?</h3>
+				<p>
+					In May 2005, someone using <code>coll</code> asked about a hand-written PPP connection script on Israel’s 012 ISP.
+					Another log shows the same nickname with the login <code>liran</code> and a discussion about upgrading Debian Woody
+					to Sarge on a Pentium II. The networking work and resemblance to the nickname <code>colloron</code> make this a
+					plausible lead. I haven’t found a full name or email address that confirms it. <a
+						href="https://infobot.rikers.org/%23debian/20050517.html.gz">May 17 log</a
+					>,
+					<a href="https://infobot.rikers.org/%23debian/20050520.html.gz">May 20 follow-up</a>, and the
+					<a href="https://infobot.rikers.org/%23debian/20050523.html.gz">May 23 log</a>.
+				</p>
+
+				<h3>C-Net messages and 1990s IRC</h3>
+				<p>
+					I’m still looking for a C-Net message I wrote, an original login screen for The Hackers Choice, a 1990s IRC
+					transcript, or a zine credit under <code>colloron</code>. The collections that turned up leads are the <a
+						href="https://digital-archive.org.il/people/bbs/">Israeli BBS digital archive</a
+					>, the <a href="https://bbsscene.com/fidonet">FidoNet archives</a>, and the
+					<a href="https://archive.org/details/usenet-il.irc">archived <code>il.irc</code> newsgroup</a>.
+				</p>
+				<p>If you kept a log, a message pack, or an old disk, <a href="/contact">I’d love to hear from you</a>.</p>
+			</div>
+		</section>
+	</article>
+</Layout>
+
+<style>
+	.early-archive {
+		padding-bottom: clamp(3rem, 8vw, 6rem);
+	}
+
+	.archive-intro {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+		align-items: start;
+		gap: clamp(2rem, 6vw, 5rem);
+		padding-block: clamp(2.5rem, 7vw, 6rem);
+	}
+
+	.archive-intro h1 {
+		max-width: 14ch;
+		text-wrap: pretty;
+	}
+
+	.archive-index {
+		border-block: 1px solid var(--rule);
+		padding-block: 0.75rem;
+	}
+
+	.archive-index p {
+		color: var(--muted);
+		font-size: 0.8125rem;
+		font-weight: 600;
+		margin-bottom: 0.25rem;
+	}
+
+	.archive-index a {
+		align-items: center;
+		display: flex;
+		gap: 1rem;
+		justify-content: space-between;
+		min-height: 2.25rem;
+		padding-block: 0.25rem;
+		text-decoration: underline;
+		text-decoration-color: var(--muted);
+		text-underline-offset: 0.2em;
+	}
+
+	.archive-index a:hover {
+		text-decoration-color: currentColor;
+	}
+
+	.archive-index svg {
+		width: 1rem;
+		height: 1rem;
+		flex-shrink: 0;
+		color: var(--muted);
+	}
+
+	.archive-chapter {
+		display: grid;
+		grid-template-columns: minmax(7.5rem, 1fr) minmax(0, 3.5fr);
+		gap: 1rem clamp(1.25rem, 5vw, 4.5rem);
+		border-top: 1px solid var(--rule);
+		padding-block: clamp(2rem, 5vw, 3.75rem);
+		scroll-margin-top: 1rem;
+	}
+
+	.archive-period {
+		color: var(--muted);
+		font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+		font-weight: 550;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.archive-entry {
+		grid-column: -2;
+		max-width: 72ch;
+		min-width: 0;
+		font-size: 1rem;
+	}
+
+	.early-archive .archive-entry h2 {
+		font-size: clamp(1.7rem, 3.5vw, 2.25rem);
+		margin-bottom: 1.25rem;
+		text-wrap: pretty;
+	}
+
+	.early-archive .archive-entry h3 {
+		font-size: 1.2rem;
+		margin-block: 1.75rem 0.55rem;
+		text-wrap: pretty;
+	}
+
+	.early-archive .archive-entry h2 + h3 {
+		margin-top: 0;
+	}
+
+	.archive-entry p + p {
+		margin-top: 1rem;
+	}
+
+	.archive-entry a {
+		font-weight: 550;
+		text-decoration: underline;
+		text-underline-offset: 0.16em;
+	}
+
+	.archive-entry a:hover {
+		text-decoration-thickness: 2px;
+	}
+
+	.archive-record {
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--surface);
+		margin-block: 1.5rem;
+		padding: clamp(0.875rem, 3vw, 1.375rem);
+	}
+
+	.archive-record figcaption,
+	.archive-files strong {
+		font-size: 0.875rem;
+		font-weight: 650;
+	}
+
+	.archive-files li {
+		display: grid;
+		gap: 0.125rem;
+		margin-top: 0.75rem;
+	}
+
+	.archive-files code {
+		font-size: 0.8125rem;
+		overflow-wrap: anywhere;
+	}
+
+	.archive-diff {
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		tab-size: 2;
+		font-size: 0.875rem;
+		margin-block: 0.75rem;
+	}
+
+	.archive-record-source {
+		color: var(--muted);
+		font-size: 0.875rem;
+	}
+
+	.archive-record-source a {
+		color: var(--ink);
+	}
+
+	@media (max-width: 760px) {
+		.archive-intro,
+		.archive-chapter {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>
