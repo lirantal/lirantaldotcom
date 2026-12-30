@@ -14,6 +14,7 @@ const chapters = [
 	{ id: 'bbs-and-c-net', label: 'Dial-up BBSes and C-Net' },
 	{ id: 'debian-and-enginx', label: 'Debian and the Enginx blog' },
 	{ id: 'x-wrt', label: 'X-Wrt on the WRT54G' },
+	{ id: 'daloradius', label: 'Early daloRADIUS releases' },
 	{ id: 'kernel-janitors', label: 'Linux Kernel Janitors' },
 	{ id: 'maemo-and-freemap', label: 'Maemo and FreeMap' },
 ];
@@ -96,11 +97,21 @@ const patchExcerpt =
 				<h2 id="enginx-title">Debian and the Enginx blog</h2>
 				<h3>IRC on <code>#debian</code></h3>
 				<p>
+					On February 20, 2005, I joined <code>#debian</code> as <code>colloron</code> with the login <code>legato</code
+					>. The same login appears with the nickname <code>coll</code> on March 19, when I was deciding which Linux distribution
+					to install on a Pentium II laptop with 32 MB of RAM. In April I was back as <code>colloron</code>, asking
+					which Debian release to use for a gateway on my local network.
+					<a href="https://infobot.rikers.org/%23debian/20050220.html.gz">February 20 IRC log</a>,
+					<a href="https://infobot.rikers.org/%23debian/20050319.html.gz">March 19 IRC log</a>, and the
+					<a href="https://infobot.rikers.org/%23debian/20050402.html.gz">April 2 IRC log</a>.
+				</p>
+				<p>
 					In May 2005 I used the nickname <code>coll</code> on <code>#debian</code> and logged in as <code>liran</code>.
 					I asked about a PPP connection script I’d written for my 012 internet connection. A few days later I was
-					working through a Debian Woody-to-Sarge upgrade on a Pentium II.
+					working through a Debian Woody-to-Sarge upgrade and talking about that same 32 MB laptop.
 					<a href="https://infobot.rikers.org/%23debian/20050517.html.gz">May 17 IRC log</a>,
-					<a href="https://infobot.rikers.org/%23debian/20050520.html.gz">May 20 follow-up</a>, and the
+					<a href="https://infobot.rikers.org/%23debian/20050520.html.gz">May 20 follow-up</a>,
+					<a href="https://infobot.rikers.org/%23debian/20050522.html.gz">May 22 IRC log</a>, and the
 					<a href="https://infobot.rikers.org/%23debian/20050523.html.gz">May 23 IRC log</a>.
 				</p>
 
@@ -129,8 +140,8 @@ const patchExcerpt =
 				<p>
 					In the first post on <code>blog.enginx.com</code>, I wrote that I’d already been online for about twelve years
 					and signed off as <code>-lir</code>. The rest of that July archive jumps from tweaking a Qt/C++ MythTV email
-					plug-in after the Italy–France World Cup final to an Ubuntu laptop guide, poetry, and multiplayer games on
-					Linux. The following June I posted a Hebrew poem about networking and kernels from a Google Talk chat. <a
+					plug-in after the Italy–France World Cup final to poetry and multiplayer games on Linux. The following June I
+					posted a Hebrew poem about networking and kernels from a Google Talk chat. <a
 						href="https://web.archive.org/web/20080415073948/http://blog.enginx.com/?m=200607#post-1">First post</a
 					>,
 					<a href="https://web.archive.org/web/20080415073948/http://blog.enginx.com/?m=200607">July 2006 archive</a>,
@@ -148,6 +159,15 @@ const patchExcerpt =
 					<a href="https://sourceforge.net/projects/tcss/">TCSS project</a>,
 					<a href="https://sourceforge.net/projects/tcss/files/tcss/">TCSS files</a>, and the
 					<a href="https://sourceforge.net/projects/lesh/">Lesh project</a>.
+				</p>
+
+				<h3>Testing Ubuntu on an Acer Aspire</h3>
+				<p>
+					In 2006 I tested Ubuntu Dapper on my Acer Aspire 5562WXMi. The Ubuntu Laptop Testing Team’s Acer roster lists
+					me for that model. My July write-up notes support for 3D graphics, Xgl, and Compiz.
+					<a href="https://web.archive.org/web/20061126170916/https://wiki.ubuntu.com/LaptopTestingTeam/Acer"
+						>Ubuntu Laptop Testing Team roster</a
+					> and <a href="/blog/2006_07-11">my Ubuntu laptop write-up</a>.
 				</p>
 			</div>
 		</section>
@@ -195,6 +215,39 @@ const patchExcerpt =
 					I was still working through hotspot questions on the CoovaChilli mailing list in 2009.
 					<a href="https://coova.github.io/mail-archive/chilli/2009-January/000553.html">January thread</a> and
 					<a href="https://coova.github.io/mail-archive/chilli/2009-November/000990.html">November thread</a>.
+				</p>
+			</div>
+		</section>
+
+		<section class="archive-chapter" id="daloradius" aria-labelledby="daloradius-title">
+			<p class="archive-period">2007</p>
+			<div class="archive-entry">
+				<h2 id="daloradius-title">Early daloRADIUS releases</h2>
+				<p>
+					I built daloRADIUS to give hotspot operators a web interface for managing users, accounting, and reporting.
+					The SourceForge archive lists version 0.7 on May 7, 2007. That July I introduced the project on LinuxQuestions
+					as <code>liri</code> and invited developers and translators to contribute.
+					<a
+						href="https://web.archive.org/web/20100913025138/http://sourceforge.net:80/projects/daloradius/files/daloradius/"
+						>Archived SourceForge release list</a
+					> and the
+					<a
+						href="https://web.archive.org/web/20200808030837/https://www.linuxquestions.org/questions/linuxquestions-org-member-intro-24/author-of-daloradius-571556/"
+						>July 23 LinuxQuestions post</a
+					>.
+				</p>
+				<p>
+					The July 30 Freshmeat newsletter credits <code>liran</code> for version 0.9-1. In August I shared daloRADIUS on
+					the FreeRADIUS users list as an alternative to <code>dialup_admin</code>. In December I posted an intent to
+					package version 0.9.5 on the Ubuntu users list.
+					<a href="https://marc.info/?l=freshmeat-news&m=119041490004785&w=2">July 30 Freshmeat newsletter</a>,
+					<a
+						href="https://lists.freeradius.org/hyperkitty/list/freeradius-users@lists.freeradius.org/thread/EOCHFR5H7OC6RQGA24HAFWUKKW6SCOLC/"
+						>August FreeRADIUS message</a
+					>, and the
+					<a href="https://lists.snapcraft.io/archives/ubuntu-users/2007-December/133035.html"
+						>December Ubuntu users message</a
+					>.
 				</p>
 			</div>
 		</section>

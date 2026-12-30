@@ -156,8 +156,23 @@ test('early internet archive is discoverable, navigable, and readable on mobile'
 	);
 	const debian = page.getByRole('region', { name: 'Debian and the Enginx blog' });
 	assert.equal(
+		await debian.getByRole('link', { name: 'February 20 IRC log' }).getAttribute('href'),
+		'https://infobot.rikers.org/%23debian/20050220.html.gz'
+	);
+	assert.equal(
 		await debian.getByRole('link', { name: 'May 23 IRC log' }).getAttribute('href'),
 		'https://infobot.rikers.org/%23debian/20050523.html.gz'
+	);
+	assert.equal(
+		await debian.getByRole('link', { name: 'Ubuntu Laptop Testing Team roster' }).getAttribute('href'),
+		'https://web.archive.org/web/20061126170916/https://wiki.ubuntu.com/LaptopTestingTeam/Acer'
+	);
+	await chapters.getByRole('link', { name: 'Early daloRADIUS releases' }).click();
+	await page.waitForURL('**/early-internet#daloradius');
+	const daloradius = page.getByRole('region', { name: 'Early daloRADIUS releases' });
+	assert.equal(
+		await daloradius.getByRole('link', { name: 'July 30 Freshmeat newsletter' }).getAttribute('href'),
+		'https://marc.info/?l=freshmeat-news&m=119041490004785&w=2'
 	);
 	await chapters.getByRole('link', { name: 'Linux Kernel Janitors' }).click();
 	await page.waitForURL('**/early-internet#kernel-janitors');
