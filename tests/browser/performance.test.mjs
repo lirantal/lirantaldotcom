@@ -136,6 +136,38 @@ test('mobile navigation works while the eager portrait is still loading', async 
 	assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
 });
 
+test('early internet archive is discoverable, navigable, and readable on mobile', async (t) => {
+	const page = await pageFor(t, { viewport: { width: 320, height: 800 } });
+	assert.equal((await page.goto(base + '/about')).status(), 200);
+	await page.getByRole('main').getByRole('link', { name: 'Early Internet Archives' }).click();
+	await page.waitForURL('**/early-internet');
+	assert.ok(await page.getByRole('heading', { level: 1, name: 'Early Internet Archives' }).isVisible());
+	assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+	assert.equal(await page.getByRole('heading', { name: 'Open leads' }).count(), 0);
+
+	const chapters = page.getByRole('navigation', { name: 'On this page' });
+	for (const href of await chapters.getByRole('link').evaluateAll((links) => links.map((link) => link.hash))) {
+		assert.equal(await page.locator(href).count(), 1, href);
+	}
+	const bbs = page.getByRole('region', { name: 'Dial-up BBSes and C-Net' });
+	assert.equal(
+		await bbs.getByRole('link', { name: 'The Hackers Choice directory entry' }).getAttribute('href'),
+		'https://bbsscene.com/board/6685154/the-hackers-choice'
+	);
+	const debian = page.getByRole('region', { name: 'Debian and the Enginx blog' });
+	assert.equal(
+		await debian.getByRole('link', { name: 'May 23 IRC log' }).getAttribute('href'),
+		'https://infobot.rikers.org/%23debian/20050523.html.gz'
+	);
+	await chapters.getByRole('link', { name: 'Linux Kernel Janitors' }).click();
+	await page.waitForURL('**/early-internet#kernel-janitors');
+	const patch = page.getByRole('region', { name: 'A patch for Linux Kernel Janitors' });
+	assert.equal(
+		await patch.getByRole('link', { name: 'Signed patch' }).getAttribute('href'),
+		'https://marc.info/?l=kernel-janitors&m=119018804706816&w=2'
+	);
+});
+
 test('metadata-only pages exclude embed CSS while embedded articles retain it', async (t) => {
 	for (const path of ['/', '/writing', '/blog/2019-10-04_jsconf-budapest-review']) {
 		const page = await pageFor(t);
