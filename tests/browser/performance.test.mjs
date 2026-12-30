@@ -167,6 +167,13 @@ test('early internet archive is discoverable, navigable, and readable on mobile'
 		await debian.getByRole('link', { name: 'Ubuntu Laptop Testing Team roster' }).getAttribute('href'),
 		'https://web.archive.org/web/20061126170916/https://wiki.ubuntu.com/LaptopTestingTeam/Acer'
 	);
+	await chapters.getByRole('link', { name: 'Early SourceForge projects' }).click();
+	await page.waitForURL('**/early-internet#sourceforge-projects');
+	const projects = page.getByRole('region', { name: 'Early SourceForge projects' });
+	assert.equal(
+		await projects.getByRole('link', { name: 'March 4 guide listing' }).getAttribute('href'),
+		'https://sourceforge.net/projects/billboard/files/Documents/billboard-guide/'
+	);
 	await chapters.getByRole('link', { name: 'Early daloRADIUS releases' }).click();
 	await page.waitForURL('**/early-internet#daloradius');
 	const daloradius = page.getByRole('region', { name: 'Early daloRADIUS releases' });
